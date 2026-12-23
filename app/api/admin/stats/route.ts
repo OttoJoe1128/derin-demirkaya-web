@@ -1,33 +1,24 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
+import { authorizeRoute } from "@/lib/auth";
 import {
   getStoredArtworks,
   getStoredWorkshops,
   getStoredOrders,
   getStoredBookings,
 } from "@/lib/admin-store";
-import { db, products } from "@/db";
 
-export async function GET() {
+export async function GET(req: NextRequest) {
   try {
-    let dbConnected = false;
+    const auth = await authorizeRoute(req, ["admin", "artist"]);
+    if (auth.errorResponse) return auth.errorResponse;
 
-    // Check if real DB connection works
-    try {
-      if (process.env.DATABASE_URL) {
-        // Simple ping test
-        await db.select().from(products).limit(1);
-        dbConnected = true;
-      }
-    } catch (dbErr) {
-      console.warn("PostgreSQL not active, using unified artist store:", dbErr);
-      dbConnected = false;
-    }
+    const dbConnected = Boolean(process.env.DATABASE_URL && process.env.DATABASE_URL.trim() !== "");
 
-    // Use memory store which has full data
-    const artworks = getStoredArtworks();
-    const workshopsList = getStoredWorkshops();
-    const ordersList = getStoredOrders();
-    const bookingsList = getStoredBookings();
+    // Fetch store data
+    const artworks = await getStoredArtworks();
+    const workshopsList = await getStoredWorkshops();
+    const ordersList = await getStoredOrders();
+    const bookingsList = await getStoredBookings();
 
     // 1. Financial stats
     const totalOrderRevenue = ordersList

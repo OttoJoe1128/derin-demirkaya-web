@@ -3,7 +3,7 @@ import { getStoredWorkshops } from "@/lib/admin-store";
 
 export async function GET() {
   try {
-    const items = getStoredWorkshops();
+    const items = await getStoredWorkshops();
 
     const formatted = items.map((w) => {
       const remainingSpots = Math.max(0, w.capacity - w.enrolledCount);

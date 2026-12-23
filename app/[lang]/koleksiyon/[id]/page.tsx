@@ -1,17 +1,31 @@
 import { notFound } from "next/navigation";
-import { getArtworkByIdOrSlug, ARTWORKS_DATA } from "@/lib/artworks-data";
+import { type ArtworkDetail } from "@/lib/artworks-data";
+import { getStoredArtworks } from "@/lib/admin-store";
 import ArtworkClient from "@/components/ArtworkClient";
 import type { Metadata } from "next";
+
+export const dynamicParams = true;
 
 interface Props {
   params: Promise<{ lang: string; id: string }>;
 }
 
+async function findArtwork(idOrSlug: string): Promise<ArtworkDetail | undefined> {
+  const stored = await getStoredArtworks();
+  return stored.find(
+    (a) => a.id === idOrSlug || a.slug === idOrSlug
+  );
+}
+
 export async function generateStaticParams() {
   const params: { lang: string; id: string }[] = [];
+  const allArtworks = await getStoredArtworks();
   for (const lang of ["tr", "en"]) {
-    for (const artwork of ARTWORKS_DATA) {
-      params.push({ lang, id: artwork.id });
+    for (const artwork of allArtworks) {
+      params.push({ lang, id: String(artwork.id) });
+      if (artwork.slug) {
+        params.push({ lang, id: String(artwork.slug) });
+      }
     }
   }
   return params;
@@ -20,7 +34,8 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id, lang } = await params;
   const isEn = lang === "en";
-  const artwork = getArtworkByIdOrSlug(id);
+  const decodedId = decodeURIComponent(id);
+  const artwork = (await findArtwork(decodedId)) || (await findArtwork(id));
 
   if (!artwork) {
     return {
@@ -51,7 +66,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function LocalizedArtworkDetailPage({ params }: Props) {
   const { id } = await params;
-  const artwork = getArtworkByIdOrSlug(id);
+  const decodedId = decodeURIComponent(id);
+  const artwork = (await findArtwork(decodedId)) || (await findArtwork(id));
 
   if (!artwork) {
     notFound();

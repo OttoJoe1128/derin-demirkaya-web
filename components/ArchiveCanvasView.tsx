@@ -145,6 +145,7 @@ export default function ArchiveCanvasView({ lang = 'tr' }: ArchiveCanvasViewProp
       onTouchEnd={handleTouchEnd}
       onTouchCancel={handleTouchEnd}
       onWheel={handleWheel}
+      style={{ touchAction: 'none' }}
       className={`relative w-screen h-screen overflow-hidden bg-[#050608] text-neutral-100 select-none touch-none ${
         isDragging ? 'cursor-grabbing' : 'cursor-grab'
       }`}
@@ -216,8 +217,9 @@ export default function ArchiveCanvasView({ lang = 'tr' }: ArchiveCanvasViewProp
           transform: `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoom})`,
           transformOrigin: 'center center',
           transition: isDragging ? 'none' : 'transform 0.2s ease-out',
+          touchAction: 'none',
         }}
-        className="absolute inset-0 w-[240vw] h-[240vh] -left-[70vw] -top-[70vh] pointer-events-auto"
+        className="absolute inset-0 w-[240vw] h-[240vh] -left-[70vw] -top-[70vh] pointer-events-auto touch-none"
       >
         {/* Arka Plan Radyal Izgara & Koordinat Çizgileri */}
         <div

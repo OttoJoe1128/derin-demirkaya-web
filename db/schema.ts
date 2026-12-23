@@ -56,19 +56,22 @@ export const categories = pgTable("categories", {
 // 3. PRODUCTS (Eserler / Ürünler)
 // ==========================================
 export const products = pgTable("products", {
-  id: uuid("id").primaryKey().defaultRandom(),
+  id: varchar("id", { length: 255 }).primaryKey(),
   title: varchar("title", { length: 255 }).notNull(),
   slug: varchar("slug", { length: 255 }).notNull().unique(),
   description: text("description"),
-  price: numeric("price", { precision: 10, scale: 2 }).notNull(),
+  descriptionEn: text("description_en"),
+  price: varchar("price", { length: 50 }).notNull(),
+  rawPrice: numeric("raw_price", { precision: 10, scale: 2 }),
   compareAtPrice: numeric("compare_at_price", { precision: 10, scale: 2 }),
   stock: integer("stock").default(0).notNull(),
-  sku: varchar("sku", { length: 100 }).unique(),
+  sku: varchar("sku", { length: 100 }),
   status: productStatusEnum("status").default("active").notNull(),
   images: jsonb("images").$type<string[]>().default([]),
   dimensions: jsonb("dimensions"), // { width, height, depth, unit, weight }
-  isFeatured: boolean("is_featured").default(false).notNull(), // Editoryal Brutalizm vitrini için
-  archiveCoords: jsonb("archive_coords").$type<{ x: number; y: number }>(), // Faz 2.5 / 4.4 Tuval koordinatları
+  isFeatured: boolean("is_featured").default(false).notNull(), // Editoryal Vitrin
+  archiveCoords: jsonb("archive_coords").$type<{ x: number; y: number }>(), // Tuval koordinatları
+  metadata: jsonb("metadata").$type<Record<string, any>>(), // ArtworkDetail ek alanları (collectionName, category, material, technique, finish, specs, purchaseUrl vb.)
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
 });
@@ -79,7 +82,7 @@ export const products = pgTable("products", {
 export const productCategories = pgTable(
   "product_categories",
   {
-    productId: uuid("product_id")
+    productId: varchar("product_id", { length: 255 })
       .notNull()
       .references(() => products.id, { onDelete: "cascade" }),
     categoryId: uuid("category_id")
@@ -93,20 +96,31 @@ export const productCategories = pgTable(
 // 4. WORKSHOPS (Atölyeler & Etkinlikler)
 // ==========================================
 export const workshops = pgTable("workshops", {
-  id: uuid("id").primaryKey().defaultRandom(),
+  id: varchar("id", { length: 255 }).primaryKey(),
   title: varchar("title", { length: 255 }).notNull(),
+  titleEn: varchar("title_en", { length: 255 }),
   slug: varchar("slug", { length: 255 }).notNull().unique(),
   description: text("description"),
-  instructor: varchar("instructor", { length: 255 }).notNull(),
-  location: varchar("location", { length: 255 }).notNull(),
-  date: timestamp("date", { withTimezone: true }).notNull(),
-  durationMinutes: integer("duration_minutes").notNull(),
-  price: numeric("price", { precision: 10, scale: 2 }).notNull(),
-  capacity: integer("capacity").notNull(),
+  descriptionEn: text("description_en"),
+  instructor: varchar("instructor", { length: 255 }),
+  location: varchar("location", { length: 255 }),
+  locationEn: varchar("location_en", { length: 255 }),
+  durationMinutes: integer("duration_minutes"),
+  price: varchar("price", { length: 50 }),
+  rawPrice: numeric("raw_price", { precision: 10, scale: 2 }),
+  capacity: integer("capacity").default(8),
   enrolledCount: integer("enrolled_count").default(0).notNull(),
+  category: varchar("category", { length: 100 }),
+  categoryTitle: varchar("category_title", { length: 255 }),
+  categoryTitleEn: varchar("category_title_en", { length: 255 }),
+  dateOffsetDays: integer("date_offset_days"),
+  hour: integer("hour"),
   status: workshopStatusEnum("status").default("upcoming").notNull(),
   imageUrl: text("image_url"),
   materialsIncluded: text("materials_included"),
+  materialsIncludedEn: text("materials_included_en"),
+  date: timestamp("date", { withTimezone: true }),
+  metadata: jsonb("metadata").$type<Record<string, any>>(),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
 });
@@ -115,16 +129,19 @@ export const workshops = pgTable("workshops", {
 // 5. ORDERS (Siparişler)
 // ==========================================
 export const orders = pgTable("orders", {
-  id: uuid("id").primaryKey().defaultRandom(),
+  id: varchar("id", { length: 255 }).primaryKey(),
   orderNumber: varchar("order_number", { length: 50 }).notNull().unique(),
+  customerName: varchar("customer_name", { length: 255 }),
+  customerEmail: varchar("customer_email", { length: 255 }),
   customerId: uuid("customer_id").references(() => customers.id, { onDelete: "set null" }),
   status: orderStatusEnum("status").default("pending").notNull(),
   totalAmount: numeric("total_amount", { precision: 10, scale: 2 }).notNull(),
   currency: varchar("currency", { length: 3 }).default("TRY").notNull(),
   paymentProvider: varchar("payment_provider", { length: 50 }), // stripe, iyzico
   paymentId: varchar("payment_id", { length: 255 }),
-  shippingAddress: jsonb("shipping_address"),
+  shippingAddress: text("shipping_address"),
   billingAddress: jsonb("billing_address"),
+  items: jsonb("items").$type<Array<{ title: string; quantity: number; price: number; imageUrl?: string }>>().default([]),
   notes: text("notes"),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
@@ -134,30 +151,32 @@ export const orders = pgTable("orders", {
 // 6. ORDER ITEMS (Sipariş Kalemleri)
 // ==========================================
 export const orderItems = pgTable("order_items", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  orderId: uuid("order_id")
+  id: varchar("id", { length: 255 }).primaryKey(),
+  orderId: varchar("order_id", { length: 255 })
     .notNull()
     .references(() => orders.id, { onDelete: "cascade" }),
-  productId: uuid("product_id").references(() => products.id, { onDelete: "set null" }),
+  productId: varchar("product_id", { length: 255 }).references(() => products.id, { onDelete: "set null" }),
   quantity: integer("quantity").default(1).notNull(),
   unitPrice: numeric("unit_price", { precision: 10, scale: 2 }).notNull(),
-  title: varchar("title", { length: 255 }).notNull(), // Fiyat/isim değişirse sipariş anı görüntüsü korunur
+  title: varchar("title", { length: 255 }).notNull(),
 });
 
 // ==========================================
 // 7. WORKSHOP BOOKINGS (Atölye Rezervasyonları & Biletleri)
 // ==========================================
 export const workshopBookings = pgTable("workshop_bookings", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  workshopId: uuid("workshop_id")
-    .notNull()
-    .references(() => workshops.id, { onDelete: "cascade" }),
+  id: varchar("id", { length: 255 }).primaryKey(),
+  workshopId: varchar("workshop_id", { length: 255 }).references(() => workshops.id, { onDelete: "cascade" }),
+  workshopTitle: varchar("workshop_title", { length: 255 }),
+  workshopDate: varchar("workshop_date", { length: 255 }),
   customerId: uuid("customer_id").references(() => customers.id, { onDelete: "set null" }),
-  orderId: uuid("order_id").references(() => orders.id, { onDelete: "set null" }),
-  ticketCode: varchar("ticket_code", { length: 100 }).notNull().unique(), // QR kod içeriği için
+  orderId: varchar("order_id", { length: 255 }).references(() => orders.id, { onDelete: "set null" }),
+  ticketCode: varchar("ticket_code", { length: 100 }).notNull().unique(),
   status: bookingStatusEnum("status").default("confirmed").notNull(),
   attendeeName: varchar("attendee_name", { length: 255 }).notNull(),
   attendeeEmail: varchar("attendee_email", { length: 255 }).notNull(),
+  seatCount: integer("seat_count").default(1).notNull(),
+  totalPrice: numeric("total_price", { precision: 10, scale: 2 }),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
 });

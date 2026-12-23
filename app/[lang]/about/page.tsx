@@ -1,4 +1,10 @@
-import LocalizedHakkindaPage, { metadata } from '../hakkinda/page';
+import { redirect } from "next/navigation";
 
-export { metadata };
-export default LocalizedHakkindaPage;
+interface Props {
+  params: Promise<{ lang: string }>;
+}
+
+export default async function LocalizedAboutPage({ params }: Props) {
+  const { lang } = await params;
+  redirect(`/${lang}/hakkinda`);
+}

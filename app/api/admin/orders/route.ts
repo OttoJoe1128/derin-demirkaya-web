@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { authorizeRoute } from "@/lib/auth";
 import {
   getStoredOrders,
   getStoredBookings,
@@ -6,10 +7,13 @@ import {
   updateBookingStatusInStore,
 } from "@/lib/admin-store";
 
-export async function GET() {
+export async function GET(req: NextRequest) {
   try {
-    const orders = getStoredOrders();
-    const bookings = getStoredBookings();
+    const auth = await authorizeRoute(req, ["admin", "artist"]);
+    if (auth.errorResponse) return auth.errorResponse;
+
+    const orders = await getStoredOrders();
+    const bookings = await getStoredBookings();
     return NextResponse.json({
       orders,
       bookings,
@@ -24,6 +28,9 @@ export async function GET() {
 
 export async function PUT(req: NextRequest) {
   try {
+    const auth = await authorizeRoute(req, ["admin", "artist"]);
+    if (auth.errorResponse) return auth.errorResponse;
+
     const body = await req.json();
     const { type, id, status } = body;
 
@@ -32,10 +39,10 @@ export async function PUT(req: NextRequest) {
     }
 
     if (type === "booking") {
-      const ok = updateBookingStatusInStore(id, status);
+      const ok = await updateBookingStatusInStore(id, status);
       return NextResponse.json({ success: ok });
     } else {
-      const ok = updateOrderStatusInStore(id, status);
+      const ok = await updateOrderStatusInStore(id, status);
       return NextResponse.json({ success: ok });
     }
   } catch (error) {

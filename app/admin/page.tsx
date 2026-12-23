@@ -107,6 +107,8 @@ export default function AdminStudioPage() {
   // Eser Ekleme / Düzenleme Modalı
   const [isArtworkModalOpen, setIsArtworkModalOpen] = useState(false);
   const [editingArtwork, setEditingArtwork] = useState<Partial<ArtworkDetail> | null>(null);
+  const [isUploadingImage, setIsUploadingImage] = useState(false);
+  const [uploadError, setUploadError] = useState<string | null>(null);
 
   // COA Özgünlük Sertifikası Modalı
   const [coaArtwork, setCoaArtwork] = useState<ArtworkDetail | null>(null);
@@ -457,6 +459,41 @@ export default function AdminStudioPage() {
       }
     } catch (err) {
       console.error("Delete artwork error:", err);
+    }
+  };
+
+  // Görsel Yükleme (Supabase Storage /api/admin/upload)
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setIsUploadingImage(true);
+    setUploadError(null);
+
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+
+      const res = await fetch("/api/admin/upload", {
+        method: "POST",
+        body: formData,
+      });
+
+      const data = await res.json();
+      if (!res.ok || data.error) {
+        setUploadError(data.error || "Görsel yüklenemedi.");
+      } else if (data.url) {
+        setEditingArtwork((prev) => {
+          const currentImages = prev?.images || [];
+          return { ...prev, images: [data.url, ...currentImages] };
+        });
+        showToast("Görsel başarıyla yüklendi!");
+      }
+    } catch (err: any) {
+      setUploadError(err.message || "Görsel yükleme sırasında bağlantı hatası oluştu.");
+    } finally {
+      setIsUploadingImage(false);
+      e.target.value = "";
     }
   };
 
@@ -2194,11 +2231,35 @@ export default function AdminStudioPage() {
                 <div className="flex items-center justify-between">
                   <label className="text-amber-400 font-bold flex items-center gap-1.5">
                     <UploadCloud className="w-4 h-4" />
-                    <span>Medya Havuzu & Görsel URL</span>
+                    <span>Medya Havuzu & Görsel Yükleme</span>
                   </label>
                   <span className="text-[10px] text-neutral-400">
-                    Aşağıdaki hazır stüdyo fotoğraflarından da seçebilirsiniz:
+                    Bilgisayarınızdan yükleyin veya hazır görselleri kullanın:
                   </span>
+                </div>
+
+                {/* Dosya Yükleme (Supabase Storage) */}
+                <div className="p-3 bg-neutral-950 border border-neutral-800 space-y-2">
+                  <label className="block text-[11px] text-amber-400 font-mono font-semibold">
+                    Bilgisayardan Fotoğraf Yükle (Max 5MB):
+                  </label>
+                  <div className="flex items-center gap-3">
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp,image/gif"
+                      onChange={handleFileUpload}
+                      disabled={isUploadingImage}
+                      className="text-xs text-neutral-300 file:mr-3 file:py-1.5 file:px-3 file:border file:border-amber-500/50 file:text-[11px] file:font-mono file:bg-neutral-800 file:text-amber-400 hover:file:bg-neutral-700 cursor-pointer disabled:opacity-50"
+                    />
+                    {isUploadingImage && (
+                      <span className="text-[11px] text-amber-400 animate-pulse font-mono">
+                        Yükleniyor...
+                      </span>
+                    )}
+                  </div>
+                  {uploadError && (
+                    <p className="text-[11px] text-red-400 font-mono">{uploadError}</p>
+                  )}
                 </div>
 
                 {/* Hızlı Seçim Butonları */}

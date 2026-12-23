@@ -1,12 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getArtworkByIdOrSlug } from "@/lib/artworks-data";
+import { getStoredArtworks } from "@/lib/admin-store";
 
 export async function GET(
   _req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
-  const artwork = getArtworkByIdOrSlug(id);
+  const decodedId = decodeURIComponent(id);
+
+  const artworks = await getStoredArtworks();
+  const artwork = artworks.find(
+    (a) => a.id === decodedId || a.slug === decodedId || a.id === id || a.slug === id
+  );
 
   if (!artwork) {
     return NextResponse.json(

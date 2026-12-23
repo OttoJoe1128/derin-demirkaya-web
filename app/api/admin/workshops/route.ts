@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { authorizeRoute } from "@/lib/auth";
 import {
   getStoredWorkshops,
   saveWorkshopToStore,
@@ -7,9 +8,12 @@ import {
 } from "@/lib/admin-store";
 import type { WorkshopItem } from "@/lib/workshops-data";
 
-export async function GET() {
+export async function GET(req: NextRequest) {
   try {
-    const list = getStoredWorkshops();
+    const auth = await authorizeRoute(req, ["admin", "artist"]);
+    if (auth.errorResponse) return auth.errorResponse;
+
+    const list = await getStoredWorkshops();
     return NextResponse.json({
       workshops: list,
       total: list.length,
@@ -22,6 +26,8 @@ export async function GET() {
 
 export async function POST(req: NextRequest) {
   try {
+    const auth = await authorizeRoute(req, ["admin", "artist"]);
+    if (auth.errorResponse) return auth.errorResponse;
     const body = await req.json();
 
     if (!body.title) {
@@ -57,7 +63,7 @@ export async function POST(req: NextRequest) {
       materialsIncludedEn: body.materialsIncludedEn || "All studio materials and kiln firings included.",
     };
 
-    const saved = saveWorkshopToStore(newWorkshop);
+    const saved = await saveWorkshopToStore(newWorkshop);
     return NextResponse.json({ success: true, workshop: saved });
   } catch (error) {
     console.error("POST /api/admin/workshops error:", error);
@@ -67,6 +73,8 @@ export async function POST(req: NextRequest) {
 
 export async function PUT(req: NextRequest) {
   try {
+    const auth = await authorizeRoute(req, ["admin", "artist"]);
+    if (auth.errorResponse) return auth.errorResponse;
     const body = await req.json();
     const { id, action, delta } = body;
 
@@ -75,11 +83,11 @@ export async function PUT(req: NextRequest) {
     }
 
     if (action === "update-enrollment" && typeof delta === "number") {
-      const updated = updateWorkshopEnrollmentInStore(id, delta);
+      const updated = await updateWorkshopEnrollmentInStore(id, delta);
       return NextResponse.json({ success: true, workshop: updated });
     }
 
-    const saved = saveWorkshopToStore(body);
+    const saved = await saveWorkshopToStore(body);
     return NextResponse.json({ success: true, workshop: saved });
   } catch (error) {
     console.error("PUT /api/admin/workshops error:", error);
@@ -89,12 +97,14 @@ export async function PUT(req: NextRequest) {
 
 export async function DELETE(req: NextRequest) {
   try {
+    const auth = await authorizeRoute(req, ["admin", "artist"]);
+    if (auth.errorResponse) return auth.errorResponse;
     const { searchParams } = new URL(req.url);
     const id = searchParams.get("id");
     if (!id) {
       return NextResponse.json({ error: "Atölye ID gereklidir." }, { status: 400 });
     }
-    const success = deleteWorkshopFromStore(id);
+    const success = await deleteWorkshopFromStore(id);
     return NextResponse.json({ success });
   } catch (error) {
     console.error("DELETE /api/admin/workshops error:", error);

@@ -39,6 +39,7 @@ const providenceSans = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://nonvaluejewel.com"),
   title: "Derin Demirkaya — nonvalue jewel",
   description: "nonvalue • contemporary jewelry, spatial objects and archive by Derin Buse Demirkaya. Hand-forged silver, lost-wax casting, and situational craft.",
   keywords: [

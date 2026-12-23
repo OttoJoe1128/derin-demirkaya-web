@@ -15,8 +15,15 @@ export interface AuthTokenPayload {
 const AUTH_COOKIE_NAME = "auth_token";
 const TOKEN_EXPIRY = "7d"; // 7 gün geçerlilik
 
-function getJwtSecretKey(): Uint8Array {
-  const secret = process.env.JWT_SECRET || "derin-demirkaya-production-secret-token-key-2026";
+export function getJwtSecretKey(): Uint8Array {
+  const secret = process.env.JWT_SECRET;
+  if (!secret) {
+    if (process.env.NODE_ENV === "production") {
+      throw new Error("KRİTİK GÜVENLİK HATASI: JWT_SECRET ortam değişkeni ayarlanmamış.");
+    }
+    console.warn("UYARI: JWT_SECRET ortam değişkeni bulunamadı. Geliştirme ortamı varsayılan anahtarı kullanılıyor.");
+    return new TextEncoder().encode("dev-only-secret-key-do-not-use-in-production-2026");
+  }
   return new TextEncoder().encode(secret);
 }
 
@@ -96,14 +103,14 @@ export async function getCurrentUser(req?: NextRequest | Request): Promise<AuthT
   if (req && "cookies" in req) {
     // NextRequest içinden okuma
     const nextReq = req as NextRequest;
-    token = nextReq.cookies.get(AUTH_COOKIE_NAME)?.value;
+    token = nextReq.cookies.get(AUTH_COOKIE_NAME)?.value || nextReq.cookies.get("admin_session")?.value;
   }
 
   if (!token) {
     // next/headers cookies() üzerinden okuma (Server Components & Server Actions)
     try {
       const cookieStore = await cookies();
-      token = cookieStore.get(AUTH_COOKIE_NAME)?.value;
+      token = cookieStore.get(AUTH_COOKIE_NAME)?.value || cookieStore.get("admin_session")?.value;
     } catch {
       // API context dışında veya statik render esnasında
       token = undefined;

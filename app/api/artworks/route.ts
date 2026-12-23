@@ -6,12 +6,14 @@ export async function GET(req: NextRequest) {
   const category = searchParams.get("category");
   const query = searchParams.get("q");
 
-  let list = [...getStoredArtworks()];
+  const stored = await getStoredArtworks();
+  let list = [...stored];
 
   if (category && category !== "all") {
-    list = list.filter((a) =>
-      a.category.toLowerCase().includes(category.toLowerCase()) ||
-      a.collectionName.toLowerCase().includes(category.toLowerCase())
+    list = list.filter(
+      (a) =>
+        a.category.toLowerCase().includes(category.toLowerCase()) ||
+        a.collectionName.toLowerCase().includes(category.toLowerCase())
     );
   }
 

@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { db, workshops } from "@/db";
-import { eq } from "drizzle-orm";
+import { getStoredWorkshops } from "@/lib/admin-store";
 
 export async function GET(
   _req: NextRequest,
@@ -13,12 +12,11 @@ export async function GET(
       return NextResponse.json({ error: "Atölye kimliği belirtilmedi." }, { status: 400 });
     }
 
-    // UUID veya slug kontrolü
-    const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
-
-    const workshop = await db.query.workshops.findFirst({
-      where: isUuid ? eq(workshops.id, id) : eq(workshops.slug, id),
-    });
+    const decodedId = decodeURIComponent(id);
+    const workshopsList = await getStoredWorkshops();
+    const workshop = workshopsList.find(
+      (w) => w.id === decodedId || w.slug === decodedId || w.id === id || w.slug === id
+    );
 
     if (!workshop) {
       return NextResponse.json({ error: "Atölye bulunamadı." }, { status: 404 });

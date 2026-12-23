@@ -1,21 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { SignJWT, jwtVerify } from "jose";
-import { comparePassword } from "@/lib/auth";
+import { comparePassword, getJwtSecretKey } from "@/lib/auth";
 import { db, customers } from "@/db";
 import { eq } from "drizzle-orm";
 
 const ADMIN_COOKIE_NAME = "admin_session";
 const TOKEN_EXPIRY = "7d";
 
-function getJwtSecretKey(): Uint8Array {
-  const secret = process.env.JWT_SECRET || "derin-demirkaya-production-secret-token-key-2026";
-  return new TextEncoder().encode(secret);
-}
-
-// Master Studio Sabit Şifresi
+// Master Studio Şifre Listesi (Yalnızca Ortam Değişkeni)
 const VALID_PASSWORDS = [
   process.env.ADMIN_PASSWORD,
-  "nonvalue2026!",
 ].filter(Boolean) as string[];
 
 /**

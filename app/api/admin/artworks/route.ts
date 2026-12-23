@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { authorizeRoute } from "@/lib/auth";
 import {
   getStoredArtworks,
   saveArtworkToStore,
@@ -12,12 +13,14 @@ import type { ArtworkDetail } from "@/lib/artworks-data";
 
 export async function GET(req: NextRequest) {
   try {
+    const auth = await authorizeRoute(req, ["admin", "artist"]);
+    if (auth.errorResponse) return auth.errorResponse;
     const { searchParams } = new URL(req.url);
     const category = searchParams.get("category");
     const featuredOnly = searchParams.get("featured") === "true";
     const q = searchParams.get("q")?.toLowerCase();
 
-    let list = getStoredArtworks();
+    let list = await getStoredArtworks();
 
     if (category && category !== "all") {
       list = list.filter((a) => a.category.toLowerCase().includes(category.toLowerCase()));
@@ -49,6 +52,8 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
+    const auth = await authorizeRoute(req, ["admin", "artist"]);
+    if (auth.errorResponse) return auth.errorResponse;
     const body = await req.json();
 
     if (!body.title) {
@@ -102,7 +107,7 @@ export async function POST(req: NextRequest) {
       purchaseUrl: body.purchaseUrl ? String(body.purchaseUrl).trim() : undefined,
     };
 
-    const saved = saveArtworkToStore(newArtwork);
+    const saved = await saveArtworkToStore(newArtwork);
     return NextResponse.json({ success: true, artwork: saved });
   } catch (error) {
     console.error("POST /api/admin/artworks error:", error);
@@ -112,12 +117,14 @@ export async function POST(req: NextRequest) {
 
 export async function PUT(req: NextRequest) {
   try {
+    const auth = await authorizeRoute(req, ["admin", "artist"]);
+    if (auth.errorResponse) return auth.errorResponse;
     const body = await req.json();
     const { id, action, stock, coords, items } = body;
 
     // Toplu koordinat güncellemesi (Admin Tuval Sürükle-Bırak)
     if (action === "batch-coords" && Array.isArray(items)) {
-      const ok = batchUpdateArtworkCoordsInStore(items);
+      const ok = await batchUpdateArtworkCoordsInStore(items);
       return NextResponse.json({ success: ok, count: items.length });
     }
 
@@ -126,22 +133,22 @@ export async function PUT(req: NextRequest) {
     }
 
     if (action === "toggle-featured") {
-      const isFeatured = toggleArtworkFeaturedInStore(id);
+      const isFeatured = await toggleArtworkFeaturedInStore(id);
       return NextResponse.json({ success: true, isFeatured });
     }
 
     if (action === "update-stock" && typeof stock === "number") {
-      const updated = updateArtworkStockInStore(id, stock);
+      const updated = await updateArtworkStockInStore(id, stock);
       return NextResponse.json({ success: true, artwork: updated });
     }
 
     if (action === "update-coords" && coords) {
-      const ok = updateArtworkCoordsInStore(id, coords);
+      const ok = await updateArtworkCoordsInStore(id, coords);
       return NextResponse.json({ success: ok, coords });
     }
 
     // Full update
-    const saved = saveArtworkToStore(body);
+    const saved = await saveArtworkToStore(body);
     return NextResponse.json({ success: true, artwork: saved });
   } catch (error) {
     console.error("PUT /api/admin/artworks error:", error);
@@ -151,6 +158,8 @@ export async function PUT(req: NextRequest) {
 
 export async function DELETE(req: NextRequest) {
   try {
+    const auth = await authorizeRoute(req, ["admin", "artist"]);
+    if (auth.errorResponse) return auth.errorResponse;
     const { searchParams } = new URL(req.url);
     const id = searchParams.get("id");
 
@@ -158,7 +167,7 @@ export async function DELETE(req: NextRequest) {
       return NextResponse.json({ error: "Silinecek eser ID'si gereklidir." }, { status: 400 });
     }
 
-    const success = deleteArtworkFromStore(id);
+    const success = await deleteArtworkFromStore(id);
     return NextResponse.json({ success });
   } catch (error) {
     console.error("DELETE /api/admin/artworks error:", error);

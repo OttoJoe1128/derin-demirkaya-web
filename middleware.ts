@@ -1,9 +1,30 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { jwtVerify } from 'jose';
 import { i18nConfig, isValidLocale, type Locale } from './lib/i18n-config';
 
 // Dil kontrolünden muaf tutulacak yollar (API rotaları, statik varlıklar ve görseller)
 const PUBLIC_FILE = /\.(.*)$/;
+
+async function isAuthorizedAdminEdge(request: NextRequest): Promise<boolean> {
+  const token = request.cookies.get('admin_session')?.value || request.cookies.get('auth_token')?.value;
+  if (!token) return false;
+
+  const secret = process.env.JWT_SECRET;
+  if (!secret && process.env.NODE_ENV === 'production') {
+    return false;
+  }
+  const secretKey = new TextEncoder().encode(
+    secret || 'dev-only-secret-key-do-not-use-in-production-2026'
+  );
+
+  try {
+    const { payload } = await jwtVerify(token, secretKey);
+    return payload.role === 'admin' || payload.role === 'artist';
+  } catch {
+    return false;
+  }
+}
 
 function getLocale(request: NextRequest): Locale {
   // 1. Önce çereze (cookie) bak: 'NEXT_LOCALE' veya 'derin_lang'
@@ -27,14 +48,26 @@ function getLocale(request: NextRequest): Locale {
   return i18nConfig.defaultLocale;
 }
 
-export function middleware(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // Next.js dahili dosyaları, API ve public dosyaları atla
+  // /api/admin/* hassas rotalarının Edge koruması (/api/admin/auth hariç)
+  if (pathname.startsWith('/api/admin') && pathname !== '/api/admin/auth') {
+    const authorized = await isAuthorizedAdminEdge(request);
+    if (!authorized) {
+      return NextResponse.json(
+        { error: 'Bu alana erişmek için stüdyo yetkisi gerekmektedir.' },
+        { status: 401 }
+      );
+    }
+    return NextResponse.next();
+  }
+
+  // Next.js dahili dosyaları, genel API'ler, /admin istemci rotası ve public dosyaları atla
   if (
     pathname.startsWith('/_next') ||
     pathname.startsWith('/api') ||
-    pathname.startsWith('/admin') || // Admin / CMS rotası doğrudan korunur
+    pathname.startsWith('/admin') || // Admin / CMS rotası (AdminLoginGate formunun görünmesi için)
     PUBLIC_FILE.test(pathname)
   ) {
     return NextResponse.next();
