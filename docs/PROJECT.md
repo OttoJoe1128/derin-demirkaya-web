@@ -34,3 +34,9 @@ ESLint önceki 10 any hatasını bildiriyor. Edge Runtime, middleware ve yerel s
 /tr ve /en portfolyo girişleridir. Her sanatçı için stüdyo, mağaza, sanatçı sayfası, dergi ve eser detayları ayrı adreslerde çalışır. Katalog kapsamı ve sınırlar [STUDIOS.md](STUDIOS.md) içinde belgelenmiştir. Önceden var olan tek sanatçılı rotalar ve veritabanı korunmuştur.
 
 Yerel önizlemede 76 HTTP kontrolü, 1320 × 820 ve 390 × 844 Chrome görünümünde üç mağaza gezintisi, ürün seçimi, taslak hazırlama, dil ve dergi geçişi kontrol edildi. Fiziksel telefon, ödeme, üretim verisi veya canlı mesaj gönderimi kullanılmadı. Faz 1'den kalan genel ESLint hataları ayrı bakım konusudur.
+
+## Faz 3 · Vera Noir
+
+Önizlemede `node scripts/smoke.mjs` ile 90 yanıt sınanır. HTTP 200 olsa bile tarayıcıda boyutları sıfır kalan kartlar görülemeyebilir. Bu nedenle `scripts/noir-browser.mjs` merkezdeki arşiv kartının yüksekliğini, sürüklemeyi, klavyeyi, büyütmeyi ve esere geçişi de kontrol eder. Test Chrome ve isteğe bağlı playwright-core 1.56.1 gerektirir. Ayrı kurulum kullanılıyorsa NODE_PATH ilgili node_modules dizinini göstermelidir. Testler 1350 × 880 ve dokunmatik emülasyonlu 390 × 844 görünümünde çalışır. Çıktılar geçici dizine yazılır. Fiziksel cihaz denemesi henüz yapılmadı.
+
+Önizlemeyi standart Vercel dağıtımıyla karıştırmayın. Yerel next start komutu standalone uyarısı verir. Mevcut middleware geçişi ve önceki ESLint borcu ayrıca ele alınacak.

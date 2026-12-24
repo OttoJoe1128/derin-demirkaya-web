@@ -26,3 +26,12 @@ public/studios altında Imagegen ile bu sunum için üretilen üç şeffaf eser 
 - Her müşteri için ayrı alan adı eşlemesi, ürün görselleri, gerçek iletişim kanalı ve yayın onayı tanımla.
 - Panelde oturum sahibinin erişebildiği stüdyoları sunucu tarafında belirle. Katalog, dosya, dergi, talep ve stok işlemlerini aynı stüdyo kimliğiyle sınırla. Başka müşteriye ait kaydı okuma ve değiştirme girişimlerini test et.
 - Demo verilerini üretim veritabanına ekleme. Mevcut tek stüdyolu admin paneli ve veritabanı bu örnek mağazaları yönetmez.
+
+## Vera Noir · Faz 3 sunum akışı
+
+- /tr/studio/vera-noir açılırken isim ve heykel ayrı katmanlarda görünür. Hareket azaltma ayarında açılış ve sayfa animasyonları kapalıdır.
+- /tr/studio/vera-noir/archive adresinde üç eser ve üç dergi bölümü bulunur. Tuval aynı altı kaydı tekrarlar. Fare veya parmakla sürükleyin. Odak tuvaldeyken ok tuşlarıyla kaydırın. Liste görünümü her bağlantıyı bir kere sunar.
+- /tr/studio/vera-noir/shop/rift adresinde eseri açın. Artı ve eksi düğmeleri yakınlaştırır. Çift tıklama 1× ve 2× arasında geçiş yapar. Büyütülmüş görüntü sürüklenebilir. Escape iletişim kutusunu kapatır.
+- Örnek sertifika bir sunum çıktısıdır. Seri, malzeme ve ölçüler kurgusaldır. Kimlik, sahiplik, özgünlük veya satış kanıtı oluşturmaz. Baskıda bu uyarı korunmalıdır.
+- /tr/studio/vera-noir/journal ilk sayısında #bench, #story ve #surface bölümleri Rest, Rift ve Folio ile bağlantılıdır. Tezgâh ve yüzey fotoğrafları bu demo için Imagegen ile üretildi. Arşiv ve dergi herkese açık örnek içeriktir.
+- Dil testi için /tr bölümünü /en ile değiştirin. Lina ve Ece için mevcut vitrinleri kullanın. Vera'nın /archive yolu bu mağazalarda 404 döner.

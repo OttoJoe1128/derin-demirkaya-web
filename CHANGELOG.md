@@ -21,3 +21,11 @@
 - Vera Noir, Lina Aras ve Ece Akın için ayrı vitrinler, dokuz örnek eser ve üç dijital dergi yazısı.
 - Satın alma talebi yerel metin taslağı olarak kopyalanabilir. Gerçek sipariş veya ödeme oluşturulmaz.
 - HTTP kontrolleri, bir mağazanın eserinin başka bir mağazanın adresinden açılmadığını da denetler.
+
+## Faz 3 · Vera Noir
+
+- Hareket azaltma ayarına duyarlı açılış ve sayfa geçişleri.
+- Sürüklenebilir arşiv, yakınlaştırma, klavye denetimi ve altı bağlantılı liste.
+- Üç eser için büyüteç ve yazdırılabilir örnek sertifika.
+- Material Memory'nin ilk sayısında üç bölüm, içindekiler ve eserlere bağlantılar.
+- İki dil için HTTP ve masaüstü ile mobil Chrome kontrolleri.

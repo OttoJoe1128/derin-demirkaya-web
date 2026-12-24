@@ -1,0 +1,96 @@
+/* Vera Noir — motion is optional and never blocks interaction. */
+@media(prefers-reduced-motion:no-preference){
+  .site.noir>article,.site.noir>.catalog,.site.noir>.vn-archive{animation:vn-enter .48s ease-out both}
+  .site.noir .metal-stage h1{animation:vn-title .85s cubic-bezier(.2,.75,.2,1) both}
+  .site.noir .metal-stage .selected-art{animation:vn-reveal 1.15s cubic-bezier(.15,.7,.2,1) both}
+  .site.noir .metal-stage .stage-line{animation:vn-enter .65s .23s both}
+  @keyframes vn-enter{from{opacity:0;translate:0 12px}}
+  @keyframes vn-title{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(-12%)}}
+  @keyframes vn-reveal{from{opacity:0;filter:grayscale(1) brightness(.15);transform:translate(-50%,-45%) scale(.87)}}
+}
+@media(prefers-reduced-motion:reduce){html:has(.site.noir){scroll-behavior:auto}}
+.site.noir .vn-side{position:absolute;top:54%;padding-block:16px}
+.vn-side:not(:last-of-type){left:0}
+.vn-side:last-of-type{right:0}
+.vn-side:hover,.vn-tools b,.vn-tools button:hover,.vn-map b,.vn-list b,.vn-journal a:hover{color:var(--accent)}
+.vn-tools{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.vn-tools button,.vn-document button{min-width:42px;min-height:44px}
+.vn-tools button:disabled{opacity:.4}
+.vn-tools>div{display:flex;align-items:center;gap:6px}
+.vn-tools>div button{font-size:17px}
+.vn-archive{padding:22px 0 8px;flex:1;display:flex;flex-direction:column;gap:14px}
+.noir .vn-archive h1{font-size:clamp(36px,5vw,86px)}
+.vn-archive sup{vertical-align:top;font:14px monospace;color:var(--accent)}
+.vn-map{position:relative;isolation:isolate;flex:1;min-height:340px;overflow:clip;touch-action:none;user-select:none;background:radial-gradient(#383838 1px,transparent 1px) 0 0/26px 26px,#101010;border:1px solid #323232}
+.vn-map a{display:flex;align-items:center;justify-content:center;flex-direction:column;position:absolute;top:50%;left:50%;width:31%;height:68%;gap:10px}
+.vn-map a>*{pointer-events:none}
+.vn-map a:hover .label{background:var(--accent);color:black}
+.vn-map a:hover b{color:black}
+.vn-map .label,.vn-list .label{background:black;padding:5px 9px}
+.site .vn-map img,.vn-map .sculpture{height:75%;width:auto;max-width:87%;object-fit:contain;aspect-ratio:1;flex:none}
+.vn-map .sculpture{max-width:none;width:min(80%,31svh);height:auto}
+.vn-list{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.vn-list a{text-align:center}
+.site .vn-list img,.vn-list .sculpture{height:auto;width:80%;aspect-ratio:1;object-fit:cover;margin:15px auto}
+.vn-piece{min-width:0}
+.vn-open{display:block;width:100%}
+.vn-piece>.vn-tools{margin-top:12px;border-block:1px solid var(--line)}
+.vn-piece .vn-tools button{padding:0 5px}
+body:has(.vn-piece dialog[open]){overflow:hidden}
+.vn-piece dialog{margin:auto;border:1px solid #494949;max-height:94dvh}
+.vn-piece dialog::backdrop{background:#000e}
+.vn-lightbox{background:#090909;color:white;padding:0 12px;width:min(95vw,77dvh)}
+.vn-lens{aspect-ratio:1;overflow:auto;touch-action:none;overscroll-behavior:contain;scrollbar-width:none;background:#111}
+.vn-lens *{pointer-events:none;user-select:none}
+.vn-piece .vn-lens .sculpture,.vn-piece .vn-open .sculpture{width:100%;margin:0}
+.vn-document{background:#f2f1eb;color:#141414;width:min(92vw,560px);padding:clamp(18px,4vw,40px)}
+.vn-document .vn-tools{border-bottom:1px solid;margin-bottom:25px}
+.vn-document button:hover,.vn-document .vn-tools button:hover{text-decoration:underline;color:black}
+.noir .vn-document h2{font-size:clamp(24px,3.4vw,46px);margin:14px 0}
+.vn-piece .vn-document .sculpture{width:clamp(100px,24vh,240px);margin:20px auto}
+.vn-document h3{font:700 28px Arial;letter-spacing:-.04em}
+.site .vn-document p{margin:10px 0;font-size:15px}
+@media print{
+  body:has(.vn-document[open]){overflow:visible}
+  body:has(.vn-document[open]) *{visibility:hidden}
+  .vn-document[open],.vn-document[open] *{visibility:visible!important;print-color-adjust:exact}
+  .vn-document[open]{position:fixed;inset:0;margin:auto;width:95%;max-height:none;border:1pt solid black}
+  .vn-document[open] button{display:none}
+  .vn-document[open]::backdrop{background:white}
+}
+.vn-journal{padding:3vh 0 9vh}
+.vn-cover{display:flex;position:relative;isolation:isolate;flex-direction:column;justify-content:space-between;min-height:76svh;padding:3vw;background:#111 url('/studios/vera-surface.webp') center 45%/cover}
+.vn-cover::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(95deg,#000d,#0009 55%,#0002)}
+.vn-cover>.label{width:fit-content;background:var(--accent);color:black;padding:8px 12px}
+.site.noir .vn-cover h1{font-size:clamp(60px,14vw,23vh);line-height:.83;letter-spacing:-.075em}
+.vn-journal #contents{padding-block:10vh}
+.vn-journal #contents a{display:flex;align-items:center;padding:24px 0;gap:4vw;border-top:1px solid var(--line);font-size:clamp(22px,3vw,54px);letter-spacing:-.045em}
+.vn-journal #contents span:last-child,.vn-journal section a:last-child{margin-left:auto}
+.vn-journal section{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;border-top:1px solid var(--line);padding-block:6vh}
+.vn-journal section:nth-of-type(2) img{order:2}
+.vn-journal section>div{display:flex;flex-wrap:wrap;align-items:center}
+.vn-journal h2{font-size:clamp(48px,6vw,120px);width:100%;padding:28px 0}
+.vn-journal p{font:clamp(20px,1.95vw,40px)/1.42 Georgia,serif;color:#ddd;width:100%;margin-bottom:40px}
+.vn-journal section .label:first-child{color:var(--accent)}
+@media(max-width:760px){
+  .vn-side{display:none}
+  .site.noir nav{gap:6px}
+  .site.noir nav a{padding-block:10px}
+  .vn-archive{padding-top:12px;gap:8px}
+  .vn-archive .vn-tools{gap:4px}
+  .vn-map a{width:76%;height:54%}
+  .vn-map .sculpture{width:min(79%,26svh)}
+  .vn-list{grid-template-columns:repeat(2,1fr);gap:16px}
+  .vn-list .label{padding:0}
+  .vn-piece .vn-open .sculpture{width:min(72vw,38vh);margin:auto}
+  .vn-cover{min-height:68svh;padding:18px}
+  .site.noir .vn-cover h1{font-size:16vw}
+  .vn-journal section{grid-template-columns:1fr}
+  .vn-journal section:nth-of-type(2) img{order:0}
+  .vn-journal #contents{padding-block:5vh}
+}
+/* Native dialogs sit above the custom cursor layer. */
+.vn-piece dialog,.vn-piece dialog *{cursor:auto!important}
+.vn-piece dialog button{cursor:pointer!important}
+.vn-piece .vn-lens{cursor:grab!important}
+.vn-piece .vn-lens:active{cursor:grabbing!important}

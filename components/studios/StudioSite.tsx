@@ -4,6 +4,10 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useState } from 'react';
 import type { Studio } from '@/lib/studios';
+import {NoirArchive} from './NoirArchive';
+import {NoirPiece} from './NoirPiece';
+import {NoirJournal} from './NoirJournal';
+import './noir.css';
 import { Art } from './Art';
 
 interface Props {studio:Studio; lang:string; page:string; index:number}
@@ -23,6 +27,7 @@ export function StudioSite({studio:s,lang,page,index}:Props) {
   const hero=page==='home';
   const glass=s.layout==='flux';
   const metal=s.layout==='noir';
+  const noir={studio:s,base,en};
   const store=t('Mağaza','Shop');
   const money=(n:number)=>new Intl.NumberFormat(en?'en-US':'tr-TR',{style:'currency',currency:'TRY',maximumFractionDigits:0}).format(n);
   const message=piece?t(`Merhaba ${s.name}, “${piece.title}” adlı eserinizin satış durumu ve teslimat koşulları hakkında bilgi alabilir miyim?`,`Hello ${s.name}, could you share the availability and shipping details for “${piece.title}”?`):'';
@@ -38,14 +43,18 @@ export function StudioSite({studio:s,lang,page,index}:Props) {
       <Link lang="en" className="brand" href={base}>{metal?'⊕':glass?'✷':'◎'} {s.name}</Link>
       <nav className="label" aria-label={s.name}>
         <Link href={shop} aria-current={page==='shop'?'page':undefined}>{store}</Link>
+        {metal && <Link href={base+'/archive'} aria-current={page==='archive'?'page':undefined}>{t('Arşiv','Archive')}</Link>}
         <Link href={base+'/about'} aria-current={page==='about'?'page':undefined}>{t('Sanatçı','Artist')}</Link>
         <Link href={base+'/journal'} aria-current={page==='journal'?'page':undefined}>{t('Dergi','Journal')}</Link>
       </nav>
       <Link className="label" href={path.replace('/'+lang+'/',en?'/tr/':'/en/')}>{en?'TR':'EN'} ↗</Link>
     </header>
 
+    {page==='archive' && <NoirArchive {...noir}/>}
     {hero && metal && <section className="metal-stage">
       <h1 lang="en">{s.name}</h1>{object}
+      <Link className="vn-side label" href={base+'/archive'}>← {t('Arşiv','Archive')}</Link>
+      <Link className="vn-side label" href={base+'/journal'} lang="en">Material Memory →</Link>
       <div className="stage-line">{controls}<Link className="label action" href={shop}>{t('Eserler','Works')} ↗</Link></div>
     </section>}
 
@@ -70,7 +79,7 @@ export function StudioSite({studio:s,lang,page,index}:Props) {
     </section>}
 
     {piece && <article className="split detail">
-      <Art studio={s} index={index}/>
+      {metal ? <NoirPiece studio={s} index={index} en={en}/> : <Art studio={s} index={index}/>}
       <div><Link className="label" href={shop}>← {store}</Link>
         <h1 lang={metal?"en":lang}>{piece.title}</h1><div className="label">{piece.material[l]} · {piece.size} cm</div>
         <p>{piece.note[l]}</p><strong>{money(piece.price)}</strong>
@@ -95,7 +104,8 @@ export function StudioSite({studio:s,lang,page,index}:Props) {
       <Image src={'/studios/'+s.assets+'-story.webp'} alt={s.headline[l]} width={1122} height={1402} unoptimized />
     </article>}
 
-    {page==='journal' && <article className="issue">
+    {page==='journal' && metal && <NoirJournal {...noir}/>}
+    {page==='journal' && !metal && <article className="issue">
       <div className="issue-cover">
         <div className="label" lang="en">{s.name}　 /　 VOL. 01</div><h1 lang="en">{s.issue}</h1>
         <Art studio={s} index={glass?2:0}/>

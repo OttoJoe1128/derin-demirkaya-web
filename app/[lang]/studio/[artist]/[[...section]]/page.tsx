@@ -10,15 +10,17 @@ function resolve({lang,artist,section=[]}: Params) {
   const studio = studios.find(s=>s.slug===artist);
   if (!studio || !['tr','en'].includes(lang)) notFound();
   const [page,slug] = section;
+  const pages = ['shop','journal','about'];
+  if (studio.slug==='vera-noir') pages.push('archive');
   const index = studio.works.findIndex(p=>p.slug===slug);
-  if (section.length>2 || (page && !['shop','journal','about'].includes(page))
+  if (section.length>2 || (page && !pages.includes(page))
     || (slug && (page!=='shop' || index<0))) notFound();
   return { studio, lang, index, page:page || 'home' };
 }
 
 export async function generateMetadata({params}:Props) {
   const {studio, index, lang, page} = resolve(await params);
-  const label = studio.works[index]?.title ?? (page==='journal'? studio.issue : studio.discipline[lang==='en'?1:0]);
+  const label = page==='archive' ? (lang==='tr'?'Arşiv':'Archive') : studio.works[index]?.title ?? (page==='journal'? studio.issue : studio.discipline[lang==='en'?1:0]);
   return {title: studio.name+' — '+label, description:studio.bio[lang==='en'?1:0]};
 }
 

@@ -48,3 +48,13 @@ for (const lang of ['tr','en']) {
   }
 }
 await check('/tr/studio/unknown',404);
+
+for (const lang of ['tr','en']) {
+  const base='/'+lang+'/studio/';
+  assert.match(await check(base+'vera-noir/archive'),/vn-map/);
+  assert.match(await check(base+'vera-noir/journal'),/id="surface"/);
+  for (const work of ['rift','rest','folio']) {
+    assert.match(await check(base+'vera-noir/shop/'+work),/VN–00/);
+  }
+  for (const other of ['lina-aras','ece-akin']) await check(base+other+'/archive',404);
+}

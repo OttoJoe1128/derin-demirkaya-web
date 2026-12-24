@@ -10,3 +10,7 @@
 ## Faz 2
 
 Portfolyo üç bağımsız örnek müşteriden oluşur. Mağaza adresi sanatçı kimliğini belirler. Görsel düzen o sanatçıya ait bir tasarım kararıdır. Ziyaretçi tema seçmez. Mevcut müşteri verileri ile demo mağazalar arasında aktarım yapılmaz. Ayrıntılar [stüdyo rehberinde](STUDIOS.md).
+
+## Faz 3
+
+Vera Noir arşivi eski ortak katalog API’sini kullanmaz. Altı kayıt sabit sayıda karo ile tekrarlanır. Sonsuz veri sorgusu ve yeni stok kaydı yoktur. İnceleme aynı eserin görselini büyütür, farklı açılar veya üç boyutlu tarama iddiasında bulunmaz. Belge yazdırma özelliği yalnızca açıkça işaretli demo içindir. İleride gerçek belge üretimi için sanatçı onayı ve düzenleme kaydı ayrıca tasarlanmalıdır.
