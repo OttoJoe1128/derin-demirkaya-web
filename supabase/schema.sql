@@ -1,4 +1,4 @@
--- SUPABASE SQL SCHEMA FOR DERIN BUSE DEMIRKAYA (PHASE 2)
+-- SUPABASE SQL SCHEMA FOR Brutal Studio (PHASE 2)
 -- Copy & paste this into the Supabase SQL Editor if you are creating a new Supabase project.
 
 -- 1. Profiles Table
@@ -7,10 +7,10 @@ CREATE TABLE IF NOT EXISTS public.profiles (
   name TEXT,
   email TEXT,
   phone TEXT,
-  city TEXT DEFAULT 'İstanbul, TR',
+  city TEXT DEFAULT '',
   member_since TEXT DEFAULT '2026',
   membership_tier TEXT DEFAULT 'Koleksiyoner Üye',
-  saved_artworks TEXT[] DEFAULT ARRAY['selflove']::TEXT[],
+  saved_artworks TEXT[] DEFAULT ARRAY[]::TEXT[],
   created_at TIMESTAMPTZ DEFAULT NOW(),
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );

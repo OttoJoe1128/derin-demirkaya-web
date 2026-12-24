@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!artwork) {
     return {
-      title: isEn ? "Specimen Not Found — Derin Demirkaya" : "Eser Bulunamadı — Derin Demirkaya",
+      title: isEn ? "Specimen Not Found — Brutal Studio" : "Eser Bulunamadı — Brutal Studio",
     };
   }
 
@@ -35,10 +35,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const desc = isEn ? artwork.descriptionEn || artwork.description : artwork.description;
 
   return {
-    title: `${title} — Derin Demirkaya | nonvalue jewel`,
+    title: `${title} — Brutal Studio`,
     description: `${title} (${artwork.category}, ${artwork.year}). ${desc}`,
     openGraph: {
-      title: `${title} — Derin Demirkaya`,
+      title: `${title} — Brutal Studio`,
       description: desc,
       images: [
         {

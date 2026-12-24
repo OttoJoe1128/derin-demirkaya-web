@@ -1,0 +1,16 @@
+# Sürüm kaydı
+
+## 0.1.0 · Faz 0
+
+- Bağımsız yerel depo kuruldu. Kaynak kod ve görseller ilk karşılaştırmada orijinalle aynı.
+- npm komutları yerel önizlemeye ayrıldı. Veritabanına yazan ve yönetim aracı açan eski komutlar kaldırıldı.
+- Türkçe çalışma belgeleri ve sekiz adresi kontrol eden scripts/smoke.mjs eklendi.
+- Kimlik temizliği Faz 1 kapsamında. Bu sürüm yerel referanstır.
+
+## Faz 1 · portföy için temiz başlangıç
+
+- Mevcut ana dalın geçmişinden feature/artist-platform ayrıldı.
+- Eski kimlik, iletişim bilgileri, marka görselleri, favicon, hazır eserler ve demo rezervasyonları güncel dosyalardan çıkarıldı. Yazı tipleri korundu.
+- Liste okurken veritabanına otomatik örnek ekleme kaldırıldı. İki dilde yükleme, boş katalog ve hata durumları ayrıldı.
+- Yerel ve önizleme ortamlarında dış veri bağlantısı devre dışı. Canlı hizmetler değiştirilmedi.
+- Derleme ve 25 HTTP kontrolü geçti. Önceden kayıtlı 10 lint hatası sürüyor.

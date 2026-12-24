@@ -47,44 +47,8 @@ interface AuthContextType {
 }
 
 const DEFAULT_DEMO_USER: UserProfile = {
-  id: 'usr-col-892',
-  name: 'Sırça Koleksiyoner',
-  email: 'derinbusedemirkaya@gmail.com',
-  phone: '+90 532 892 44 10',
-  city: 'İstanbul, TR',
-  memberSince: '2024 / Q2',
-  membershipTier: 'Koleksiyoner Üye',
-  savedArtworkIds: ['selflove', 'uncut', 'tension'],
-  reservations: [
-    {
-      id: 'res-88219',
-      workshopId: 'ws-1',
-      workshopTitle: 'Kayıp Mum Tekniği ile Heykelsi Yüzük',
-      workshopDate: '28 Ekim 2026',
-      workshopTime: '13:00 - 18:00',
-      location: 'Tozman Bazaar Sanat Alanı, Eskişehir',
-      instructor: 'Derin Buse Demirkaya',
-      seatCount: 1,
-      totalPrice: '₺4.200',
-      status: 'confirmed',
-      ticketCode: 'DM-W24-8821',
-      createdAt: '2026-09-12',
-    },
-    {
-      id: 'res-88204',
-      workshopId: 'ws-2',
-      workshopTitle: 'Ateşle Şekillenen Yüzeyler & Gümüş Döküm',
-      workshopDate: '15 Kasım 2026',
-      workshopTime: '11:00 - 17:00',
-      location: 'nonvalue studio, Karaköy / İstanbul',
-      instructor: 'Derin Buse Demirkaya',
-      seatCount: 2,
-      totalPrice: '₺9.600',
-      status: 'confirmed',
-      ticketCode: 'DM-W24-8820',
-      createdAt: '2026-09-08',
-    },
-  ],
+  id: 'guest', name: 'Demo', email: '', phone: '', city: '',
+  memberSince: '', membershipTier: 'Koleksiyoner Üye', savedArtworkIds: [], reservations: [],
 };
 
 const AuthContext = createContext<AuthContextType>({
@@ -106,7 +70,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [user, setUser] = useState<UserProfile | null>(() => {
     if (typeof window === 'undefined') return null;
     try {
-      const stored = localStorage.getItem('derin_auth_user');
+      const stored = localStorage.getItem('studio_auth_user');
       return stored ? JSON.parse(stored) : null;
     } catch {
       return null;
@@ -118,9 +82,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const saveUserToStorage = useCallback((userData: UserProfile | null) => {
     if (typeof window === 'undefined') return;
     if (userData) {
-      localStorage.setItem('derin_auth_user', JSON.stringify(userData));
+      localStorage.setItem('studio_auth_user', JSON.stringify(userData));
     } else {
-      localStorage.removeItem('derin_auth_user');
+      localStorage.removeItem('studio_auth_user');
     }
     setUser(userData);
   }, []);
@@ -148,10 +112,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         name: profile?.name || fallbackName || email.split('@')[0] || 'Koleksiyoner',
         email: email || profile?.email || '',
         phone: profile?.phone || '',
-        city: profile?.city || 'İstanbul, TR',
+        city: profile?.city || '',
         memberSince: profile?.member_since || '2026',
         membershipTier: (profile?.membership_tier as UserProfile['membershipTier']) || 'Koleksiyoner Üye',
-        savedArtworkIds: profile?.saved_artworks || ['selflove'],
+        savedArtworkIds: profile?.saved_artworks || [],
         reservations: (reservations || []).map((r) => ({
           id: r.id,
           workshopId: r.workshop_id,
@@ -324,10 +288,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
                 name: name.trim(),
                 email: email.trim(),
                 phone: phone.trim(),
-                city: 'İstanbul, TR',
+                city: '',
                 member_since: '2026',
                 membership_tier: 'Koleksiyoner Üye',
-                saved_artworks: ['selflove'],
+                saved_artworks: [],
               });
             } catch (profileErr) {
               console.warn('Profile upsert warning:', profileErr);
@@ -338,11 +302,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
               name: name.trim(),
               email: email.trim(),
               phone: phone.trim() || '+90 5XX XXX XX XX',
-              city: 'İstanbul, TR',
+              city: '',
               memberSince: '2026 / Q3',
               membershipTier: 'Koleksiyoner Üye',
               reservations: [],
-              savedArtworkIds: ['selflove'],
+              savedArtworkIds: [],
             };
 
             saveUserToStorage(newUser);
@@ -365,11 +329,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       name: name.trim(),
       email: email.trim(),
       phone: phone.trim() || '+90 5XX XXX XX XX',
-      city: 'İstanbul, TR',
+      city: '',
       memberSince: '2026 / Q3',
       membershipTier: 'Koleksiyoner Üye',
       reservations: [],
-      savedArtworkIds: ['selflove'],
+      savedArtworkIds: [],
     };
 
     saveUserToStorage(newUser);
@@ -455,7 +419,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       ...reservationData,
       id: `res-${Math.floor(10000 + Math.random() * 90000)}`,
       status: 'confirmed',
-      ticketCode: `DM-${Math.random().toString(36).substring(2, 6).toUpperCase()}-${Math.floor(100 + Math.random() * 900)}`,
+      ticketCode: `BS-${Math.random().toString(36).substring(2, 6).toUpperCase()}-${Math.floor(100 + Math.random() * 900)}`,
       createdAt: new Date().toISOString().split('T')[0],
     };
 

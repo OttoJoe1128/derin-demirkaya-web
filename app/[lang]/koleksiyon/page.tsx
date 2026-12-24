@@ -9,14 +9,7 @@ interface Props {
 export async function generateMetadata({ params }: Props) {
   const { lang } = await params;
   const isEn = lang === 'en';
-  return {
-    title: isEn
-      ? "nonvalue • archive & collection — Derin Buse Demirkaya"
-      : "nonvalue • arşiv & koleksiyon — Derin Buse Demirkaya",
-    description: isEn
-      ? "Process-based contemporary jewelry, spatial sculptures, and sketch archive (2018–2026)."
-      : "Süreç odaklı çağdaş takı, mekansal heykel ve eskiz arşivi. Ateşin dönüştürücü gücüyle şekillenen 2018–2026 eserleri.",
-  };
+  return { title: isEn ? "Collection · Brutal Studio" : "Koleksiyon · Brutal Studio" };
 }
 
 export default async function LocalizedCollectionPage({ params }: Props) {

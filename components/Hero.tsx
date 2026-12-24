@@ -16,7 +16,7 @@ export default function Hero() {
         {/* Arka Plan Heykelsi Eser Dokusu */}
         <div className="absolute inset-0 opacity-25 mix-blend-luminosity scale-105 filter blur-[2px] transition-transform duration-1000 ease-out">
           <Image
-            src="/artworks/744a7950cff34beaff3f06e308a540a0.jpg"
+            src="/placeholder.svg"
             alt="Sculptural Form Texture"
             fill
             priority
@@ -39,16 +39,16 @@ export default function Hero() {
 
         {/* Dört Köşe Brutalist Referans Çaprazları */}
         <div className="absolute top-6 left-6 text-[10px] font-mono text-neutral-600 tracking-widest hidden sm:block">
-          + LAT 38.4192° N // 2018–2025
+          + STUDIO
         </div>
         <div className="absolute top-6 right-6 text-[10px] font-mono text-neutral-600 tracking-widest hidden sm:block">
-          SPECIMEN NO. NV-ARCHIVE +
+          SPECIMEN NO. BS-ARCHIVE +
         </div>
         <div className="absolute bottom-6 left-6 text-[10px] font-mono text-neutral-600 tracking-widest hidden sm:block">
-          + DERIN BUSE DEMIRKAYA
+          + Brutal Studio
         </div>
         <div className="absolute bottom-6 right-6 text-[10px] font-mono text-neutral-600 tracking-widest hidden sm:block">
-          NONVALUE JEWEL // STUDIO +
+          Brutal Studio // STUDIO +
         </div>
       </div>
 
@@ -58,7 +58,7 @@ export default function Hero() {
         {/* Sol Kolon: Marka ve Sanatçı İsim Vurgusu */}
         <div className="lg:col-span-7 flex flex-col justify-center text-left space-y-4 sm:space-y-6">
           
-          {/* MARKA İSMİ VURGUSU (NONVALUE JEWEL) */}
+          {/* MARKA İSMİ VURGUSU (Brutal Studio) */}
           <div className="inline-flex items-center gap-2 sm:gap-3">
             <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
             <span className="px-2.5 py-1 bg-white/10 border border-white/20 text-white font-mono text-[10px] sm:text-xs uppercase tracking-[0.25em] sm:tracking-[0.3em] backdrop-blur-xs">
@@ -69,11 +69,11 @@ export default function Hero() {
             </span>
           </div>
 
-          {/* MÜŞTERİNİN / SANATÇININ KENDİ İSMİ VURGUSU (DERİN BUSE DEMİRKAYA) */}
+          {/* MÜŞTERİNİN / SANATÇININ KENDİ İSMİ VURGUSU (Brutal Studio) */}
           <div className="space-y-1 sm:space-y-2">
             <h1 className="font-serif text-3xl sm:text-6xl lg:text-8xl tracking-tight text-white uppercase leading-[0.92]">
-              Derin Buse <br />
-              <span className="italic font-light text-neutral-300">Demirkaya</span>
+              Brutal <br />
+              <span className="italic font-light text-neutral-300">Studio</span>
             </h1>
           </div>
 
@@ -136,8 +136,8 @@ export default function Hero() {
             {/* Eser Görseli */}
             <div className="relative w-full h-full overflow-hidden bg-black">
               <Image
-                src="/artworks/744a7950cff34beaff3f06e308a540a0.jpg"
-                alt="Selflove - Derin Buse Demirkaya"
+                src="/placeholder.svg"
+                alt="Study - Brutal Studio"
                 fill
                 priority
                 sizes="(max-width: 768px) 90vw, 450px"
@@ -147,7 +147,7 @@ export default function Hero() {
 
               {/* Sol Üst Eser Rozeti */}
               <div className="absolute top-3 left-3 bg-black/80 backdrop-blur-xs border border-white/15 px-2.5 py-1 text-[9px] font-mono tracking-widest uppercase text-white">
-                NV-OBJECT // 2024
+                BS-OBJECT
               </div>
 
               {/* Sağ Üst 1/1 Rozeti */}
@@ -158,7 +158,7 @@ export default function Hero() {
               {/* Alt Eser Bilgi Şeridi */}
               <div className="absolute bottom-3 left-3 right-3 p-3 bg-black/85 backdrop-blur-xs border border-white/10 font-mono text-[10px] text-neutral-300">
                 <div className="flex justify-between items-center text-white font-serif text-sm uppercase">
-                  <span>Selflove</span>
+                  <span>Study</span>
                   <span className="text-amber-400 font-mono text-xs">₺3.200</span>
                 </div>
                 <div className="text-neutral-400 text-[9px] mt-0.5 uppercase tracking-wider">

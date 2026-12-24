@@ -7,3 +7,12 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Brutal Studio
+
+Önce README.md ve docs/ROADMAP.md dosyalarını okuyun. Yalnız bu depoda çalışın.
+Eski projeden ortam dosyası, kimlik bilgisi veya veri taşımayın. npm komutlarını kullanın.
+Yayımlama ve gerçek müşteri verisi kullanımı ayrı kararlardır.
+Her fazın sonunda kontrolleri çalıştırın, kalan sorunları CHANGELOG.md ve docs/PROJECT.md içinde kaydedin. Yalnız kendi değişikliklerinizi yerel Git geçmişine ekleyin.
+
+Aktif dal feature/artist-platform. main üzerinde çalışmayın. Üretim verilerine dokunmayın.

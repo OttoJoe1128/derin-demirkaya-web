@@ -374,7 +374,7 @@ export default function QuickSearchModal({ isOpen, onClose }: QuickSearchModalPr
               </span>
             </div>
             <div className="flex items-center gap-2 ml-auto">
-              <span className="text-neutral-400">nonvalue // quick telemetry search</span>
+              <span className="text-neutral-400">Brutal Studio // quick telemetry search</span>
             </div>
           </div>
         </motion.div>

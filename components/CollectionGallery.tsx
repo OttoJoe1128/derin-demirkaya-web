@@ -28,7 +28,7 @@ export default function CollectionGallery({ artworks }: CollectionGalleryProps) 
   }, [artworks, language]);
 
   const categories = [
-    { id: 'ALL', label: isEn ? 'FULL INVENTORY' : 'TÜM ENVANTER', count: localizedArtworks.length, code: 'NV-ALL' },
+    { id: 'ALL', label: isEn ? 'FULL INVENTORY' : 'TÜM ENVANTER', count: localizedArtworks.length, code: 'BS-ALL' },
     { id: 'OBJECT', label: 'OBJECT', count: localizedArtworks.filter((a) => a.collectionName.includes('object')).length, code: 'AXIS-01' },
     { id: 'SPACE', label: 'SPACE', count: localizedArtworks.filter((a) => a.collectionName.includes('space')).length, code: 'AXIS-02' },
     { id: 'LINE', label: 'LINE', count: localizedArtworks.filter((a) => a.collectionName.includes('line')).length, code: 'AXIS-03' },
@@ -225,7 +225,7 @@ export default function CollectionGallery({ artworks }: CollectionGalleryProps) 
         {/* Aks Açıklama Şeridi */}
         <div className="mt-3 sm:mt-4 pt-2.5 sm:pt-3 border-t border-neutral-200 text-[10px] sm:text-[11px] font-mono text-neutral-600 flex flex-col sm:flex-row justify-between gap-1 sm:gap-2">
           <span className="line-clamp-1 sm:line-clamp-none">
-            {activeCategory === 'ALL' && (isEn ? 'FULL ARCHIVE: All Specimen Records Produced Between 2018–2025' : 'TÜM ARŞİV: 2018–2025 Tarihleri Arasında Üretilen Tüm Eser Kayıtları')}
+            {activeCategory === 'ALL' && (isEn ? 'Full archive' : 'Tüm arşiv')}
             {activeCategory === 'OBJECT' && (isEn ? 'OBJECT: Sculptural jewelry and metallic explorations in direct dialogue with the body' : 'OBJECT: Doğrudan bedenle temas eden heykelsi takı ve maden araştırmaları')}
             {activeCategory === 'SPACE' && (isEn ? 'SPACE: Spatial sculptures and installations where jewelry expands beyond the human body' : 'SPACE: Takının bedenden mekana taştığı mekansal heykeller ve enstalasyonlar')}
             {activeCategory === 'LINE' && (isEn ? 'LINE: Drawings, sketches and process traces of paper, flame and material encounters' : 'LINE: Kağıt, ateş ve malzeme karşılaşmalarına ait eskiz ve süreç izleri')}
@@ -300,7 +300,7 @@ export default function CollectionGallery({ artworks }: CollectionGalleryProps) 
                   <div className="flex items-center justify-between border-b border-neutral-950 pb-2 mb-2.5 sm:pb-2.5 sm:mb-3 text-[10px] sm:text-xs font-mono uppercase tracking-widest">
                     <div className="flex items-center gap-1.5 sm:gap-2">
                       <span className="font-bold text-neutral-950">[+]</span>
-                      <span className="font-bold">NV-24-{String(idx + 1).padStart(2, '0')}</span>
+                      <span className="font-bold">BS-24-{String(idx + 1).padStart(2, '0')}</span>
                     </div>
                     <div>
                       {item.isUniquePiece ? (
@@ -431,7 +431,7 @@ export default function CollectionGallery({ artworks }: CollectionGalleryProps) 
                 <div className="flex items-center justify-between border-b border-neutral-950 pb-2 mb-3 text-[10px] font-mono tracking-widest uppercase">
                   <div className="flex items-center gap-1.5 font-bold">
                     <span>[+]</span>
-                    <span>NV-24-{String(idx + 1).padStart(2, '0')}</span>
+                    <span>BS-24-{String(idx + 1).padStart(2, '0')}</span>
                   </div>
                   <div className="flex items-center gap-2 text-neutral-600">
                     <span>{item.year}</span>
@@ -509,7 +509,7 @@ export default function CollectionGallery({ artworks }: CollectionGalleryProps) 
 
                   {/* Aksiyona Çağrı */}
                   <div className="mt-4 pt-2 border-t border-neutral-950 flex justify-between items-center text-[10px] font-mono uppercase">
-                    <span className="text-neutral-500">{item.collectionName.replace('nonvalue — ', '')}</span>
+                    <span className="text-neutral-500">{item.collectionName.replace('Brutal Studio — ', '')}</span>
                     <Link
                       href={`/koleksiyon/${item.id}`}
                       className="font-bold text-neutral-950 hover:underline flex items-center gap-1"
@@ -550,7 +550,7 @@ export default function CollectionGallery({ artworks }: CollectionGalleryProps) 
               {filteredArtworks.map((item, idx) => (
                 <tr key={item.id} className="hover:bg-neutral-100 transition-colors">
                   <td className="py-3 px-4 font-bold border-r border-neutral-200">
-                    NV-24-{String(idx + 1).padStart(2, '0')}
+                    BS-24-{String(idx + 1).padStart(2, '0')}
                   </td>
                   <td className="py-2 px-4 border-r border-neutral-200 w-16">
                     <div className="relative w-12 h-12 bg-neutral-200 border border-neutral-950">
@@ -568,7 +568,7 @@ export default function CollectionGallery({ artworks }: CollectionGalleryProps) 
                     </Link>
                   </td>
                   <td className="py-3 px-4 border-r border-neutral-200 text-neutral-600">
-                    {item.collectionName.replace('nonvalue — ', '').toUpperCase()}
+                    {item.collectionName.replace('Brutal Studio — ', '').toUpperCase()}
                   </td>
                   <td className="py-3 px-4 border-r border-neutral-200 max-w-[180px] truncate text-neutral-800">
                     {item.material}

@@ -70,7 +70,7 @@ export default function AdminLoginGate({ onSuccess }: AdminLoginGateProps) {
         >
           <div className="w-2.5 h-2.5 rounded-full bg-[#00FF66] shadow-[0_0_8px_#00FF66]" />
           <span className="font-mono text-xs tracking-[0.25em] uppercase text-neutral-300">
-            nonvalue studio // 2026
+            Brutal Studio // 2026
           </span>
         </Link>
 
@@ -192,7 +192,7 @@ export default function AdminLoginGate({ onSuccess }: AdminLoginGateProps) {
           ← Vitrine Dön (Ana Sayfa)
         </Link>
         <div>
-          PROTECTED BY AES-256 SESSION COOKIE // DERİN BUSE DEMİRKAYA
+          PROTECTED BY AES-256 SESSION COOKIE // Brutal Studio
         </div>
       </footer>
     </div>

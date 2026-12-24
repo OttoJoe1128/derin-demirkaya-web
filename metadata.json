@@ -1,6 +1,1 @@
-{
-  "name": "Derin Demirkaya",
-  "description": "nonvalue • contemporary jewelry, spatial objects and archive by Derin Buse Demirkaya.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
+{"name":"Brutal Studio","description":"Artist portfolio","requestFramePermissions":[]}

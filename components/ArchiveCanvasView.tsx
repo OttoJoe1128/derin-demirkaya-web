@@ -1,5 +1,7 @@
 'use client';
 
+import CatalogStatus from './CatalogStatus';
+
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -29,15 +31,21 @@ export default function ArchiveCanvasView({ lang = 'tr' }: ArchiveCanvasViewProp
   const [artworks, setArtworks] = useState<ArtworkDetail[]>(ARTWORKS_DATA);
 
   // Canlı Stüdyo CMS Eser ve Koordinat Senkronizasyonu
+  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   useEffect(() => {
     fetch('/api/artworks')
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error('Catalog unavailable');
+        return res.json();
+      })
       .then((data) => {
-        if (data.artworks && Array.isArray(data.artworks) && data.artworks.length > 0) {
+        if (!Array.isArray(data.artworks)) throw new Error('Invalid catalog');
+        setStatus('ready');
+        if (data.artworks.length > 0) {
           setArtworks(data.artworks);
         }
       })
-      .catch((err) => console.warn('Could not fetch archive artworks:', err));
+      .catch(() => setStatus('error'));
   }, []);
 
   // Tuval Konumu ve Zoom (Mobilde başlangıç ölçeği 0.55)
@@ -132,6 +140,8 @@ export default function ArchiveCanvasView({ lang = 'tr' }: ArchiveCanvasViewProp
     const muted = soundFx.toggleMute();
     setIsMuted(muted);
   };
+
+  if (!artworks.length) return <CatalogStatus en={isEn} status={status} />;
 
   return (
     <div
@@ -382,7 +392,7 @@ export default function ArchiveCanvasView({ lang = 'tr' }: ArchiveCanvasViewProp
                   </div>
 
                   <span className="font-mono text-[9px] text-neutral-500 uppercase">
-                    NV-ARCHIVE // ID #{selectedArtwork.id}
+                    BS-ARCHIVE // ID #{selectedArtwork.id}
                   </span>
                 </div>
               </div>

@@ -3,6 +3,9 @@ import { authorizeRoute } from "@/lib/auth";
 import { createClient } from "@supabase/supabase-js";
 
 export async function POST(req: NextRequest) {
+  if (process.env.NEXT_PUBLIC_STUDIO_LIVE !== "1") {
+    return NextResponse.json({ error: "Preview is read-only" }, { status: 403 });
+  }
   try {
     const auth = await authorizeRoute(req, ["admin", "artist"]);
     if (auth.errorResponse) return auth.errorResponse;

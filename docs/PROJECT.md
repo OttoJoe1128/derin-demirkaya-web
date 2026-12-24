@@ -1,0 +1,30 @@
+# Faz 0 · teknik başlangıç
+
+Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4 ve Framer Motion. Dil rotaları app/[lang] içinde. Ana gezinme components/SpatialLayoutShell.tsx bileşeninde. Yönetim arayüzü app/admin, veri katmanı lib/admin-store.ts, PostgreSQL şeması db/schema.ts içinde.
+
+## Yayın öncesi öncelikler
+
+- ArtworkClient.handleOrderSubmit sunucu yanıtı olmadan başarı gösteriyor. Gerçek kayıt dönene kadar onay verme.
+- auth-context.addReservation, Supabase reservations tablosuna yazmaya çalışıyor. Panel workshop_bookings okuyor. Tek kayıt akışı ve eşzamanlı kontenjan kontrolü gerekli.
+- getStoredArtworks boş veritabanına önceki kataloğu ekleyebiliyor. Faz 1 bitmeden veri bağlantısı açma.
+- EditorialMagazinePage için aktif rota yok. Kartları ve ürün referanslarını içerik yönetimine taşı.
+- Yönetici erişimi, gerçek veri yazımı ve ödeme yerel kontrollerin dışında.
+
+## Faz 1 kabul ölçütü
+
+Yeni bir tarayıcı profiliyle iki dilde sayfalar, API listeleri ve meta etiketler eski müşterinin adını, fotoğraflarını, bağlantılarını veya kişisel bilgilerini göstermemeli. Boş liste ekranlarını ve doğrudan eser adreslerini ayrı kontrol et.
+
+## Kontrol kaydı
+
+- Node 22.23.4, npm 10.9.9. TypeScript bağımsız kontrolü geçti.
+- ESLint başlangıçta 10 no-explicit-any hatası veriyor. app/admin/page.tsx ve app/api/admin/upload/route.ts içinde birer, db/schema.ts içinde iki ve lib/admin-store.ts içinde altı hata bulunuyor.
+- İki GET işleyicisi ortam değişkenleri olmadan doğrudan çalıştırıldı. Her ikisi de 200 döndürdü. Bellekte 10 eser ve 0 atölye vardı.
+- Turbopack yerel port açamadığı için geliştirme ve derleme komutları Webpack kullanıyor. Next.js middleware geçişi ve Edge uyumluluk uyarıları ayrıca ele alınacak.
+- Webpack üretim derlemesi geçti. 41 statik çıktı üretildi. Geçici yerel sunucuda /tr, /en, /tr/shop, /tr/arsiv, /tr/atolye, /admin ve iki liste API kontrolü geçti. Tarayıcı etkileşimi ve oturum açma sınanmadı.
+- Yerel npm start yanıt verdi. Next.js standalone dağıtımı için .next/standalone/server.js kullanılmasını öneriyor. Üretim dağıtımı bu fazda yapılmadı.
+
+## Faz 1 · önizleme kontrolü
+
+Vercel önizleme değişkeni ile yerel Webpack derlemesi ve TypeScript kontrolü geçti. 40 statik çıktı oluştu. scripts/smoke.mjs 25 yanıtı doğruladı. Her iki dilde sayfalar ve yönetim giriş sayfası açıldı. Eser ve seans listeleri boş, eski 1 numaralı eser adresleri 404, yönetim ve oturum servisleri 403 döndü. robots.txt taramayı kapatıyor.
+
+ESLint önceki 10 any hatasını bildiriyor. Edge Runtime, middleware ve yerel standalone uyarıları sürüyor. Görsel tarayıcı testleri, üretim oturumları ve Supabase yazma işlemleri yapılmadı. Bu dalda kullanımdan kaldırılan içerikler Git geçmişinde ve mevcut üretim verilerinde bulunabilir.

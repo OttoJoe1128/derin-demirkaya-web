@@ -1,15 +1,13 @@
 {
-  "name": "derin-demirkaya-web",
+  "name": "brutal-studio",
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev -p 3000 -H 0.0.0.0",
-    "build": "next build",
-    "start": "next start",
+    "dev": "node scripts/local.mjs dev",
+    "build": "node scripts/local.mjs build",
+    "start": "node scripts/local.mjs start",
     "lint": "eslint",
-    "db:generate": "drizzle-kit generate",
-    "db:push": "drizzle-kit push",
-    "db:studio": "drizzle-kit studio"
+    "typecheck": "tsc --noEmit --incremental false"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.116.0",

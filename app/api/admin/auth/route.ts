@@ -9,7 +9,7 @@ const TOKEN_EXPIRY = "7d";
 
 // Master Studio Şifre Listesi (Yalnızca Ortam Değişkeni)
 const VALID_PASSWORDS = [
-  process.env.ADMIN_PASSWORD,
+  process.env.NEXT_PUBLIC_STUDIO_LIVE === "1" && process.env.ADMIN_PASSWORD,
 ].filter(Boolean) as string[];
 
 /**
@@ -72,9 +72,9 @@ export async function POST(req: NextRequest) {
       fullName: string;
       role: "admin" | "artist";
     } = {
-      userId: "usr-admin-derin",
-      email: email ? String(email).trim().toLowerCase() : "derinbusedemirkaya@gmail.com",
-      fullName: "Derin Buse Demirkaya",
+      userId: "studio-admin",
+      email: email ? String(email).trim().toLowerCase() : "studio@example.com",
+      fullName: "Brutal Studio",
       role: "admin",
     };
 

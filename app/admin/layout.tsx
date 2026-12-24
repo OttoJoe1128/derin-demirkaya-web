@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Sanatçı Stüdyosu & CMS | Derin Buse Demirkaya",
-  description: "Derin Buse Demirkaya sanatçı yönetim paneli, tek ekran analitik ve entegre CMS stüdyosu.",
+  title: "Sanatçı Stüdyosu & CMS | Brutal Studio",
+  description: "Brutal Studio sanatçı yönetim paneli, tek ekran analitik ve entegre CMS stüdyosu.",
 };
 
 export default function AdminLayout({

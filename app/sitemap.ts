@@ -4,7 +4,8 @@ import type { MetadataRoute } from 'next';
 import { getStoredArtworks } from '@/lib/admin-store';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://nonvaluejewel.com';
+  if (process.env.NEXT_PUBLIC_STUDIO_LIVE !== '1') return [];
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://127.0.0.1:3100';
 
   const staticPages = [
     '',

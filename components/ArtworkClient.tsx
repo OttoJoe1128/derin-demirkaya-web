@@ -36,7 +36,6 @@ interface ArtworkClientProps {
  *   ve siyah gradient gölgeler TAMAMEN SİLİNDİ. Saf, pürüzsüz fotoğraflar.
  * 
  * KURAL 4:
- * - Tüm mailto bağlantıları: derinbusedemirkaya@gmail.com
  */
 export default function ArtworkClient({ artwork }: ArtworkClientProps) {
   const { language, t } = useLanguage();
@@ -70,9 +69,9 @@ export default function ArtworkClient({ artwork }: ArtworkClientProps) {
   // Eser Görselleri Havuzu
   const displayImages = useMemo(() => {
     return [
-      localizedArtwork.images[0] || '/artworks/744a7950cff34beaff3f06e308a540a0.jpg',
-      localizedArtwork.images[1] || localizedArtwork.images[0] || '/artworks/5f01a919e1659e62d8e4f6367d419720.jpg',
-      localizedArtwork.images[2] || localizedArtwork.images[0] || '/artworks/d579cd77efd0e2e64a2057ab336012b3.jpg',
+      localizedArtwork.images[0] || '/placeholder.svg',
+      localizedArtwork.images[1] || localizedArtwork.images[0] || '/placeholder.svg',
+      localizedArtwork.images[2] || localizedArtwork.images[0] || '/placeholder.svg',
     ];
   }, [localizedArtwork.images]);
 
@@ -94,7 +93,7 @@ export default function ArtworkClient({ artwork }: ArtworkClientProps) {
     if (typeof window !== 'undefined' && navigator.share) {
       try {
         await navigator.share({
-          title: `${localizedArtwork.title} — Derin Demirkaya`,
+          title: `${localizedArtwork.title} — Brutal Studio`,
           text: localizedArtwork.description,
           url: window.location.href,
         });

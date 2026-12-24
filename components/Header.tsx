@@ -52,10 +52,10 @@ export default function Header() {
             className="flex flex-col group shrink-0"
           >
             <span className="font-serif text-xl sm:text-2xl tracking-tight text-neutral-950 uppercase group-hover:opacity-75 transition-opacity">
-              Derin Buse Demirkaya
+              Brutal Studio
             </span>
             <span className="text-[9px] sm:text-[10px] font-mono tracking-[0.25em] text-neutral-500 uppercase -mt-1">
-              nonvalue jewel • 2018–2025
+              Brutal Studio
             </span>
           </Link>
 

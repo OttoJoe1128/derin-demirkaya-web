@@ -42,7 +42,7 @@ export default function CertificateOfAuthenticityModal({
 
   // Deterministik ama gerçekçi sertifika seri numarası ve kriptografik sicil kodu
   const cleanId = artwork.id.replace(/[^a-zA-Z0-9]/g, '');
-  const certSerial = `DD-COA-${artwork.year || '2025'}-${cleanId.padStart(4, '0').toUpperCase()}`;
+  const certSerial = `BS-COA-${artwork.year || '2025'}-${cleanId.padStart(4, '0').toUpperCase()}`;
   const archiveHash = `SHA256:7f9a${cleanId.slice(0, 4)}e84b2c1f${artwork.slug?.slice(0, 3) || 'art'}901dd`;
 
   const handleCopySerial = () => {
@@ -149,7 +149,7 @@ export default function CertificateOfAuthenticityModal({
             <div className="text-center space-y-2 pb-6 border-b border-neutral-800 print:border-neutral-300">
               <div className="flex items-center justify-center gap-2 font-mono text-[10px] sm:text-xs text-amber-400 uppercase tracking-[0.3em]">
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>DERİN DEMİRKAYA ATELIER • MASTER REGISTRY</span>
+                <span>Brutal Studio ATELIER • MASTER REGISTRY</span>
                 <Sparkles className="w-3.5 h-3.5" />
               </div>
 
@@ -159,8 +159,8 @@ export default function CertificateOfAuthenticityModal({
 
               <p className="font-mono text-[11px] text-neutral-400 print:text-neutral-600 tracking-wider">
                 {isEn
-                  ? 'NONVALUE / OBJECT — INDEPENDENT ARCHIVAL SPECIMEN CERTIFICATION'
-                  : 'NONVALUE / OBJECT — BAĞIMSIZ HEYKELSİ FORM VE ATÖLYE SERİSİ ONAYI'}
+                  ? 'Brutal Studio / OBJECT — INDEPENDENT ARCHIVAL SPECIMEN CERTIFICATION'
+                  : 'Brutal Studio / OBJECT — BAĞIMSIZ HEYKELSİ FORM VE ATÖLYE SERİSİ ONAYI'}
               </p>
             </div>
 
@@ -292,7 +292,7 @@ export default function CertificateOfAuthenticityModal({
                       </div>
                     ) : (
                       <div className="font-mono text-sm text-white print:text-black font-medium">
-                        {collectorName || (isEn ? 'Derin Demirkaya Studio Archive (Open Specimen)' : 'Derin Demirkaya Stüdyo Arşivi (Kayıtlı Eser)')}
+                        {collectorName || (isEn ? 'Brutal Studio Archive (Open Specimen)' : 'Brutal Studio Stüdyo Arşivi (Kayıtlı Eser)')}
                       </div>
                     )}
                   </div>
@@ -311,8 +311,8 @@ export default function CertificateOfAuthenticityModal({
             <div className="pt-6 mt-6 border-t border-neutral-800 print:border-neutral-300 font-sans text-xs text-neutral-300 print:text-neutral-700 leading-relaxed">
               <p className="italic">
                 {isEn
-                  ? '“This document certifies that the artwork described above is a certified authentic original work created by artist and metalsmith Derin Buse Demirkaya. It was hand-formed through elemental fire fusion and artisan lost-wax metallurgy, permanently recorded in the Studio Registry.”'
-                  : '“İşbu belge; yukarıda özellikleri ve sicil numarası belirtilen eserin sanatçı ve tasarımcı Derin Buse Demirkaya tarafından bizzat tasarlandığını, doğrudan ocak ateşi, ergitme ve kayıp mum el dökümü teknikleriyle stüdyoda üretildiğini ve Derin Demirkaya Resmi Eser Siciline kaydedildiğini tasdik eder.”'}
+                  ? 'Preview only. This sample does not certify authenticity.'
+                  : 'Örnek belge. Özgünlük kanıtı olarak kullanılamaz.'}
               </p>
             </div>
 
@@ -331,7 +331,7 @@ export default function CertificateOfAuthenticityModal({
                     <div className="truncate max-w-[140px] text-[8px]">
                       {archiveHash}
                     </div>
-                    <div>LAT: 38.4192° N / LON: 27.1287° E</div>
+                    <div>STUDIO ARCHIVE</div>
                   </div>
                 </div>
               </div>
@@ -339,9 +339,9 @@ export default function CertificateOfAuthenticityModal({
               {/* 2. Sanatçı Islak İmza / Mühür Temsili */}
               <div className="text-center space-y-1 sm:order-none">
                 <div className="h-10 flex items-center justify-center">
-                  {/* Derin Demirkaya Kaligrafik İmza Efekti */}
+                  {/* Brutal Studio Kaligrafik İmza Efekti */}
                   <span className="font-serif italic text-xl sm:text-2xl text-amber-200 print:text-black tracking-wider transform -rotate-3 select-none">
-                    Derin Buse Demirkaya
+                    Brutal Studio
                   </span>
                 </div>
                 <div className="border-t border-neutral-700 print:border-black pt-1">
@@ -355,13 +355,13 @@ export default function CertificateOfAuthenticityModal({
               <div className="flex justify-end items-center">
                 <div className="w-20 h-20 rounded-full border-2 border-dashed border-amber-400/70 print:border-black flex flex-col items-center justify-center text-center p-1 relative shadow-inner">
                   <span className="font-mono text-[7px] text-amber-300 print:text-black font-bold uppercase tracking-tighter">
-                    DERİN DEMİRKAYA
+                    Brutal Studio
                   </span>
                   <span className="font-serif text-[10px] text-white print:text-black font-bold my-0.5">
                     ATELIER
                   </span>
                   <span className="font-mono text-[6px] text-neutral-400 print:text-neutral-600 uppercase tracking-widest">
-                    GENUINE • 2025
+                    DEMO
                   </span>
                 </div>
               </div>
@@ -371,7 +371,7 @@ export default function CertificateOfAuthenticityModal({
 
           {/* Alt bilgi şeridi */}
           <div className="flex flex-wrap items-center justify-between text-[10px] font-mono text-neutral-500 print:text-neutral-600 pt-2 border-t border-neutral-800 print:border-neutral-300">
-            <span>ISSUED IN TURKEY • NONVALUE EXPERIMENTAL METAL CRAFT</span>
+            <span>BRUTAL STUDIO • DEMO</span>
             <span>VERIFIED ON AIS CLOUD MASTER DATA</span>
           </div>
 

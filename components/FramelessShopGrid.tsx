@@ -1,5 +1,7 @@
 'use client';
 
+import CatalogStatus from './CatalogStatus';
+
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -25,11 +27,17 @@ export default function FramelessShopGrid({ lang }: FramelessShopGridProps) {
     }))
   );
 
+  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   useEffect(() => {
     fetch('/api/artworks')
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error('Catalog unavailable');
+        return res.json();
+      })
       .then((data) => {
-        if (data.artworks && Array.isArray(data.artworks) && data.artworks.length > 0) {
+        if (!Array.isArray(data.artworks)) throw new Error('Invalid catalog');
+        setStatus('ready');
+        if (data.artworks.length > 0) {
           setArtworks(
             data.artworks.map((item: ArtworkDetail) => ({
               id: item.id,
@@ -38,8 +46,10 @@ export default function FramelessShopGrid({ lang }: FramelessShopGridProps) {
           );
         }
       })
-      .catch((err) => console.warn('Could not fetch artworks:', err));
+      .catch(() => setStatus('error'));
   }, []);
+
+  if (!artworks.length) return <CatalogStatus en={lang === "en"} status={status} />;
 
   return (
     <div className="min-h-screen w-full bg-black select-none">

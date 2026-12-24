@@ -1,5 +1,7 @@
 'use client';
 
+import CatalogStatus from './CatalogStatus';
+
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -32,19 +34,25 @@ export default function CollectionPageClient({ lang: initialLang }: CollectionPa
   const langPrefix = isEn ? '/en' : '/tr';
 
   const [artworksList, setArtworksList] = useState<ArtworkDetail[]>(ARTWORKS_DATA);
-  const [activeArtwork, setActiveArtwork] = useState<ArtworkDetail>(() => ARTWORKS_DATA[0] || null);
+  const [activeArtwork, setActiveArtwork] = useState<ArtworkDetail | null>(null);
 
   // Veritabanı veya API'deki güncel eserleri dinamik çek (veri kaybı sıfır)
+  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   useEffect(() => {
     fetch('/api/artworks')
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error('Catalog unavailable');
+        return res.json();
+      })
       .then((data) => {
-        if (data.artworks && Array.isArray(data.artworks) && data.artworks.length > 0) {
+        if (!Array.isArray(data.artworks)) throw new Error('Invalid catalog');
+        setStatus('ready');
+        if (data.artworks.length > 0) {
           setArtworksList(data.artworks);
           setActiveArtwork((prev) => prev || data.artworks[0]);
         }
       })
-      .catch((err) => console.warn('Could not fetch dynamic artworks in collection index:', err));
+      .catch(() => setStatus('error'));
   }, []);
 
   const handleItemHover = (artwork: ArtworkDetail) => {
@@ -52,6 +60,8 @@ export default function CollectionPageClient({ lang: initialLang }: CollectionPa
       setActiveArtwork(artwork);
     }
   };
+
+  if (!artworksList.length) return <CatalogStatus en={isEn} status={status} />;
 
   return (
     <div className="relative w-full min-h-[calc(100vh-5rem)] lg:h-[calc(100dvh-5.5rem)] bg-[#050608] text-neutral-100 px-4 sm:px-8 lg:px-12 py-3 sm:py-5 flex flex-col justify-between overflow-hidden select-none">
@@ -133,7 +143,7 @@ export default function CollectionPageClient({ lang: initialLang }: CollectionPa
                     className="relative w-full h-full"
                   >
                     <Image
-                      src={activeArtwork.images[0] || '/artworks/4107f9b51db8c3dbac92156e1eebba6e.jpg'}
+                      src={activeArtwork.images[0] || '/placeholder.svg'}
                       alt={activeArtwork.title}
                       fill
                       className="object-cover"
@@ -213,14 +223,14 @@ export default function CollectionPageClient({ lang: initialLang }: CollectionPa
       {/* 3. ALT BİLGİ & MASTER SAYAÇ */}
       <footer className="w-full border-t border-neutral-800/80 pt-2.5 flex flex-col sm:flex-row items-center justify-between text-[10px] sm:text-[11px] font-mono text-neutral-500 gap-1.5 shrink-0">
         <div className="flex items-center gap-3">
-          <span>NONVALUE MASTER REGISTER</span>
+          <span>Brutal Studio MASTER REGISTER</span>
           <span>•</span>
           <span>{artworksList.length} {isEn ? 'WORKS RECORDED' : 'ESER KAYITLI'}</span>
         </div>
         <div className="flex items-center gap-3 text-neutral-400">
-          <span>DERİN BUSE DEMİRKAYA</span>
+          <span>Brutal Studio</span>
           <span>•</span>
-          <span>KARAKÖY ATÖLYE // 2026</span>
+          <span>STUDIO</span>
         </div>
       </footer>
     </div>

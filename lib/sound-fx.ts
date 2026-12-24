@@ -7,7 +7,7 @@ class SoundManager {
 
   constructor() {
     if (typeof window !== 'undefined') {
-      const storedMute = localStorage.getItem('derin_sound_muted');
+      const storedMute = localStorage.getItem('studio_sound_muted');
       this.isMuted = storedMute === 'true';
     }
   }
@@ -33,7 +33,7 @@ class SoundManager {
   public setMuted(muted: boolean) {
     this.isMuted = muted;
     if (typeof window !== 'undefined') {
-      localStorage.setItem('derin_sound_muted', String(muted));
+      localStorage.setItem('studio_sound_muted', String(muted));
     }
   }
 

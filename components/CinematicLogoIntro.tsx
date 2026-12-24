@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { soundFx } from '@/lib/sound-fx';
@@ -20,7 +19,6 @@ export default function CinematicLogoIntro() {
   const pathname = usePathname();
   const isHomePage = pathname === '/' || pathname === '/tr' || pathname === '/en';
   const [isAnimationFinished, setIsAnimationFinished] = useState(false);
-  const [imgError, setImgError] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
 
   // Mobil ekran kontrolü (ekran taşmasını engellemek için)
@@ -68,7 +66,7 @@ export default function CinematicLogoIntro() {
       )}
 
       {/* 
-        KURAL 1 & 2 & 3: Ekranın Üst-Ortasındaki Bağımsız nonvalue Logosu (z-[101])
+        KURAL 1 & 2 & 3: Ekranın Üst-Ortasındaki Bağımsız Brutal Studio Logosu (z-[101])
         - Kesinlikle perdenin önündedir (z-[101])
         - Mobilde ekran genişliğini aşmayacak şekilde güvenli max-w-[85vw]
         - Açılışta 3 saniye ekran merkezinde beyaz olarak parlar
@@ -97,30 +95,11 @@ export default function CinematicLogoIntro() {
             href={homeHref}
             onClick={() => soundFx.playClick()}
             className="relative flex items-center justify-center group focus:outline-none focus-visible:ring-1 focus-visible:ring-amber-400/50"
-            title={currentLang === 'en' ? 'nonvalue — Home' : 'nonvalue — Ana Sayfa'}
+            title={currentLang === 'en' ? 'Brutal Studio — Home' : 'Brutal Studio — Ana Sayfa'}
           >
             <div className="relative flex items-center justify-center px-2 sm:px-4 py-1.5 sm:py-2 max-w-[85vw]">
               {/* Garanti Bembeyaz Tipografik Karşılık (Görsel gecikse veya hata verse dahi siyah ekranda asla kaybolmaz) */}
-              <span
-                className={`font-serif text-xl sm:text-2xl md:text-3xl tracking-[0.25em] text-white lowercase select-none drop-shadow-[0_2px_16px_rgba(255,255,255,0.7)] ${
-                  !imgError ? 'sr-only' : 'block'
-                }`}
-              >
-                nonvalue
-              </span>
-
-              {/* Vektörel / Görsel Beyaz Logo */}
-              {!imgError && (
-                <Image
-                  src="/nonvalue-wordmark-white.svg"
-                  alt="nonvalue"
-                  width={240}
-                  height={48}
-                  priority
-                  onError={() => setImgError(true)}
-                  className="h-7 sm:h-8 md:h-10 w-auto max-w-[75vw] sm:max-w-none object-contain filter drop-shadow-[0_2px_20px_rgba(255,255,255,0.6)] group-hover:opacity-85 transition-opacity"
-                />
-              )}
+              <span className="tracking-widest text-white">BRUTAL STUDIO</span>
             </div>
           </Link>
         </motion.div>

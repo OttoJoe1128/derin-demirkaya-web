@@ -55,7 +55,7 @@ function CuratedSpecimenCard({
           fill
           sizes="(max-width: 768px) 100vw, 320px"
           className="object-cover group-hover:scale-105 transition-transform duration-500"
-          onError={() => setImgSrc('/artworks/744a7950cff34beaff3f06e308a540a0.jpg')}
+          onError={() => setImgSrc('/placeholder.svg')}
         />
         <span className="absolute top-2 left-2 bg-neutral-950/80 font-mono text-[9px] px-2 py-0.5 text-neutral-400 border border-neutral-800">
           REF. {specimen.refNum}
@@ -267,8 +267,8 @@ export default function EditorialMagazinePage({ lang, dict }: Props) {
       desc: spread2.card1.desc,
       purity: spread2.card1.purity,
       weight: spread2.card1.weight,
-      image: '/artworks/744a7950cff34beaff3f06e308a540a0.jpg',
-      href: `${langPrefix}/koleksiyon/1`,
+      image: '/placeholder.svg',
+      href: `${langPrefix}/koleksiyon`,
     },
     {
       id: '4',
@@ -277,8 +277,8 @@ export default function EditorialMagazinePage({ lang, dict }: Props) {
       desc: spread2.card2.desc,
       purity: spread2.card2.purity,
       weight: spread2.card2.weight,
-      image: '/artworks/5f01a919e1659e62d8e4f6367d419720.jpg',
-      href: `${langPrefix}/koleksiyon/4`,
+      image: '/placeholder.svg',
+      href: `${langPrefix}/koleksiyon`,
     },
     {
       id: '6',
@@ -287,8 +287,8 @@ export default function EditorialMagazinePage({ lang, dict }: Props) {
       desc: spread2.card3.desc,
       purity: spread2.card3.purity,
       weight: spread2.card3.weight,
-      image: '/artworks/d579cd77efd0e2e64a2057ab336012b3.jpg',
-      href: `${langPrefix}/koleksiyon/6`,
+      image: '/placeholder.svg',
+      href: `${langPrefix}/koleksiyon`,
     },
   ];
 
@@ -342,7 +342,7 @@ export default function EditorialMagazinePage({ lang, dict }: Props) {
           {/* Dokulu & Granüllü Sanatsal Arka Plan Katmanı */}
           <div className="absolute inset-0 pointer-events-none opacity-20 mix-blend-luminosity">
             <Image
-              src="/artworks/744a7950cff34beaff3f06e308a540a0.jpg"
+              src="/placeholder.svg"
               alt="Molten Texture Background"
               fill
               priority
@@ -411,15 +411,15 @@ export default function EditorialMagazinePage({ lang, dict }: Props) {
             {/* Sağ: Hero Specimen Heykel Kartı (Tıklanabilir Link) */}
             <div className="lg:col-span-5 flex justify-center">
               <Link
-                href={`${langPrefix}/koleksiyon/1`}
+                href={`${langPrefix}/koleksiyon`}
                 onClick={() => soundFx.playClick()}
                 onMouseEnter={() => soundFx.playHover()}
                 className="block relative group w-full max-w-sm h-[50vh] sm:h-[54vh] lg:h-[60vh] border border-neutral-800 hover:border-amber-400/80 bg-neutral-900/60 p-3 sm:p-4 backdrop-blur-sm shadow-[0_20px_50px_rgba(0,0,0,0.8)] shrink-0 cursor-pointer transition-all"
               >
                 <div className="relative w-full h-full overflow-hidden bg-neutral-950">
                   <Image
-                    src="/artworks/4107f9b51db8c3dbac92156e1eebba6e.jpg"
-                    alt={`${spread1.specimenTitle} — nonvalue jewel`}
+                    src="/placeholder.svg"
+                    alt={`${spread1.specimenTitle} — Brutal Studio`}
                     fill
                     priority
                     sizes="(max-width: 768px) 100vw, 460px"
@@ -562,7 +562,7 @@ export default function EditorialMagazinePage({ lang, dict }: Props) {
             <div className="lg:col-span-7 flex justify-center">
               <div className="relative h-[38vh] sm:h-[48vh] max-h-[440px] w-full aspect-[16/10] border border-neutral-800 bg-neutral-900 overflow-hidden shadow-2xl group shrink-0">
                 <Image
-                  src="/artworks/744a7950cff34beaff3f06e308a540a0.jpg"
+                  src="/placeholder.svg"
                   alt="Atölye Döküm İşlemi"
                   fill
                   sizes="(max-width: 1024px) 100vw, 700px"
@@ -618,8 +618,8 @@ export default function EditorialMagazinePage({ lang, dict }: Props) {
               <div className="relative w-full max-w-[280px] h-[46vh] sm:h-[52vh] max-h-[460px] aspect-[3/4] border border-neutral-700 bg-neutral-950 p-2 shadow-xl shrink-0">
                 <div className="relative w-full h-[88%] overflow-hidden bg-neutral-900">
                   <Image
-                    src="/artworks/3fbff7e749e7081a72a2b949196c7ab1.jpg"
-                    alt="Derin Buse Demirkaya — Sanatçı Portresi ve Atölye"
+                    src="/placeholder.svg"
+                    alt="Brutal Studio — Sanatçı Portresi ve Atölye"
                     fill
                     sizes="(max-width: 768px) 100vw, 340px"
                     className="object-cover filter grayscale contrast-125"

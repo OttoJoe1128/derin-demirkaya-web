@@ -41,16 +41,6 @@ import type { AdminOrder, AdminBooking } from "@/lib/admin-store";
 import CertificateOfAuthenticityModal from "@/components/CertificateOfAuthenticityModal";
 import AdminLoginGate from "@/components/AdminLoginGate";
 
-// Hazır Yüksek Çözünürlüklü Stüdyo Fotoğrafı Kütüphanesi (Hızlı Seçim İçin)
-const PRESET_STUDIO_IMAGES = [
-  { label: "selflove (Yüzük)", url: "/artworks/744a7950cff34beaff3f06e308a540a0.jpg" },
-  { label: "uncut (Ham Form)", url: "/artworks/6711ed628aee21b19079e2b143dd0dbf.png" },
-  { label: "tension (Heykelsi)", url: "/artworks/44752606680a4cf18c44863741937f13.jpg" },
-  { label: "Raku Pişirimi (Atölye)", url: "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=1200&q=80" },
-  { label: "Porselen Torna (Stüdyo)", url: "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=1200&q=80" },
-  { label: "Kül & Pigment Laboratuvarı", url: "https://images.unsplash.com/photo-1615486511484-92e172cc4fe0?auto=format&fit=crop&w=1200&q=80" },
-  { label: "Wabi-Sabi Kaplar", url: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=1200&q=80" },
-];
 
 export default function AdminStudioPage() {
   const { user } = useAuth();
@@ -617,7 +607,7 @@ export default function AdminStudioPage() {
     return (
       <div className="min-h-screen bg-[#0a0a0a] flex flex-col items-center justify-center p-6 text-neutral-400 font-mono text-xs select-none">
         <div className="w-8 h-8 border-2 border-neutral-700 border-t-white rounded-full animate-spin mb-4" />
-        <div className="tracking-[0.2em] uppercase text-neutral-300">nonvalue studio // kimlik doğrulanıyor...</div>
+        <div className="tracking-[0.2em] uppercase text-neutral-300">Brutal Studio // kimlik doğrulanıyor...</div>
       </div>
     );
   }
@@ -659,7 +649,7 @@ export default function AdminStudioPage() {
               className="flex flex-col group shrink-0"
             >
               <span className="font-serif text-lg sm:text-xl text-neutral-100 tracking-tight uppercase group-hover:text-amber-400 transition-colors">
-                Derin Demirkaya
+                Brutal Studio
               </span>
               <span className="text-[10px] font-mono tracking-[0.25em] text-amber-400/90 uppercase -mt-0.5">
                 Stüdyo • CMS & Analitik Motoru
@@ -687,7 +677,7 @@ export default function AdminStudioPage() {
             <div className="hidden lg:flex items-center gap-2 border-l border-neutral-800 pl-4 text-xs font-mono text-neutral-400">
               <span className="text-emerald-400 font-bold">●</span>
               <span className="text-neutral-200 font-serif">
-                {adminUser?.fullName || user?.name || "Derin Buse Demirkaya"}
+                {adminUser?.fullName || user?.name || "Brutal Studio"}
               </span>
               <span className="text-[9px] px-1.5 py-0.5 bg-neutral-800 text-neutral-300 border border-neutral-700 uppercase tracking-widest">
                 Master
@@ -1282,7 +1272,7 @@ export default function AdminStudioPage() {
                       soundFx.playClick();
                       setEditingArtwork({
                         title: "",
-                        collectionName: "nonvalue — object (2025)",
+                        collectionName: "Brutal Studio — object (2025)",
                         category: "Heykel & Obje",
                         price: "₺4.200",
                         rawPrice: 4200,
@@ -1294,7 +1284,7 @@ export default function AdminStudioPage() {
                         weight: "240 gr",
                         technique: "Kayıp mum tekniği ve serbest ergitme",
                         description: "",
-                        images: [PRESET_STUDIO_IMAGES[0].url],
+                        images: [],
                         isFeatured: false,
                         archiveCoords: { x: 50, y: 50 },
                         purchaseUrl: "",
@@ -1497,9 +1487,9 @@ export default function AdminStudioPage() {
                         titleEn: "",
                         category: "casting",
                         categoryTitle: "Kayıp Mum & Gümüş Döküm",
-                        instructor: "Derin Buse Demirkaya",
-                        location: "Galata Heykel Stüdyosu, İstanbul",
-                        locationEn: "Galata Studio, Istanbul",
+                        instructor: "Brutal Studio",
+                        location: "",
+                        locationEn: "",
                         durationMinutes: 180,
                         price: "₺3.500",
                         rawPrice: 3500,
@@ -1509,7 +1499,7 @@ export default function AdminStudioPage() {
                         hour: 13,
                         description: "",
                         materialsIncluded: "Modelaj mumu, döküm gümüşü ve bitmiş eser teslimi dahildir.",
-                        imageUrl: "/artworks/744a7950cff34beaff3f06e308a540a0.jpg",
+                        imageUrl: "/placeholder.svg",
                       });
                       setIsWorkshopModalOpen(true);
                     }}
@@ -1537,9 +1527,9 @@ export default function AdminStudioPage() {
                           titleEn: "",
                           category: "casting",
                           categoryTitle: "Kayıp Mum & Gümüş Döküm",
-                          instructor: "Derin Buse Demirkaya",
-                          location: "Galata Heykel Stüdyosu, İstanbul",
-                          locationEn: "Galata Studio, Istanbul",
+                          instructor: "Brutal Studio",
+                          location: "",
+                          locationEn: "",
                           durationMinutes: 180,
                           price: "₺3.500",
                           rawPrice: 3500,
@@ -1549,7 +1539,7 @@ export default function AdminStudioPage() {
                           hour: 13,
                           description: "",
                           materialsIncluded: "Modelaj mumu, döküm gümüşü ve bitmiş eser teslimi dahildir.",
-                          imageUrl: "/artworks/744a7950cff34beaff3f06e308a540a0.jpg",
+                          imageUrl: "/placeholder.svg",
                         });
                         setIsWorkshopModalOpen(true);
                       }}
@@ -2010,7 +2000,7 @@ export default function AdminStudioPage() {
                       setEditingArtwork((prev) => ({ ...prev, title: e.target.value }))
                     }
                     className="w-full bg-[#111] border border-neutral-700 px-3 py-2 text-white focus:border-amber-400 outline-none"
-                    placeholder="Örn: selflove (Heykelsi Form)"
+                    placeholder="Örn: Study (Heykelsi Form)"
                   />
                 </div>
 
@@ -2023,7 +2013,7 @@ export default function AdminStudioPage() {
                       setEditingArtwork((prev) => ({ ...prev, collectionName: e.target.value }))
                     }
                     className="w-full bg-[#111] border border-neutral-700 px-3 py-2 text-white focus:border-amber-400 outline-none"
-                    placeholder="Örn: nonvalue — object (2025)"
+                    placeholder="Örn: Brutal Studio — object (2025)"
                   />
                 </div>
 
@@ -2260,29 +2250,6 @@ export default function AdminStudioPage() {
                   {uploadError && (
                     <p className="text-[11px] text-red-400 font-mono">{uploadError}</p>
                   )}
-                </div>
-
-                {/* Hızlı Seçim Butonları */}
-                <div className="flex flex-wrap gap-2">
-                  {PRESET_STUDIO_IMAGES.map((img) => (
-                    <button
-                      key={img.label}
-                      type="button"
-                      onClick={() => {
-                        soundFx.playClick();
-                        setEditingArtwork((prev) => {
-                          const currentImages = prev?.images || [];
-                          if (!currentImages.includes(img.url)) {
-                            return { ...prev, images: [...currentImages, img.url] };
-                          }
-                          return prev;
-                        });
-                      }}
-                      className="px-2 py-1 bg-neutral-800 hover:bg-neutral-700 text-neutral-300 border border-neutral-700 text-[10px]"
-                    >
-                      + {img.label}
-                    </button>
-                  ))}
                 </div>
 
                 {/* Ana Görsel URL */}
@@ -2522,7 +2489,7 @@ export default function AdminStudioPage() {
                   <label className="block text-neutral-400 mb-1">Eğitmen</label>
                   <input
                     type="text"
-                    value={editingWorkshop.instructor || "Derin Buse Demirkaya"}
+                    value={editingWorkshop.instructor || "Brutal Studio"}
                     onChange={(e) =>
                       setEditingWorkshop((prev) => ({ ...prev, instructor: e.target.value }))
                     }
@@ -2538,7 +2505,7 @@ export default function AdminStudioPage() {
                       setEditingWorkshop((prev) => ({ ...prev, location: e.target.value }))
                     }
                     className="w-full bg-[#111] border border-neutral-700 px-3 py-2 text-white focus:border-amber-400 outline-none"
-                    placeholder="Galata Heykel Stüdyosu"
+                    placeholder=""
                   />
                 </div>
               </div>

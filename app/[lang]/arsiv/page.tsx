@@ -7,7 +7,7 @@ interface Props {
 }
 
 export const metadata: Metadata = {
-  title: "Sinematik Arşiv — Derin Buse Demirkaya | nonvalue jewel",
+  title: "Sinematik Arşiv — Brutal Studio",
   description: "Ateşin dönüştürücü gücüyle şekillenen uzamsal nesne ve heykelsi takı arşivi.",
 };
 

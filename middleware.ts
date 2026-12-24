@@ -27,8 +27,8 @@ async function isAuthorizedAdminEdge(request: NextRequest): Promise<boolean> {
 }
 
 function getLocale(request: NextRequest): Locale {
-  // 1. Önce çereze (cookie) bak: 'NEXT_LOCALE' veya 'derin_lang'
-  const cookieLocale = request.cookies.get('NEXT_LOCALE')?.value || request.cookies.get('derin_lang')?.value;
+  // 1. Önce çereze (cookie) bak: 'NEXT_LOCALE' veya 'studio_lang'
+  const cookieLocale = request.cookies.get('NEXT_LOCALE')?.value || request.cookies.get('studio_lang')?.value;
   if (cookieLocale && isValidLocale(cookieLocale)) {
     return cookieLocale.toLowerCase() as Locale;
   }
@@ -50,6 +50,11 @@ function getLocale(request: NextRequest): Locale {
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  if (process.env.NEXT_PUBLIC_STUDIO_LIVE !== '1' &&
+      (pathname.startsWith('/api/admin/') || pathname.startsWith('/api/auth/'))) {
+    return NextResponse.json({ error: 'Preview is read-only' }, { status: 403 });
+  }
 
   // /api/admin/* hassas rotalarının Edge koruması (/api/admin/auth hariç)
   if (pathname.startsWith('/api/admin') && pathname !== '/api/admin/auth') {

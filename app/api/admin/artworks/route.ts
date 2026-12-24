@@ -68,7 +68,7 @@ export async function POST(req: NextRequest) {
       id: newId,
       slug,
       title: body.title,
-      collectionName: body.collectionName || "nonvalue — object (2025)",
+      collectionName: body.collectionName || "Brutal Studio — object (2025)",
       category: body.category || "Heykel & Obje",
       categoryEn: body.categoryEn || "Sculpture & Object",
       price: body.price || `₺${rawPrice.toLocaleString("tr-TR")}`,
@@ -90,15 +90,15 @@ export async function POST(req: NextRequest) {
       editorialNote: body.editorialNote || "Atölye Arşivi",
       editorialNoteEn: body.editorialNoteEn || "Studio Archive",
       images: Array.isArray(body.images) && body.images.length > 0 ? body.images : [
-        "/artworks/744a7950cff34beaff3f06e308a540a0.jpg"
+        "/placeholder.svg"
       ],
       specs: Array.isArray(body.specs) ? body.specs : [
-        { label: "Koleksiyon", value: body.collectionName || "nonvalue / object" },
+        { label: "Koleksiyon", value: body.collectionName || "Brutal Studio / object" },
         { label: "Maden / Malzeme", value: body.material || "925 Som Gümüş" },
         { label: "Edisyon", value: body.isUniquePiece ? "1/1 — Tek ve Eşsiz Eser" : "Limitli Seri" },
       ],
       specsEn: Array.isArray(body.specsEn) ? body.specsEn : [
-        { label: "Collection", value: body.collectionName || "nonvalue / object" },
+        { label: "Collection", value: body.collectionName || "Brutal Studio / object" },
         { label: "Metal / Material", value: body.materialEn || "925 Sterling Silver" },
         { label: "Edition", value: body.isUniquePiece ? "1/1 — Unique Piece" : "Limited Edition" },
       ],

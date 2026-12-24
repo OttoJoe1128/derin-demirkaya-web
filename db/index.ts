@@ -10,6 +10,9 @@ declare global {
 let dbInstance: ReturnType<typeof drizzle<typeof schema>> | null = null;
 
 export function getDb() {
+  if (process.env.NEXT_PUBLIC_STUDIO_LIVE !== "1") {
+    throw new Error("Preview database access is disabled.");
+  }
   if (dbInstance) {
     return dbInstance;
   }

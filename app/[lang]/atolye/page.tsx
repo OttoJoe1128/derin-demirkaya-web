@@ -7,7 +7,7 @@ interface Props {
 }
 
 export const metadata: Metadata = {
-  title: "Atölye & Pratik — Derin Buse Demirkaya | nonvalue jewel",
+  title: "Atölye & Pratik — Brutal Studio",
   description: "Kayıp mum döküm, sır kimyası, porselen torna ve felsefi heykel zanaatı üzerine stüdyo pratikleri ve rezervasyon.",
 };
 

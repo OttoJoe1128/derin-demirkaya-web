@@ -12,7 +12,7 @@ export async function GET(req: NextRequest) {
     const auth = await authorizeRoute(req, ["admin", "artist"]);
     if (auth.errorResponse) return auth.errorResponse;
 
-    const dbConnected = Boolean(process.env.DATABASE_URL && process.env.DATABASE_URL.trim() !== "");
+    const dbConnected = Boolean(process.env.NEXT_PUBLIC_STUDIO_LIVE === "1" && process.env.DATABASE_URL && process.env.DATABASE_URL.trim() !== "");
 
     // Fetch store data
     const artworks = await getStoredArtworks();

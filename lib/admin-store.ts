@@ -48,7 +48,7 @@ declare global {
 }
 
 function isDbConfigured(): boolean {
-  return Boolean(process.env.DATABASE_URL && process.env.DATABASE_URL.trim() !== "");
+  return Boolean(process.env.NEXT_PUBLIC_STUDIO_LIVE === "1" && process.env.DATABASE_URL && process.env.DATABASE_URL.trim() !== "");
 }
 
 export function getMemoryStore(): AdminDataStore {
@@ -80,7 +80,7 @@ function mapProductToArtwork(row: typeof products.$inferSelect): ArtworkDetail {
     id: String(row.id),
     slug: row.slug,
     title: row.title,
-    collectionName: meta.collectionName || "nonvalue — object",
+    collectionName: meta.collectionName || "Brutal Studio — object",
     category: meta.category || "Takı & Obje",
     categoryEn: meta.categoryEn,
     price: row.price || `₺${Number(row.rawPrice || 0).toLocaleString("tr-TR")}`,
@@ -164,7 +164,7 @@ function mapWorkshopToItem(row: typeof workshops.$inferSelect): WorkshopItem {
     category: (row.category as any) || "casting",
     categoryTitle: row.categoryTitle || meta.categoryTitle || "Atölye",
     categoryTitleEn: row.categoryTitleEn || meta.categoryTitleEn || "Workshop",
-    instructor: row.instructor || "Derin Buse Demirkaya",
+    instructor: row.instructor || "Brutal Studio",
     location: row.location || "",
     locationEn: row.locationEn || "",
     durationMinutes: row.durationMinutes || 180,
@@ -191,7 +191,7 @@ function mapItemToWorkshopValues(item: WorkshopItem) {
     category: item.category || "casting",
     categoryTitle: item.categoryTitle || "Atölye",
     categoryTitleEn: item.categoryTitleEn || "Workshop",
-    instructor: item.instructor || "Derin Buse Demirkaya",
+    instructor: item.instructor || "Brutal Studio",
     location: item.location || "",
     locationEn: item.locationEn || "",
     durationMinutes: Number(item.durationMinutes || 180),
@@ -215,7 +215,7 @@ function mapOrderToAdminOrder(row: typeof orders.$inferSelect): AdminOrder {
     id: String(row.id),
     orderNumber: row.orderNumber,
     customerName: row.customerName || "Misafir Müşteri",
-    customerEmail: row.customerEmail || "noreply@nonvalue.studio",
+    customerEmail: row.customerEmail || "",
     items: (row.items as AdminOrder["items"]) || [],
     totalAmount: Number(row.totalAmount || 0),
     currency: row.currency || "TRY",
@@ -247,33 +247,9 @@ function mapBookingToAdminBooking(row: typeof workshopBookings.$inferSelect): Ad
 // ==========================================
 
 export async function getStoredArtworks(): Promise<ArtworkDetail[]> {
-  if (isDbConfigured()) {
-    try {
-      const rows = await db.select().from(products);
-      if (rows && rows.length > 0) {
-        return rows.map(mapProductToArtwork);
-      }
-      // PostgreSQL tablosu boşsa ilk okumada otomatik seed yap
-      console.log("PostgreSQL products tablosu boş. ARTWORKS_DATA veritabanına otomatik seed ediliyor...");
-      for (const art of ARTWORKS_DATA) {
-        try {
-          await db.insert(products).values(mapArtworkToProductValues(art)).onConflictDoNothing();
-        } catch (seedErr) {
-          console.warn("Art seed item error:", seedErr);
-        }
-      }
-      const seededRows = await db.select().from(products);
-      if (seededRows && seededRows.length > 0) {
-        return seededRows.map(mapProductToArtwork);
-      }
-      return [...ARTWORKS_DATA];
-    } catch (err) {
-      console.warn("PostgreSQL okuma hatası, bellekteki store kullanılıyor:", err);
-    }
-  } else {
-    console.warn("DATABASE_URL tanımlı değil. Bellekteki (in-memory) fallback store kullanılıyor.");
-  }
-  return getMemoryStore().artworks;
+  if (!isDbConfigured()) return getMemoryStore().artworks;
+  const rows = await db.select().from(products);
+  return rows.map(mapProductToArtwork);
 }
 
 export async function saveArtworkToStore(artwork: ArtworkDetail): Promise<ArtworkDetail> {
@@ -405,25 +381,9 @@ export async function batchUpdateArtworkCoordsInStore(items: { id: string; coord
 // ==========================================
 
 export async function getStoredWorkshops(): Promise<WorkshopItem[]> {
-  if (isDbConfigured()) {
-    try {
-      const rows = await db.select().from(workshops);
-      if (rows && rows.length > 0) {
-        return rows.map(mapWorkshopToItem);
-      }
-      if (WORKSHOPS_DATA.length > 0) {
-        for (const ws of WORKSHOPS_DATA) {
-          await db.insert(workshops).values(mapItemToWorkshopValues(ws)).onConflictDoNothing();
-        }
-        const seeded = await db.select().from(workshops);
-        if (seeded && seeded.length > 0) return seeded.map(mapWorkshopToItem);
-      }
-      return [];
-    } catch (err) {
-      console.warn("PostgreSQL getWorkshops error:", err);
-    }
-  }
-  return getMemoryStore().workshops;
+  if (!isDbConfigured()) return getMemoryStore().workshops;
+  const rows = await db.select().from(workshops);
+  return rows.map(mapWorkshopToItem);
 }
 
 export async function saveWorkshopToStore(workshop: WorkshopItem): Promise<WorkshopItem> {

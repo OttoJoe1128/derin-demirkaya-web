@@ -22,7 +22,7 @@ export default function FeaturedCollection() {
       return {
         ...localized,
         specimenIndex: idx + 1,
-        specimenCode: `NV-24-${String(idx + 1).padStart(2, '0')}`,
+        specimenCode: `BS-24-${String(idx + 1).padStart(2, '0')}`,
         filmCode: idx % 3 === 0 ? 'ILFORD_HP5_36A' : idx % 3 === 1 ? 'KODAK_TRI_X_12' : 'FUJI_NEOPAN_08',
       };
     });
@@ -136,6 +136,8 @@ export default function FeaturedCollection() {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   });
+
+  if (!specimens.length) return null;
 
   return (
     <section

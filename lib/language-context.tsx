@@ -26,14 +26,14 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.soundOff': 'SES: KAPALI',
 
     // Hero Section (Professional Gallery Framing)
-    'hero.brand': 'NONVALUE JEWEL',
-    'hero.designer': 'DERİN BUSE DEMİRKAYA',
-    'hero.brandSubtitle': 'Çağdaş Takı & Uzamsal Nesne Pratiği // 2018–2025',
+    'hero.brand': 'Brutal Studio',
+    'hero.designer': 'Brutal Studio',
+    'hero.brandSubtitle': 'Çağdaş Takı & Uzamsal Nesne Pratiği',
     'hero.manifestoTag': 'Ateşin dönüştürücü kuvveti, malzeme karşılaşmaları ve yaşayan yüzeyler.',
     'hero.explore': 'Koleksiyonu Keşfet',
     'hero.archive': 'Sinematik Arşiv',
     'hero.workshops': 'Atölye Takvimi →',
-    'hero.artworkLabel': 'ÖNE ÇIKAN HEYKELSİ ESER // SELFLOVE (1/1)',
+    'hero.artworkLabel': 'ÖNE ÇIKAN HEYKELSİ ESER // Study (1/1)',
     'hero.specimenArchive': 'SERGİ VE ATÖLYE KAYDI',
 
     // Koleksiyon & Slider
@@ -59,7 +59,7 @@ const translations: Record<Language, Record<string, string>> = {
     'portal.title': 'Sonsuz Arşiv Tuvali',
     'portal.desc': 'Karanlık oda atmosferinde, analog ses rezonansı, 2.39:1 Cinemascope çerçevesi ve serbest süzülme fiziği ile tüm üretim sürecini uzamsal olarak deneyimleyin.',
     'portal.enter': 'SİNEMATİK TUVALE GİRİŞ YAP',
-    'portal.coordinates': 'KOORDİNATLAR: 38.4192° N, 27.1287° E • İZMİR / İSTANBUL',
+    'portal.coordinates': '',
 
     // Atölye
     'workshop.title': 'Atölye & Zanaat Takvimi',
@@ -146,7 +146,7 @@ const translations: Record<Language, Record<string, string>> = {
     'artwork.modalSubmit': 'Talebi İlet',
     'artwork.modalSubmitting': 'Gönderiliyor...',
     'artwork.modalSuccess': 'Talebiniz Alındı',
-    'artwork.modalSuccessDesc': 'En kısa sürede sanatçı Derin Buse Demirkaya veya atölye ekibi sizinle iletişime geçecektir.',
+    'artwork.modalSuccessDesc': 'En kısa sürede sanatçı Brutal Studio veya atölye ekibi sizinle iletişime geçecektir.',
     'artwork.close': 'Kapat',
 
     // Footer
@@ -166,14 +166,14 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.soundOff': 'AUDIO: OFF',
 
     // Hero Section (Professional Gallery Framing)
-    'hero.brand': 'NONVALUE JEWEL',
-    'hero.designer': 'DERİN BUSE DEMİRKAYA',
-    'hero.brandSubtitle': 'Contemporary Jewelry & Spatial Objects // 2018–2025',
+    'hero.brand': 'Brutal Studio',
+    'hero.designer': 'Brutal Studio',
+    'hero.brandSubtitle': 'Contemporary Jewelry & Spatial Objects',
     'hero.manifestoTag': 'Transformative force of fire, material encounters, and living sculptural surfaces.',
     'hero.explore': 'Explore Collection',
     'hero.archive': 'Cinematic Archive',
     'hero.workshops': 'Workshops & Calendar →',
-    'hero.artworkLabel': 'FEATURED SCULPTURAL SPECIMEN // SELFLOVE (1/1)',
+    'hero.artworkLabel': 'FEATURED SCULPTURAL SPECIMEN // Study (1/1)',
     'hero.specimenArchive': 'EXHIBITION & STUDIO ARCHIVE',
 
     // Collection & Slider
@@ -199,7 +199,7 @@ const translations: Record<Language, Record<string, string>> = {
     'portal.title': 'Infinite Archive Canvas',
     'portal.desc': 'Experience the entire body of work spatially in a darkroom atmosphere with analog drone resonance, 2.39:1 Cinemascope framing, and free-floating physics.',
     'portal.enter': 'ENTER CINEMATIC CANVAS',
-    'portal.coordinates': 'COORDINATES: 38.4192° N, 27.1287° E • IZMIR / ISTANBUL',
+    'portal.coordinates': '',
 
     // Workshops
     'workshop.title': 'Workshop & Craft Calendar',
@@ -286,7 +286,7 @@ const translations: Record<Language, Record<string, string>> = {
     'artwork.modalSubmit': 'Submit Inquiry',
     'artwork.modalSubmitting': 'Transmitting...',
     'artwork.modalSuccess': 'Inquiry Received',
-    'artwork.modalSuccessDesc': 'Artisan Derin Buse Demirkaya or the studio team will contact you directly via email.',
+    'artwork.modalSuccessDesc': 'Artisan Brutal Studio or the studio team will contact you directly via email.',
     'artwork.close': 'Close',
 
     // Footer
@@ -304,13 +304,13 @@ const LanguageContext = createContext<LanguageContextType>({
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [language, setLanguageState] = useState<Language>(() => {
     if (typeof window === 'undefined') return 'TR';
-    const saved = localStorage.getItem('derin_lang') as Language;
+    const saved = localStorage.getItem('studio_lang') as Language;
     return (saved === 'TR' || saved === 'EN') ? saved : 'TR';
   });
 
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
-    localStorage.setItem('derin_lang', lang);
+    localStorage.setItem('studio_lang', lang);
   };
 
   const toggleLanguage = () => {

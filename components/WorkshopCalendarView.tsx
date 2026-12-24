@@ -556,7 +556,7 @@ export default function WorkshopCalendarView({ lang = 'tr' }: WorkshopCalendarVi
                     required
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="derinbusedemirkaya@gmail.com"
+                    placeholder="studio@example.com"
                     className="w-full bg-neutral-900 border border-neutral-800 py-2 px-3 font-mono text-xs text-white focus:outline-none focus:border-amber-400"
                   />
                 </div>

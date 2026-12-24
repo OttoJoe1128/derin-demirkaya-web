@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+
 import { usePathname, useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { soundFx } from '@/lib/sound-fx';
@@ -209,24 +209,15 @@ export default function SpatialLayoutShell({
             onClick={(e) => handleNavigate(e, `/${lang}`, 'none')}
             onMouseEnter={() => soundFx.playHover()}
             className="group flex items-center justify-center transition-opacity duration-300 hover:opacity-85"
-            title="nonvalue — Home"
+            title="Brutal Studio — Home"
           >
             <div className="relative w-[84px] h-[84px] sm:w-[98px] sm:h-[98px] lg:w-[110px] lg:h-[110px] flex items-center justify-center">
-              <Image
-                src="/nv_logo.png"
-                alt="nonvalue"
-                width={110}
-                height={110}
-                quality={100}
-                unoptimized={true}
-                priority
-                className="w-full h-full object-contain object-center drop-shadow-[0_2px_16px_rgba(255,255,255,0.12)] group-hover:scale-105 transition-transform duration-300"
-              />
+              <span className="text-6xl font-light tracking-tighter text-white" aria-hidden="true">✳</span>
             </div>
           </Link>
         </motion.div>
 
-        {/* 2. MANİFESTO BUTONU (nonvaluejewel) & EN ALTTA #C1FF72 NOKTA: Sayfanın Üstünde Sabit Kalır */}
+        {/* 2. MANİFESTO BUTONU (Brutal Studio) & EN ALTTA #C1FF72 NOKTA: Sayfanın Üstünde Sabit Kalır */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -238,19 +229,11 @@ export default function SpatialLayoutShell({
             onClick={(e) => handleNavigate(e, `/${lang}/hakkinda`, 'up')}
             onMouseEnter={() => soundFx.playHover()}
             className="group flex flex-col items-center cursor-pointer gap-2 sm:gap-2.5 whitespace-nowrap"
-            title="nonvalue — Manifesto & About"
+            title="Brutal Studio — Manifesto & About"
           >
-            {/* nonvaluejewel Logosu (#C1FF72 renginde, 11px optik metin büyüklüğünde, şeffaf arka plan) */}
+            {/* Brutal Studio Logosu (#C1FF72 renginde, 11px optik metin büyüklüğünde, şeffaf arka plan) */}
             <div className="relative h-[30px] sm:h-[34px] w-auto flex items-center justify-center">
-              <Image
-                src="/nonvaluejewel-lime.png"
-                alt="nonvalue jewel"
-                width={344}
-                height={151}
-                className="h-full w-auto object-contain opacity-95 group-hover:opacity-100 transition-opacity drop-shadow-[0_0_10px_rgba(193,255,114,0.4)]"
-                unoptimized={true}
-                priority
-              />
+              <span className="block text-[11px] leading-none tracking-[0.18em] text-[#C1FF72]">BRUTAL STUDIO</span>
             </div>
             <span className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#C1FF72] shrink-0 transition-transform duration-300 group-hover:scale-110 z-10 shadow-[0_0_12px_rgba(193,255,114,0.45)]" />
           </Link>

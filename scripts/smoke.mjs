@@ -1,0 +1,29 @@
+import assert from 'node:assert/strict';
+
+const origin = 'http://127.0.0.1:3100';
+async function check(route, status = 200) {
+  const response = await fetch(origin + route, { redirect: 'manual' });
+  assert.equal(response.status, status, route);
+  const body = await response.text();
+  console.log(status, route);
+  return body;
+}
+
+for (const language of ['tr', 'en']) {
+  for (const path of ['', '/shop', '/koleksiyon', '/arsiv', '/atolye', '/hakkinda', '/iletisim']) {
+    assert.match(await check('/' + language + path), /<html/i);
+  }
+  for (const path of ['/shop/1', '/koleksiyon/1']) {
+    await check('/' + language + path, 404);
+  }
+}
+assert.match(await check('/admin'), /<html/i);
+for (const key of ['artworks', 'workshops']) {
+  const data = JSON.parse(await check('/api/' + key));
+  assert.deepEqual(data[key], []);
+  assert.equal(data.total, 0);
+}
+await check('/api/artworks/1', 404);
+await check('/api/admin/artworks', 403);
+await check('/api/auth/me', 403);
+assert.match(await check('/robots.txt'), /Disallow: \/\s/);

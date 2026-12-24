@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { Film } from 'lucide-react';
-import { ARTWORKS_DATA } from '@/lib/artworks-data';
 import { useLanguage } from '@/lib/language-context';
 import { soundFx } from '@/lib/sound-fx';
 
@@ -46,8 +45,8 @@ export default function CinematicCanvasPortal() {
           <div className="absolute inset-0 flex items-center justify-around opacity-40 group-hover:opacity-70 transition-opacity duration-700">
             <div className="relative w-[28%] aspect-[4/5] -rotate-6 scale-95 transition-transform duration-700 group-hover:scale-105">
               <Image
-                src={ARTWORKS_DATA[0].images[0]}
-                alt="Selflove"
+                src="/placeholder.svg"
+                alt="Study"
                 fill
                 sizes="(max-width: 768px) 30vw, 300px"
                 className="object-cover border border-white/20"
@@ -55,8 +54,8 @@ export default function CinematicCanvasPortal() {
             </div>
             <div className="relative w-[32%] aspect-[4/5] z-10 scale-105 transition-transform duration-700 group-hover:scale-110">
               <Image
-                src={ARTWORKS_DATA[1].images[0]}
-                alt="It's not a set"
+                src="/placeholder.svg"
+                alt=""
                 fill
                 sizes="(max-width: 768px) 35vw, 350px"
                 className="object-cover border border-white/30 shadow-2xl"
@@ -64,8 +63,8 @@ export default function CinematicCanvasPortal() {
             </div>
             <div className="relative w-[26%] aspect-[4/5] rotate-6 scale-95 transition-transform duration-700 group-hover:scale-105">
               <Image
-                src={ARTWORKS_DATA[3].images[0]}
-                alt="Farewellkiss"
+                src="/placeholder.svg"
+                alt=""
                 fill
                 sizes="(max-width: 768px) 30vw, 300px"
                 className="object-cover border border-white/20"
@@ -79,7 +78,7 @@ export default function CinematicCanvasPortal() {
           {/* Viewfinder Telemetri Katmanı */}
           <div className="absolute inset-2.5 sm:inset-8 border border-white/10 flex flex-col justify-between p-2 sm:p-3 pointer-events-none font-mono text-[8px] sm:text-[9px] text-neutral-400">
             <div className="flex justify-between uppercase tracking-widest">
-              <span>[ + ] 24 FPS // REEL_NV</span>
+              <span>[ + ] 24 FPS // REEL_BS</span>
               <span>CINEMASCOPE 2.39:1</span>
             </div>
             <div className="flex justify-between uppercase tracking-widest">

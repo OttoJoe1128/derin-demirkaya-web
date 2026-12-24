@@ -9,14 +9,7 @@ interface Props {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
   const isEn = lang === 'en';
-  return {
-    title: isEn
-      ? "nonvalue • Shop — Derin Buse Demirkaya"
-      : "nonvalue • Mağaza — Derin Buse Demirkaya",
-    description: isEn
-      ? "Silent exhibition gallery of bespoke contemporary jewelry and molten silver objects."
-      : "Süreç odaklı çağdaş takı, mekansal heykel ve erimiş gümüş nesneler sergisi.",
-  };
+  return { title: isEn ? "Shop · Brutal Studio" : "Mağaza · Brutal Studio" };
 }
 
 export default async function LocalizedShopPage({ params }: Props) {
