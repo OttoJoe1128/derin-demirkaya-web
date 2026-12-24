@@ -8,15 +8,15 @@ import type {Studio} from '@/lib/studios';
 
 export interface NoirProps {studio:Studio; base:string; en:boolean}
 
+const clamp=(z:number)=>Math.min(2,Math.max(.75,z));
 const wrap = (value:number, period:number) =>
   value - period * Math.floor(value / period + 0.5);
 
 export function NoirArchive({studio,base,en}:NoirProps) {
   const [list,setList] = useState(false);
-  const [zoom,setZoom] = useState(1);
-  const [offset,setOffset] = useState({x:0,y:0});
-  const drag = useRef<{id:number;x:number;y:number}|null>(null);
-  const moved = useRef(false);
+  const [{zoom,x,y},setView]=useState({zoom:1,x:0,y:0});
+  const touches=useRef(new Map<number,{x:number;y:number}>());
+  const moved=useRef(false);
   const entries = [
     {title:'Rift', path:'/shop/rift', art:0},
     {title:en?'The bench':'Tezgâh',path:'/journal#bench',image:'bench'},
@@ -25,19 +25,44 @@ export function NoirArchive({studio,base,en}:NoirProps) {
     {title:'Folio',path:'/shop/folio',art:2},
     {title:en?'Polishing':'Cila',path:'/journal#story',image:'story'},
   ];
-  const pan = (dx:number,dy:number) => setOffset(o=>({
-    x:wrap(o.x+dx/zoom,3), y:wrap(o.y+dy/zoom,2)
+  const pan=(dx:number,dy:number)=>setView(v=>({
+    zoom:v.zoom,x:wrap(v.x+dx/v.zoom,3),y:wrap(v.y+dy/v.zoom,2),
   }));
   function move(e:PointerEvent<HTMLDivElement>) {
-    const start=drag.current;
-    if (!start || start.id!==e.pointerId) return;
-    const dx=e.clientX-start.x, dy=e.clientY-start.y;
-    if (!moved.current && Math.hypot(dx,dy)<5) return;
+    const points=touches.current;
+    const prev=points.get(e.pointerId);
+    if(!prev) return;
+    const next={x:e.clientX,y:e.clientY};
+    const dx=next.x-prev.x, dy=next.y-prev.y;
+    if(!moved.current && Math.hypot(dx,dy)<5) return;
     moved.current=true;
-    const tile=e.currentTarget.firstElementChild as HTMLElement;
-    if (!tile.offsetWidth || !tile.offsetHeight) return;
-    pan(dx/tile.offsetWidth,dy/tile.offsetHeight);
-    start.x=e.clientX; start.y=e.clientY;
+    const map=e.currentTarget;
+    const tile=map.querySelector('a');
+    if(!tile) return;
+    const w=tile.offsetWidth, h=tile.offsetHeight;
+    if(!w || !h) return;
+    points.set(e.pointerId,next);
+    const other=Array.from(points.values()).find(point=>point!==next);
+    if(!other) return pan(dx/w,dy/h);
+
+    const before=Math.hypot(prev.x-other.x,prev.y-other.y);
+    const after=Math.hypot(next.x-other.x,next.y-other.y);
+    if(before<2 || after<2) return;
+    const rect=map.getBoundingClientRect();
+    const mx=(prev.x+other.x-rect.width)/2-rect.left;
+    const my=(prev.y+other.y-rect.height)/2-rect.top;
+    // Preserve the world point under the midpoint as both fingers move.
+    setView(v=>{
+      const scale=clamp(v.zoom*after/before);
+      return {
+        zoom:scale,
+        x:wrap(v.x+((mx+dx/2)/scale-mx/v.zoom)/w,3),
+        y:wrap(v.y+((my+dy/2)/scale-my/v.zoom)/h,2),
+      };
+    });
+  }
+  function end(e:PointerEvent<HTMLDivElement>){
+    touches.current.delete(e.pointerId);
   }
   const render=(index:number)=>{
     const item=entries[index];
@@ -55,38 +80,43 @@ export function NoirArchive({studio,base,en}:NoirProps) {
     </div>
     {list ? <div className="vn-list">{entries.map((entry,i)=>
       <Link key={entry.path} href={base+entry.path}>{render(i)}</Link>)}</div> : <>
-      <div className="vn-map" role="group" aria-label={en?'Drag or use arrow keys. For keyboard links choose List view.':'Sürükleyin veya ok tuşlarını kullanın. Bağlantılar için liste görünümünü seçin.'}
+      <div className="vn-map" role="group" aria-label={en?'Drag, pinch to zoom or use arrow keys. For keyboard links choose List view.':'Sürükleyin, iki parmakla yakınlaştırın veya ok tuşlarını kullanın. Bağlantılar için liste görünümünü seçin.'}
         tabIndex={0}
         onPointerDown={e=>{
-          if(!e.isPrimary || e.button!==0) return;
-          moved.current=false;
-          drag.current={id:e.pointerId,x:e.clientX,y:e.clientY};
+          const points=touches.current;
+          if(e.button!==0 || points.size>=2) return;
+          moved.current=points.size>0;
+          points.set(e.pointerId,{x:e.clientX,y:e.clientY});
           (e.target as Element).setPointerCapture(e.pointerId);
         }}
         onPointerMove={move}
-        onLostPointerCapture={()=>{drag.current=null}}
+        onPointerUp={end}
+        onPointerCancel={end}
+        onLostPointerCapture={end}
         onClickCapture={e=>{if(moved.current && e.detail) e.preventDefault()}}
         onKeyDown={e=>{
           const delta:Record<string,number[]>={ArrowUp:[0,0.5],ArrowDown:[0,-0.5],ArrowLeft:[0.5,0],ArrowRight:[-0.5,0]};
           if(delta[e.key]){e.preventDefault();pan(delta[e.key][0],delta[e.key][1])}
         }}>
         {/* A repeating 3 × 2 field. Wrap the coordinates instead of growing the DOM. */}
+        <div className="vn-field" style={{transform:`scale(${zoom}) translate(${x*100}%,${y*100}%)`}}>
         {Array.from({length:63},(_,k)=>{
           const x=k%9-4, y=Math.floor(k/9)-3;
           const i=((x%3+3)%3)+Math.abs(y%2)*3;
           return <Link key={k} href={base+entries[i].path} draggable={false} tabIndex={-1}
             prefetch={false} aria-hidden="true"
-            style={{transform:`translate(-50%,-50%) scale(${zoom}) translate(${(x+offset.x)*100}%,${(y+offset.y)*100}%)`}}>
+            style={{transform:`translate(${x*100-50}%,${y*100-50}%)`}}>
             {render(i)}
           </Link>;
         })}
+        </div>
       </div>
       <div className="vn-tools label">
-        <span>{en?'Drag to explore':'Sürükle ve keşfet'} ↔</span>
+        <span>{en?'Drag · Pinch to zoom':'Sürükle · İki parmakla büyüt'}</span>
         <div>
-          <button aria-label={en?'Zoom out':'Uzaklaştır'} disabled={zoom<=0.75} onClick={()=>setZoom(zoom-0.25)}>−</button>
-          <button aria-label={en?'Reset':'Sıfırla'} onClick={()=>{setZoom(1);setOffset({x:0,y:0})}}>{zoom*100}%</button>
-          <button aria-label={en?'Zoom in':'Yakınlaştır'} disabled={zoom>=2} onClick={()=>setZoom(zoom+0.25)}>+</button>
+          <button aria-label={en?'Zoom out':'Uzaklaştır'} disabled={zoom<=0.75} onClick={()=>setView(v=>({...v,zoom:clamp(v.zoom-.25)}))}>−</button>
+          <button aria-label={en?'Reset':'Sıfırla'} onClick={()=>{setView({zoom:1,x:0,y:0})}}>{Math.round(zoom*100)}%</button>
+          <button aria-label={en?'Zoom in':'Yakınlaştır'} disabled={zoom>=2} onClick={()=>setView(v=>({...v,zoom:clamp(v.zoom+.25)}))}>+</button>
         </div>
       </div>
     </>}

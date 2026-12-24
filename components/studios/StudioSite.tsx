@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { useState } from 'react';
 import type { Studio } from '@/lib/studios';
 import {NoirStage} from './NoirStage';
+import {NoirShop} from './NoirShop';
 import {NoirArchive} from './NoirArchive';
 import {NoirPiece} from './NoirPiece';
 import {NoirJournal} from './NoirJournal';
@@ -66,7 +67,8 @@ export function StudioSite({studio:s,lang,page,index}:Props) {
       <h1>Playground</h1><Link className="action label" href={shop}>{t('Tümü','All works')} ↗</Link>
     </section>}
 
-    {page==='shop' && !piece && <section className="catalog">
+    {page==='shop' && !piece && metal && <NoirShop {...noir}/>}
+    {page==='shop' && !piece && !metal && <section className="catalog">
       <h1>{store} <sup>0{s.works.length}</sup></h1>
       <div>{s.works.map((work,i)=><Link key={work.slug} href={url(i)}>
         <Art studio={s} index={i}/><h2>{work.title} ↗</h2>

@@ -36,3 +36,9 @@ public/studios altında Imagegen ile bu sunum için üretilen üç şeffaf eser 
 - Örnek sertifika bir sunum çıktısıdır. Seri, malzeme ve ölçüler kurgusaldır. Kimlik, sahiplik, özgünlük veya satış kanıtı oluşturmaz. Baskıda bu uyarı korunmalıdır.
 - /tr/studio/vera-noir/journal ilk sayısında #bench, #story ve #surface bölümleri Rest, Rift ve Folio ile bağlantılıdır. Tezgâh ve yüzey fotoğrafları bu demo için Imagegen ile üretildi. Arşiv ve dergi herkese açık örnek içeriktir.
 - Dil testi için /tr bölümünü /en ile değiştirin. Lina ve Ece için mevcut vitrinleri kullanın. Vera'nın /archive yolu bu mağazalarda 404 döner.
+
+## Vera Noir · Faz 3.2
+
+- /tr/studio/vera-noir/shop ilk mağazanın çerçevesiz sergisini açar. Sergide eser görsellerine, Fiyat listesi görünümünde satırlara dokunarak eser sayfasına geçilir. Bilgiler aynı Vera Noir kataloğundan gelir.
+- Arşivde iki parmağı açmak ve kapatmak tuvali %75 ile %200 arasında ölçekler. İki parmağın ortasındaki nokta referans alınır. Tek parmakla sürükleme devam eder. Yüzde düğmesi tuvali ilk konumuna ve %100 ölçeğe döndürür.
+- Yerel sunucu çalışırken Playwright Core ve Chrome ile `node scripts/noir-shop.mjs` mağaza ve yakınlaştırma kontrollerini çalıştırır. Gerçek telefon kontrolü ayrıca yapılır.

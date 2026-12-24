@@ -22,7 +22,8 @@
 .noir .vn-archive h1{font-size:clamp(36px,5vw,86px)}
 .vn-archive sup{vertical-align:top;font:14px monospace;color:var(--accent)}
 .vn-map{position:relative;isolation:isolate;flex:1;min-height:340px;overflow:clip;touch-action:none;user-select:none;background:radial-gradient(#383838 1px,transparent 1px) 0 0/26px 26px,#101010;border:1px solid #323232}
-.vn-map a{display:flex;align-items:center;justify-content:center;flex-direction:column;position:absolute;top:50%;left:50%;width:31%;height:68%;gap:10px}
+.vn-field{position:absolute;left:50%;top:50%;width:31%;height:68%;translate:-50% -50%}
+.vn-map a{display:flex;align-items:center;justify-content:center;flex-direction:column;position:absolute;top:50%;left:50%;width:100%;height:100%;gap:10px}
 .vn-map a>*{pointer-events:none}
 .vn-map a:hover .label{background:var(--accent);color:black}
 .vn-map a:hover b{color:black}
@@ -78,7 +79,7 @@ body:has(.vn-piece dialog[open]){overflow:hidden}
   .site.noir nav a{padding-block:10px}
   .vn-archive{padding-top:12px;gap:8px}
   .vn-archive .vn-tools{gap:4px}
-  .vn-map a{width:76%;height:54%}
+  .vn-field{width:76%;height:54%}
   .vn-map .sculpture{width:min(79%,26svh)}
   .vn-list{grid-template-columns:repeat(2,1fr);gap:16px}
   .vn-list .label{padding:0}
@@ -114,4 +115,48 @@ body:has(.vn-piece dialog[open]){overflow:hidden}
   .site.noir .vn-slide .selected-art{top:36%;width:min(68vw,calc(100svh - 225px))}
   .vn-slide p{font-size:14px;bottom:49px}
   .metal-stage .stage-line{bottom:0}
+}
+
+/* The exhibition keeps the original frameless shop's uninterrupted black field. */
+.vn-shop{flex:1;display:flex;flex-direction:column;padding-block:16px 5svh}
+.vn-switch{display:flex;align-self:center;gap:20px}
+.vn-switch button{min-height:44px;color:#aaa}
+.vn-switch button[aria-pressed=true]{color:var(--accent)}
+.vn-switch span{font:16px Arial;vertical-align:middle;margin-right:4px}
+.vn-room{flex:1;display:grid;grid-template-columns:repeat(3,1fr);align-items:center;justify-items:center;gap:4vw;max-width:1750px;width:100%;margin:auto;padding-block:7svh 10svh}
+.vn-room a{width:min(100%,49svh);display:block}
+.vn-room a:first-child{translate:0 -5svh}
+.vn-room a:nth-child(2){translate:0 7svh}
+.vn-room a:nth-child(3){translate:0 -2svh}
+.vn-object{display:block}
+.vn-prices{margin:auto;width:min(1180px,100%);padding:5svh 0}
+.vn-prices a{display:grid;grid-template-columns:clamp(85px,10vw,155px) 1fr 1.2fr auto 30px;gap:3vw;align-items:center;border-top:1px solid var(--line);padding:16px 0}
+.vn-prices a:last-child{border-bottom:1px solid var(--line)}
+.vn-prices h2{font-size:clamp(40px,5vw,80px)}
+.vn-spec{color:#ccc;line-height:1.8}
+.vn-go,.vn-cost{font-size:clamp(18px,1.8vw,32px);white-space:nowrap}
+.vn-prices a:is(:hover,:focus-visible) :is(.vn-go,h2){color:var(--accent)}
+@media(prefers-reduced-motion:no-preference){
+  .vn-room .vn-object,.vn-prices a{animation:vn-enter .7s ease-out both}
+  .vn-room a:nth-child(2) .vn-object{animation-delay:.09s}
+  .vn-room a:nth-child(3) .vn-object{animation-delay:.18s}
+  .vn-room .sculpture{transition:transform .8s cubic-bezier(.2,.8,.3,1),opacity .6s}
+  .vn-room a:focus-visible .sculpture{transform:scale(1.06)}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .vn-room a:hover .sculpture{transform:scale(1.07)}
+  .vn-room:has(a:hover) a:not(:hover) .sculpture{opacity:.5}
+}
+@media(max-width:760px){
+  .vn-shop{padding-top:6px}
+  .vn-room{grid-template-columns:1fr;gap:10svh;padding:6svh 0}
+  .vn-room a:nth-child(n){translate:none;width:min(88%,420px)}
+  .vn-room a:nth-child(odd){justify-self:start}
+  .vn-room a:nth-child(even){justify-self:end}
+  .vn-prices{padding:3svh 0}
+  .vn-prices a{grid-template-columns:26% 1fr auto;gap:9px 4vw;padding:22px 0}
+  .vn-prices .vn-object{grid-row:1/4}
+  .vn-prices h2{font-size:35px}
+  .vn-go{grid-column:3;grid-row:1;color:var(--accent)}
+  .vn-spec,.vn-cost{grid-column:2/4}
 }
