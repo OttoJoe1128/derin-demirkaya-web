@@ -28,6 +28,9 @@ export function getDb() {
     postgres(connectionString, {
       prepare: false, // Recommended for Supabase transaction pooler (port 6543)
       ssl: process.env.NODE_ENV === "production" ? "require" : undefined,
+      max: 5,
+      idle_timeout: 20,
+      connect_timeout: 15,
     });
 
   if (process.env.NODE_ENV !== "production") {

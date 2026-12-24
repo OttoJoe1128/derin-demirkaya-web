@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import { notFound } from "next/navigation";
 import { type ArtworkDetail } from "@/lib/artworks-data";
 import { getStoredArtworks } from "@/lib/admin-store";
@@ -15,20 +17,6 @@ async function findArtwork(idOrSlug: string): Promise<ArtworkDetail | undefined>
   return stored.find(
     (a) => a.id === idOrSlug || a.slug === idOrSlug
   );
-}
-
-export async function generateStaticParams() {
-  const params: { lang: string; id: string }[] = [];
-  const allArtworks = await getStoredArtworks();
-  for (const lang of ["tr", "en"]) {
-    for (const artwork of allArtworks) {
-      params.push({ lang, id: String(artwork.id) });
-      if (artwork.slug) {
-        params.push({ lang, id: String(artwork.slug) });
-      }
-    }
-  }
-  return params;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
