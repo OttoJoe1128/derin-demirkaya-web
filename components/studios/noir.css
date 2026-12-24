@@ -94,3 +94,24 @@ body:has(.vn-piece dialog[open]){overflow:hidden}
 .vn-piece dialog button{cursor:pointer!important}
 .vn-piece .vn-lens{cursor:grab!important}
 .vn-piece .vn-lens:active{cursor:grabbing!important}
+
+/* Keep the wordmark above the opening curtain and the navigation below it. */
+.site.noir:has(.metal-stage) header{z-index:auto}
+.site.noir:has(.metal-stage) .brand{position:relative;z-index:5;white-space:nowrap}
+.site.noir .metal-stage{isolation:auto;min-height:0;touch-action:pinch-zoom;user-select:none}
+.vn-veil{position:fixed;inset:0;pointer-events:none;opacity:0;background:var(--bg);z-index:4}
+.vn-track,.vn-slide{position:absolute;inset:0;width:100%}
+.vn-track{left:calc(-1 * var(--pad));width:calc(100% + 2 * var(--pad))}
+.vn-slide p{position:absolute;bottom:66px;width:100%;padding:0 var(--pad);text-align:center;font:italic clamp(16px,1.45vw,24px)/1.25 Georgia,serif;text-wrap:balance;pointer-events:none}
+.site.noir .vn-slide .selected-art{width:min(62vw,64svh);top:44%}
+@media(max-width:760px){
+  .site.noir .vn-slide .selected-art{width:min(89vw,48svh);top:48%}
+  .vn-slide p{bottom:63px}
+}
+@media(max-height:650px){
+  .site.noir:has(.metal-stage) :is(header,footer){padding-block:7px;row-gap:3px}
+  .site.noir .metal-stage h1{font-size:min(16vw,18svh);word-spacing:normal;white-space:nowrap;margin-top:0}
+  .site.noir .vn-slide .selected-art{top:36%;width:min(68vw,calc(100svh - 225px))}
+  .vn-slide p{font-size:14px;bottom:49px}
+  .metal-stage .stage-line{bottom:0}
+}

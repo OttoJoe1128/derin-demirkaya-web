@@ -11,7 +11,7 @@ console.log(output);
 
 const browser=await chromium.launch({channel:'chrome',headless:true,chromiumSandbox:true,args:['--disable-dev-shm-usage','--disable-background-networking'],timeout:100000})
 try{
-for (const width of [1350,390]) {
+for (const width of [390,1350]) {
  const mobile=width===390
  const p=await browser.newPage({viewport:{width,height:mobile?844:880},hasTouch:mobile,isMobile:mobile,reducedMotion:mobile?'reduce':'no-preference'})
  const errors=[]
@@ -33,6 +33,49 @@ for (const width of [1350,390]) {
  await p.waitForTimeout(1250)
  if(mobile)assert.equal(await q('.metal-stage h1').evaluate(el=>getComputedStyle(el).animationName),'none')
  await shoot('home')
+ const active=q('.vn-slide:not([inert]) a')
+ async function checkWork(slug){
+  await p.waitForTimeout(720)
+  assert.equal(p.url(),base)
+  assert.equal(await active.getAttribute('href'),'/tr/studio/vera-noir/shop/'+slug)
+  const art=await active.boundingBox()
+  assert(Math.abs(art.x+art.width/2-width/2)<2)
+  assert(await p.evaluate(()=>document.documentElement.scrollHeight<=innerHeight+2))
+ }
+ await checkWork('rift')
+ if(mobile){
+  const cdp=await p.context().newCDPSession(p)
+  async function swipe(dx,dy,expected,cancel=false){
+   const touch=(type,x,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:x?[{x,y}]:[]})
+   await touch('touchStart',195,410)
+   for(let i=1;i<=6;i++)await touch('touchMove',195+dx*i/6,410+dy*i/6)
+   await touch(cancel?'touchCancel':'touchEnd')
+   await checkWork(expected)
+  }
+  await swipe(-20,0,'rift')
+  await swipe(-120,0,'rest')
+  await swipe(0,-140,'folio')
+  await swipe(0,140,'rest')
+  await swipe(120,0,'rift')
+  await swipe(0,-120,'rift',true)
+  await p.emulateMedia({reducedMotion:'no-preference'})
+  await swipe(0,140,'folio')
+  await swipe(-120,0,'rift')
+  await p.emulateMedia({reducedMotion:'reduce'})
+ }else{
+  await p.mouse.move(660,430)
+  await p.mouse.wheel(0,120)
+  await p.mouse.wheel(0,90)
+  await checkWork('rest')
+  await p.mouse.wheel(-120,0)
+  await checkWork('rift')
+  await p.keyboard.press('ArrowUp')
+  await checkWork('folio')
+  await click('[aria-label="Sonraki eser"]')
+  await checkWork('rift')
+ }
+ await click('.vn-slide:not([inert]) a')
+ await p.waitForURL('**/shop/rift')
  await click('nav a[href$="/archive"]')
  const map=q('.vn-map')
  await map.waitFor()

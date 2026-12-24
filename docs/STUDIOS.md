@@ -29,7 +29,8 @@ public/studios altında Imagegen ile bu sunum için üretilen üç şeffaf eser 
 
 ## Vera Noir · Faz 3 sunum akışı
 
-- /tr/studio/vera-noir açılırken isim ve heykel ayrı katmanlarda görünür. Hareket azaltma ayarında açılış ve sayfa animasyonları kapalıdır.
+- /tr/studio/vera-noir açıldığında logo merkezden üst menüye küçülür. İlk etkileşim açılışı atlar. Hareket azaltma ayarında animasyonlar kapalıdır.
+- Ana sahnede sola veya yukarı sürüklemek sonraki eseri, sağa veya aşağı sürüklemek önceki eseri getirir. Kısa hareketler geri döner. Tekerlek, yön tuşları ve alt oklar da aynı üç eseri ve atölye anlatısını sırayla gösterir. Esere dokunmak detay sayfasını açar.
 - /tr/studio/vera-noir/archive adresinde üç eser ve üç dergi bölümü bulunur. Tuval aynı altı kaydı tekrarlar. Fare veya parmakla sürükleyin. Odak tuvaldeyken ok tuşlarıyla kaydırın. Liste görünümü her bağlantıyı bir kere sunar.
 - /tr/studio/vera-noir/shop/rift adresinde eseri açın. Artı ve eksi düğmeleri yakınlaştırır. Çift tıklama 1× ve 2× arasında geçiş yapar. Büyütülmüş görüntü sürüklenebilir. Escape iletişim kutusunu kapatır.
 - Örnek sertifika bir sunum çıktısıdır. Seri, malzeme ve ölçüler kurgusaldır. Kimlik, sahiplik, özgünlük veya satış kanıtı oluşturmaz. Baskıda bu uyarı korunmalıdır.

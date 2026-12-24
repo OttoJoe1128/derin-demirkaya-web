@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useState } from 'react';
 import type { Studio } from '@/lib/studios';
+import {NoirStage} from './NoirStage';
 import {NoirArchive} from './NoirArchive';
 import {NoirPiece} from './NoirPiece';
 import {NoirJournal} from './NoirJournal';
@@ -51,12 +52,7 @@ export function StudioSite({studio:s,lang,page,index}:Props) {
     </header>
 
     {page==='archive' && <NoirArchive {...noir}/>}
-    {hero && metal && <section className="metal-stage">
-      <h1 lang="en">{s.name}</h1>{object}
-      <Link className="vn-side label" href={base+'/archive'}>← {t('Arşiv','Archive')}</Link>
-      <Link className="vn-side label" href={base+'/journal'} lang="en">Material Memory →</Link>
-      <div className="stage-line">{controls}<Link className="label action" href={shop}>{t('Eserler','Works')} ↗</Link></div>
-    </section>}
+    {hero && metal && <NoirStage {...noir}/>}
 
     {hero && s.layout==='terra' && <section className="clay-stage">
       <div><h1>Lina <i>Aras</i></h1><p className="label">{s.discipline[l]}</p>
