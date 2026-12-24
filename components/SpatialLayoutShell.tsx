@@ -38,6 +38,12 @@ export default function SpatialLayoutShell({
   lang = 'tr',
 }: SpatialLayoutShellProps) {
   const pathname = usePathname();
+  if (pathname === `/${lang}` || pathname.startsWith(`/${lang}/studio/`)) return <>{children}</>;
+  return <LegacyShell lang={lang}>{children}</LegacyShell>;
+}
+
+function LegacyShell({children, lang}: SpatialLayoutShellProps) {
+  const pathname = usePathname();
   const router = useRouter();
 
   const [deviceType, setDeviceType] = useState<'mobile' | 'tablet' | 'desktop'>('desktop');

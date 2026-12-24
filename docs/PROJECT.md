@@ -28,3 +28,9 @@ Yeni bir tarayıcı profiliyle iki dilde sayfalar, API listeleri ve meta etiketl
 Vercel önizleme değişkeni ile yerel Webpack derlemesi ve TypeScript kontrolü geçti. 40 statik çıktı oluştu. scripts/smoke.mjs 25 yanıtı doğruladı. Her iki dilde sayfalar ve yönetim giriş sayfası açıldı. Eser ve seans listeleri boş, eski 1 numaralı eser adresleri 404, yönetim ve oturum servisleri 403 döndü. robots.txt taramayı kapatıyor.
 
 ESLint önceki 10 any hatasını bildiriyor. Edge Runtime, middleware ve yerel standalone uyarıları sürüyor. Görsel tarayıcı testleri, üretim oturumları ve Supabase yazma işlemleri yapılmadı. Bu dalda kullanımdan kaldırılan içerikler Git geçmişinde ve mevcut üretim verilerinde bulunabilir.
+
+## Faz 2 · bağımsız örnek siteler
+
+/tr ve /en portfolyo girişleridir. Her sanatçı için stüdyo, mağaza, sanatçı sayfası, dergi ve eser detayları ayrı adreslerde çalışır. Katalog kapsamı ve sınırlar [STUDIOS.md](STUDIOS.md) içinde belgelenmiştir. Önceden var olan tek sanatçılı rotalar ve veritabanı korunmuştur.
+
+Yerel önizlemede 76 HTTP kontrolü, 1320 × 820 ve 390 × 844 Chrome görünümünde üç mağaza gezintisi, ürün seçimi, taslak hazırlama, dil ve dergi geçişi kontrol edildi. Fiziksel telefon, ödeme, üretim verisi veya canlı mesaj gönderimi kullanılmadı. Faz 1'den kalan genel ESLint hataları ayrı bakım konusudur.

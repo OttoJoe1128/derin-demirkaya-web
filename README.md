@@ -8,7 +8,7 @@ Tüm aşamalar `feature/artist-platform` üzerinde yürütülür. `main` canlı 
 
 Node 22 ve npm kullanın. `npm ci` ardından `npm run dev` çalıştırın. [Türkçe](http://127.0.0.1:3100/tr) ve [İngilizce](http://127.0.0.1:3100/en) önizlemeleri yereldir. Geliştirme sunucusunu kapattıktan sonra `npm run build` ve `npm start` ile yerel derlemeyi deneyin. Üretim dağıtımı için mevcut standalone ayarı korunur.
 
-Yerel komutlar ve önizleme derlemeleri harici veri bağlantısı kullanmaz. .env dosyası eklemeyin. Yönetici oturumu kapalıdır. Katalog bilinçli olarak boştur.
+Yerel komutlar ve önizleme derlemeleri harici veri bağlantısı kullanmaz. .env dosyası eklemeyin. Yönetici oturumu kapalıdır. Mevcut API kataloğu boştur. [Üç örnek mağaza](docs/STUDIOS.md) kendi yerel koleksiyonlarını kullanır.
 
 ## Kontrol
 

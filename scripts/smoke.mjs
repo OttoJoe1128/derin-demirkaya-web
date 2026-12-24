@@ -27,3 +27,24 @@ await check('/api/artworks/1', 404);
 await check('/api/admin/artworks', 403);
 await check('/api/auth/me', 403);
 assert.match(await check('/robots.txt'), /Disallow: \/\s/);
+
+const demos = [
+  ['vera-noir', 'rift', 'rest', 'folio'],
+  ['lina-aras', 'delta', 'sarnic', 'kiyi'],
+  ['ece-akin', 'loop', 'pulse', 'wave'],
+];
+for (const lang of ['tr','en']) {
+  const home = await check('/'+lang);
+  for (const [artist, ...works] of demos) {
+    const base = '/' + lang + '/studio/' + artist;
+    assert.ok(home.includes(base));
+    for (const part of ['', '/journal', '/about', '/shop']) {
+      const page = await check(base+part);
+      assert.ok(page.includes(base+'/shop'));
+    }
+    for (const work of works) assert.ok((await check(base+'/shop/'+work)).includes(work));
+    const foreign = demos.find(([key])=>key!==artist)[1];
+    await check(base+'/shop/'+foreign,404);
+  }
+}
+await check('/tr/studio/unknown',404);

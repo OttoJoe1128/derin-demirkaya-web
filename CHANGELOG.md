@@ -14,3 +14,10 @@
 - Liste okurken veritabanına otomatik örnek ekleme kaldırıldı. İki dilde yükleme, boş katalog ve hata durumları ayrıldı.
 - Yerel ve önizleme ortamlarında dış veri bağlantısı devre dışı. Canlı hizmetler değiştirilmedi.
 - Derleme ve 25 HTTP kontrolü geçti. Önceden kayıtlı 10 lint hatası sürüyor.
+
+## Faz 2 · üç bağımsız sanatçı vitrini
+
+- Türkçe ve İngilizce portfolyo girişinden üç kurgusal müşteri sitesine geçiş.
+- Vera Noir, Lina Aras ve Ece Akın için ayrı vitrinler, dokuz örnek eser ve üç dijital dergi yazısı.
+- Satın alma talebi yerel metin taslağı olarak kopyalanabilir. Gerçek sipariş veya ödeme oluşturulmaz.
+- HTTP kontrolleri, bir mağazanın eserinin başka bir mağazanın adresinden açılmadığını da denetler.
