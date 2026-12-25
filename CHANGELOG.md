@@ -35,3 +35,10 @@
 - Üç mağaza için hesap kapsamı, yerel kayıt ve ayrı PostgreSQL bağdaştırıcısı eklendi.
 - İki dilde eser, marka, dergi ana yazısı ve örnek talep yönetimi vitrinden kullanılabiliyor. Yeni eserler gizlenebiliyor.
 - Kabul kontrolleri ve canlı kullanım sınırları docs/PLATFORM.md içinde. Atölye rezervasyonu ve ödeme kapsam dışında kaldı.
+
+## Faz 4.1 · Merkezden yeni mağaza açma
+
+- Merkez hesabına kalıcı adres, üç görünüm, taslak, yayın ve yayından kaldırma seçenekleri eklendi.
+- Yeni sanatçı anahtarı tek sefer gösterilir. Merkezden yenilendiğinde önceki anahtar ve oturumlar geçersiz olur.
+- Müşteri vitrini boş katalogla başlar. Örnek sanatçıların içerikleri aktarılmaz. En az bir görünür eserle Türkçe ve İngilizce adresler açılır.
+- Ayrı Supabase projesi ve paylaşılan önizleme bağlantısı bekliyor. Canlı veriler taşınmadı.

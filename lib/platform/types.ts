@@ -4,7 +4,7 @@ export type Inquiry = {
   id:string; work:string; email:string; message:string; date:string;
   status:'new'|'reserved'|'closed'|'sold';
 };
-export type Store = {version:number; studio:Studio; requests:Inquiry[]};
+export type Store = {published?:boolean; version:number; studio:Studio; requests:Inquiry[]};
 export type Dashboard = {account:string; stores:Store[]};
 export type Command =
   | {action:'profile'; data:Pick<Studio,'name'|'discipline'|'bio'|'logo'>}

@@ -1,5 +1,6 @@
 'use client';
 
+import {NewStore} from './NewStore';
 import Link from 'next/link';
 import {useCallback,useEffect,useState,type FormEvent} from 'react';
 import {ArrowUpRight,Inbox,RefreshCw,LogOut,Plus,ChevronRight,LockKeyhole} from 'lucide-react';
@@ -21,6 +22,7 @@ function Pair({name,label,value,long=false}:{name:string;label:string;value:[str
   </label>)}</div>;
 }
 function Thumb({studio:s,index:i}:{studio:Studio;index:number}){
+  if(!s.works[i]) return <span className="bs-thumb bs-initial">{s.name.slice(0,1)}</span>;
   const image=s.works[i].image;
   return <span className="bs-thumb" style={image?{backgroundImage:'url('+image+')'}:{backgroundImage:'url(/studios/'+s.assets+'.webp)',backgroundSize:'300% 100%',backgroundPosition:i*50+'% center'}}/>;
 }
@@ -43,6 +45,9 @@ async function photo(form:FormData,original?:string){
 }
 
 export function Platform(){
+  const [creating,setCreating]=useState(false);
+  const [secret,setSecret]=useState('');
+  const [customLogin,setCustomLogin]=useState(false);
   const [dash,setDash]=useState<Dashboard|null>(null);
   const [loading,setLoading]=useState(true);
   const [offline,setOffline]=useState(false);
@@ -53,6 +58,7 @@ export function Platform(){
   const [edit,setEdit]=useState<number|null>(null);
   const [query,setQuery]=useState('');
   const reset=useCallback(()=>{
+    setCreating(false);setSecret('');setCustomLogin(false);
     setDash(null);setSelected('');setTab(0);setEdit(null);setQuery('');setNotice('');
   },[]);
   const refresh=useCallback(async()=>{
@@ -83,13 +89,14 @@ export function Platform(){
   }
   const row=dash?.stores.find(r=>r.studio.slug===selected);
   function select(id:string,page=0){
+    setCreating(false);setSecret('');
     setTab(page);setSelected(id);setEdit(null);setQuery('');setNotice('');
   }
   function login(e:FormEvent<HTMLFormElement>){
     e.preventDefault();
     const form=new FormData(e.currentTarget);
     void run(async()=>{
-      await submit({action:'login',account:field(form,'account'),key:field(form,'key')});
+      await submit({action:'login',account:customLogin?field(form,'code'):field(form,'account'),key:field(form,'key')});
       await refresh();
     });
   }
@@ -97,8 +104,9 @@ export function Platform(){
   if(!row || !dash) return <main className="bs-panel bs-login">
     <form onSubmit={login}>{brand}<h1>Stüdyo girişi</h1>
       {loading?<p>Oturum kontrol ediliyor…</p>:offline?<p>Bu dağıtımda yönetim bağlantısı kapalı. Yerel paneli kullanın.</p>:<>
-        <label>Hesap<select name="account"><option value="owner">Merkez yönetimi</option>
-          {studios.map(s=><option key={s.slug} value={s.slug}>{s.name}</option>)}</select></label>
+        <label>Hesap<select name="account" onChange={e=>setCustomLogin(e.target.value==="custom")}><option value="owner">Merkez yönetimi</option>
+          {studios.map(s=><option key={s.slug} value={s.slug}>{s.name}</option>)}<option value="custom">Mağaza koduyla giriş</option></select></label>
+        {customLogin && <label>Mağaza kodu<input name="code" autoCapitalize="none" autoComplete="username" required/></label>}
         <label>Erişim anahtarı<input name="key" type="password" autoComplete="current-password" required/></label>
         <button className="bs-primary" disabled={busy}><LockKeyhole size={16}/> Panele gir</button>
       </>}
@@ -124,6 +132,26 @@ export function Platform(){
       if(tab===3) return save({action:'journal',data:{issue:field(f,'issue'),headline:pair(f,'headline'),story:pair(f,'story')}});
     });
   }
+  function create(e:FormEvent<HTMLFormElement>){
+    e.preventDefault();
+    const form=new FormData(e.currentTarget);
+    void run(async()=>{
+      const studio=field(form,'studio');
+      const data=await submit({action:'create',studio,name:field(form,'name'),discipline:field(form,'discipline'),layout:field(form,'layout')});
+      await refresh();
+      select(studio);
+      setSecret(data.key);
+    });
+  }
+  function manage(action:'rotate'|'publish'){
+    if(action==='rotate'&&!confirm('Eski anahtar ve açık sanatçı oturumları geçersiz olacak. Yeni anahtar oluşturulsun mu?'))return;
+    if(action==='publish'&&!confirm(row!.published?'Mağaza bağlantıları ziyarete kapatılsın mı?':'Mağaza her iki dilde ziyarete açılsın mı?'))return;
+    void run(async()=>{
+      const result=await submit({action,studio:selected,version:row!.version,published:!row!.published});
+      if(result.key) setSecret(result.key);
+      await refresh();
+    });
+  }
   function status(r:Inquiry,next:Inquiry['status']){
     void run(()=>save({action:'request',id:r.id,status:next}));
   }
@@ -132,23 +160,39 @@ export function Platform(){
   </header>
   <div className="bs-wrap">
     {offline && <p className="bs-status">Salt okunur tanıtım · Örnek eserler gösteriliyor. Hesap ve kayıt bağlantısı bu ortamda kapalı.</p>}
+    {creating?<NewStore busy={busy} notice={notice} submit={create} cancel={()=>select(selected)}/>:<>
     <div className="bs-heading"><h1>{owner?'Mağazalarım':s.name}</h1>
       {owner && <small>{dash.stores.length} mağaza　/　{dash.stores.reduce((n,r)=>n+r.studio.works.length,0)} eser</small>}
-      <button disabled={busy} onClick={()=>void run(refresh)}><RefreshCw size={15}/> Yenile</button></div>
-    {owner && <div className="bs-stores">{dash.stores.map(({studio,requests},i)=>
+      <button disabled={busy} onClick={()=>void run(refresh)}><RefreshCw size={15}/> Yenile</button>
+      {owner && !offline && <button className="bs-primary" disabled={busy} onClick={()=>{setCreating(true);setNotice('');setSecret('')}}><Plus size={16}/>Mağaza aç</button>}</div>
+    {owner && <div className="bs-stores">{dash.stores.map(({studio,requests,published},i)=>
       <button key={studio.slug} disabled={busy} aria-pressed={selected===studio.slug} onClick={()=>select(studio.slug)}>
-        <div><small>0{i+1} / {studio.discipline[0]}</small><h2>{studio.name}</h2>
+        <div><small>{String(i+1).padStart(2,'0')} / {studio.custom?(published?'Yayında':'Taslak'):studio.discipline[0]}</small><h2>{studio.name}</h2>
           <span>{studio.works.length} eser · {requests.filter(r=>r.status==='new').length} yeni talep</span></div>
         <Thumb studio={studio} index={0}/>
       </button>)}</div>}
+    {s.custom && <div className="bs-controls">
+      <div><small>{row.published?'Yayında':'Taslak'} · Mağaza kodu</small><h3>{s.slug}</h3></div>
+      {owner && <>
+        <button disabled={busy} onClick={()=>manage('rotate')}>Anahtarı yenile</button>
+        <button className="bs-primary" disabled={busy || (!row.published && !s.works.some(w=>!w.hidden))} onClick={()=>manage('publish')}>{row.published?'Yayından kaldır':'Yayımla'}</button>
+      </>}
+    </div>}
+    {secret && owner && <div className="bs-secret">
+      <strong>Sanatçı erişim anahtarı</strong>
+      <p>Bu anahtar yalnız şimdi gösterilir. Güvenli bir yere kaydedin. Girişte “Mağaza koduyla giriş” seçeneğini ve {s.slug} kodunu kullanın.</p>
+      <input aria-label="Yeni erişim anahtarı" readOnly value={secret} onFocus={e=>e.target.select()}/>
+      <button onClick={()=>setSecret('')}>Kaydettim, gizle</button>
+    </div>}
     <nav>{pages.map((p,i)=><button key={p} disabled={busy} aria-pressed={tab===i} onClick={()=>select(selected,i)}>{p}{i===1 && pending>0?' ('+pending+')':''}</button>)}
-      <a href={'/tr/studio/'+selected+(tab===3?'/journal':tab===2?'/about':'/shop')} target="_blank" rel="noreferrer">Siteyi aç <ArrowUpRight size={16}/></a></nav>
+      {(!s.custom||row.published)&&<a href={'/tr/studio/'+selected+(tab===3&&s.story[0]?'/journal':tab===2?'/about':s.custom?'':'/shop')} target="_blank" rel="noreferrer">Siteyi aç <ArrowUpRight size={16}/></a>}</nav>
     <div className="bs-status" role="status">{!work && tab<2?notice:null}</div>
     <section key={selected+'-'+tab+'-'+edit+'-'+row.version}>
       {tab===0 && !work && <>
         <div className="bs-heading"><h2>{s.name} · {s.works.length} eser</h2>
           <input type="search" placeholder="Eser ara" aria-label="Eser ara" value={query} onChange={e=>setQuery(e.target.value)}/>
           <button className="bs-primary" disabled={busy || offline} onClick={()=>setEdit(-1)}><Plus size={17}/>Eser ekle</button></div>
+        {!s.works.length && <p className="bs-empty">İlk eseri ekleyin. Sanatçı ve Dergi bölümlerini hazır olduğunuzda doldurabilirsiniz.</p>}
         {s.works.map((w,i)=>w.title.toLocaleLowerCase('tr').includes(query.toLocaleLowerCase('tr'))&&
           <button disabled={busy} className="bs-row" key={w.slug} onClick={()=>setEdit(i)}>
             <Thumb studio={s} index={i}/><div><h3>{w.title}</h3><small>{w.material[0]}</small></div>
@@ -174,9 +218,9 @@ export function Platform(){
           <label>Ölçüler (cm)<input name="size" required defaultValue={work.size}/></label>
           <Pair name="material" label="Malzeme" value={work.material}/>
           <Pair name="note" label="Eser notu" long value={work.note}/>
-          {edit!==null && (edit===-1 || edit>=3) && <label className="bs-toggle"><input type="checkbox" name="hidden" defaultChecked={work.hidden}/> Vitrinden gizle</label>}
+          {edit!==null && (s.custom || edit===-1 || edit>=3) && <label className="bs-toggle"><input type="checkbox" name="hidden" defaultChecked={work.hidden}/> Vitrinden gizle</label>}
           <label>Eser görseli · PNG, JPEG, WebP<input name="photo" type="file" accept="image/png,image/jpeg,image/webp" required={!work.slug}/></label>
-          {work.image && edit!==null && edit<3 && <label><input type="checkbox" name="remove"/> İlk görsele dön</label>}
+          {!s.custom && work.image && edit!==null && edit<3 && <label><input type="checkbox" name="remove"/> İlk görsele dön</label>}
         </>}
         {tab===2 && <>
           <label>Sanatçı adı<input required name="name" maxLength={32} defaultValue={s.name}/></label>
@@ -196,5 +240,6 @@ export function Platform(){
         {work && <button type="button" disabled={busy} onClick={()=>setEdit(null)}>Vazgeç</button>}</div>
       </form>}
     </section>
+    </>}
   </div></main>;
 }

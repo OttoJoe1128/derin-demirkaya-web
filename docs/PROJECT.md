@@ -44,3 +44,11 @@ Yerel önizlemede 76 HTTP kontrolü, 1320 × 820 ve 390 × 844 Chrome görünüm
 ## Faz 4 · Mağaza yönetimi
 
 Yeni panel ve veri akışı [PLATFORM.md](PLATFORM.md) içinde. Yerel önizleme üretim anahtarlarından ayrıdır. Üç sanatçının mağaza kapsamı, merkez erişimi, sürüm çakışması ve son stok yarışı geçici hesaplarla sınandı. PostgreSQL bağlantısı ve gerçek müşteri işlemleri denenmedi. Atölye sistemi eski akıştadır. Yeni panel eski hesapları kullanmaz. Vercel yapılandırılmadığında yalnız örnek içerik gösterir.
+
+## Faz 4.1 · Müşteri mağazaları
+
+Merkez hesabı boş vitrin ve sanatçı hesabını panelden oluşturur. Yeni mağazalar kalıcı adresleriyle bulunur. Taslaklar ve yayından kaldırılan mağazalar dışarıdan 404 döndürür. Anahtar yenileme mevcut sanatçı oturumlarını kapatır. İlk üç örnek hesap ayrı kalır. Kullanım adımları [PLATFORM.md](PLATFORM.md) içinde.
+
+PostgreSQL sürücüsünün önceden serileştirilmiş belgeyi ikinci kez kodlaması düzeltildi. Paylaşılan Supabase kurulumu ve Vercel önizleme bağlantısı henüz yapılmadı. Merkez bütün mağaza belgelerini tek istekte indiriyor. Katalog büyümeden önce özet liste ve mağaza bazında yükleme gerekiyor.
+
+Son kontrolde derleme, değişen TypeScript ve test dosyalarının ESLint taraması ve 90 HTTP kontrolü geçti. Geçici PostgreSQL 14 üzerinde TLS ile şema kurulumu, rol ayrımı, eşzamanlı stok güncellemesi, masaüstü ve mobil Chrome panel testleri geçti. Dördüncü örnek mağazada oluşturma, sanatçı girişi, ilk eser, yayın, iki dil, anahtar yenileme, eski oturumun iptali ve yayından kaldırma sınandı.

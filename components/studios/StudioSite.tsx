@@ -37,8 +37,8 @@ export function StudioSite({studio:s,lang,page,index}:Props) {
   const url=(i:number)=>shop+'/'+s.works[i].slug;
   const path=piece?url(index):page==='home'?base:base+'/'+page;
   const hero=page==='home';
-  const glass=s.layout==='flux';
-  const metal=s.layout==='noir';
+  const glass=!s.custom&&s.layout==='flux';
+  const metal=!s.custom&&s.layout==='noir';
   const noir={studio:s,base,en};
   const store=t('Mağaza','Shop');
   const money=(n:number)=>new Intl.NumberFormat(en?'en-US':'tr-TR',{style:'currency',currency:'TRY',maximumFractionDigits:0}).format(n);
@@ -50,14 +50,14 @@ export function StudioSite({studio:s,lang,page,index}:Props) {
   </div>;
   const object=<Link className="selected-art" href={url(selected)} key={selected}><Art studio={s} index={selected}/></Link>;
 
-  return <main className={'site '+s.layout} lang={lang}>
+  return <main className={'site '+s.layout+(s.custom?' client-site':'')} lang={lang}>
     <header>
       <Link lang="en" className="brand" href={base}>{s.logo?<span aria-hidden="true" className="studio-mark" style={{backgroundImage:'url('+s.logo+')'}}/>:metal?'⊕':glass?'✷':'◎'} {s.name}</Link>
       <nav className="label" aria-label={s.name}>
         <Link href={shop} aria-current={page==='shop'?'page':undefined}>{store}</Link>
         {metal && <Link href={base+'/archive'} aria-current={page==='archive'?'page':undefined}>{t('Arşiv','Archive')}</Link>}
         <Link href={base+'/about'} aria-current={page==='about'?'page':undefined}>{t('Sanatçı','Artist')}</Link>
-        <Link href={base+'/journal'} aria-current={page==='journal'?'page':undefined}>{t('Dergi','Journal')}</Link>
+        {(!s.custom||s.story[l])&&<Link href={base+'/journal'} aria-current={page==='journal'?'page':undefined}>{t('Dergi','Journal')}</Link>}
       </nav>
       <Link className="label" href={path.replace('/'+lang+'/',en?'/tr/':'/en/')}>{en?'TR':'EN'} ↗</Link>
     </header>
@@ -65,7 +65,13 @@ export function StudioSite({studio:s,lang,page,index}:Props) {
     {page==='archive' && <NoirArchive {...noir}/>}
     {hero && metal && <NoirStage {...noir}/>}
 
-    {hero && s.layout==='terra' && <section className="clay-stage">
+    {hero && s.custom && <section className="client-cover">
+      <div><span className="label">{s.discipline[l]}</span><h1>{s.name}</h1>
+        <Link className="action" href={shop}>{t('Koleksiyonu keşfet','Explore collection')} ↗</Link>
+      </div>
+      <div>{object}{s.works.length>1&&controls}</div>
+    </section>}
+    {hero && !s.custom && s.layout==='terra' && <section className="clay-stage">
       <div><h1>{s.name==='Lina Aras'?<>Lina <i>Aras</i></>:s.name}</h1><p className="label">{s.discipline[l]}</p>
         <Link className="action" href={shop}>{t('Koleksiyonu gör','View collection')} ↗</Link>
       </div>
@@ -102,16 +108,16 @@ export function StudioSite({studio:s,lang,page,index}:Props) {
           }}>{copied?t('Kopyalandı ✓','Copied ✓'):t('Metni kopyala','Copy text')}</button>
           {s.inquiries && <StoreInquiry studio={s.slug} work={piece.slug} en={en}/>}
         </div>}
-        <Link className="label more" href={url((index+1)%s.works.length)}>{t('Sonraki eser','Next work')} →</Link>
+        {s.works.length>1 && <Link className="label more" href={url((index+1)%s.works.length)}>{t('Sonraki eser','Next work')} →</Link>}
       </div>
     </article>}
 
     {page==='about' && metal && <NoirArtist {...noir}/>}
     {page==='about' && !metal && <article className="split profile">
       <div><span className="label">{s.discipline[l]}</span><h1 lang="en">{s.name}</h1>
-        <p>{s.bio[l]}</p><Link className="action" href={base+'/journal'}>{s.issue} ↗</Link>
+        <p>{s.bio[l]}</p>{s.story[l]?<Link className="action" href={base+'/journal'}>{s.issue} ↗</Link>:<Link className="action" href={shop}>{store} ↗</Link>}
       </div>
-      <Image src={'/studios/'+s.assets+'-story.webp'} alt={s.headline[l]} width={1122} height={1402} unoptimized />
+      {s.custom?<Art studio={s}/>:<Image src={'/studios/'+s.assets+'-story.webp'} alt={s.headline[l]} width={1122} height={1402} unoptimized />}
     </article>}
 
     {page==='journal' && metal && <NoirJournal {...noir}/>}
@@ -121,10 +127,10 @@ export function StudioSite({studio:s,lang,page,index}:Props) {
         <Art studio={s} index={glass?2:0}/>
         <a className="label" href="#story">{t('Yazıyı oku','Read story')} ↓</a>
       </div>
-      <div id="story"><Image src={'/studios/'+s.assets+'-story.webp'} alt={s.headline[l]} width={1122} height={1402} unoptimized/>
+      <div id="story">{s.custom?<Art studio={s}/>:<Image src={'/studios/'+s.assets+'-story.webp'} alt={s.headline[l]} width={1122} height={1402} unoptimized/>}
       <div><h2>{s.headline[l]}</h2><p>{s.story[l]}</p>
       <Link className="action" href={url(0)}>{s.works[0].title} ↗</Link></div></div>
     </article>}
-    <footer className="label"><Link href={'/'+lang}>← Brutal Studio</Link><span>{t('Kurgusal demo mağaza','Fictional demo store')}</span></footer>
+    {s.custom?<footer className="label"><Link href={base}>{s.name}</Link><span>© {s.name}</span></footer>:<footer className="label"><Link href={'/'+lang}>← Brutal Studio</Link><span>{t('Kurgusal demo mağaza','Fictional demo store')}</span></footer>}
   </main>
 }

@@ -131,3 +131,17 @@
 .site .store-inquiry :is(textarea,input){padding:10px;width:100%;font-size:16px;border:1px solid var(--line);color:inherit}
 .site .store-inquiry button{min-height:44px;text-align:left}
 .vn-cover h1,.vn-portrait h1,.clay-stage h1,.site .catalog h2,.site .detail h1{overflow-wrap:anywhere}
+.client-site .brand,.client-site h1,.client-site h2,.client-site p,.client-site footer{overflow-wrap:anywhere}
+.client-site header .brand{max-width:50%}
+.client-site .client-cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5vw;align-items:center;flex:1;padding:5svh 0}
+.client-cover .selected-art{display:block}
+.site .client-cover h1{font-size:clamp(52px,9vw,170px);margin:16px 0 40px}
+.client-cover .cycle{max-width:100%;margin:24px auto 0;overflow-wrap:anywhere}
+.client-site .sculpture{width:100%}
+.client-site .issue-cover .sculpture{width:min(50vw,62svh);opacity:.5}
+.client-site .split,.client-site .catalog a,.client-site .split>div{min-width:0}
+@media(max-width:760px){
+ .client-site .client-cover{grid-template-columns:100%;gap:32px}
+ .site .client-cover h1{margin-bottom:24px;font-size:14vw}
+ .client-site header .brand{max-width:75%}
+}

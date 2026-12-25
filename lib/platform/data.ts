@@ -1,6 +1,6 @@
 import 'server-only';
 import {randomUUID} from 'node:crypto';
-import {readFileSync,writeFileSync,renameSync,openSync,closeSync,unlinkSync} from 'node:fs';
+import {readdirSync,readFileSync,writeFileSync,renameSync,openSync,closeSync,unlinkSync} from 'node:fs';
 import postgres from 'postgres';
 import {studios} from '@/lib/studios';
 import type {Store} from './types';
@@ -18,33 +18,47 @@ function sql(){
 export function enabled(){
   return Boolean((local||url) && process.env.PLATFORM_KEYS && process.env.JWT_SECRET);
 }
-function seed(id:string):Store{
+export function validId(id:string){
+  return id.length>=3 && id.length<=48 && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)
+    && !['owner','admin','api','accounts','new','custom','studio','login','constructor','prototype'].includes(id);
+}
+export type RecordStore=Store & {access?:{hash:string;revision:string}};
+export async function allIds(){
+  const ids=studios.map(s=>s.slug);
+  if(!enabled()) return ids;
+  const extra=local?readdirSync(local).filter(name=>name.endsWith('.json')).map(name=>name.slice(0,-5)):
+    (await sql()`select id from studio_platform.stores order by id`).map(r=>String(r.id));
+  return [...new Set([...ids,...extra.filter(validId)])];
+}
+async function stored(id:string):Promise<RecordStore|undefined>{
+  if(!validId(id)||!enabled()) return;
+  if(local){
+    try{return JSON.parse(readFileSync(local+'/'+id+'.json','utf8'))}
+    catch(error){if((error as NodeJS.ErrnoException).code==='ENOENT') return;throw error}
+  }
+  const [row]=await sql()`select document from studio_platform.stores where id=${id}`;
+  return row?.document;
+}
+export async function readStore(id:string):Promise<RecordStore>{
+  const row=await stored(id);
+  if(row) return row;
   const base=studios.find(s=>s.slug===id);
   if(!base) throw new Problem(404,'Mağaza bulunamadı.');
   return {version:0,studio:structuredClone(base),requests:[]};
 }
-export async function readStore(id:string):Promise<Store>{
-  const initial=seed(id);
-  if(!enabled()) return initial;
-  if(local){
-    try{return JSON.parse(readFileSync(local+'/'+id+'.json','utf8'))}
-    catch(error){if((error as NodeJS.ErrnoException).code==='ENOENT') return initial;throw error}
-  }
-  const [row]=await sql()`select document from studio_platform.stores where id=${id}`;
-  return row?.document??initial;
-}
 export async function publicStudio(id:string){
-  const {studio}=await readStore(id);
+  const {studio,published}=await readStore(id);
+  if(studio.custom && !published) throw new Problem(404,'Mağaza yayında değil.');
   return {...studio,works:studio.works.filter(w=>!w.hidden),inquiries:enabled()};
 }
 
 // Optimistic compare-and-swap covers both the request and its stock movement.
-export async function saveStore(row:Store){
+export async function saveStore(row:RecordStore){
   const id=row.studio.slug;
-  seed(id);
+  if(!validId(id)) throw new Problem(400,'Geçersiz adres.');
   const old=row.version;
   const json=JSON.stringify({...row,version:old+1});
-  const conflict=new Problem(409,'Mağaza güncellendi. Yenileyip tekrar deneyin.');
+  const conflict=new Problem(409,row.studio.custom && old===0?'Bu mağaza adresi kullanımda.':'Mağaza güncellendi. Yenileyip tekrar deneyin.');
   if(!enabled()) throw new Problem(503,'Panel kapalı.');
   if(local){
     const file=local+'/'+id+'.json';
@@ -55,15 +69,16 @@ export async function saveStore(row:Store){
       throw e;
     }
     try{
-      if((await readStore(id)).version!==old) throw conflict;
+      if(((await stored(id))?.version??0)!==old) throw conflict;
       const tmp=file+'.'+randomUUID();
       writeFileSync(tmp,json,{mode:0o600,flag:'wx'});
       renameSync(tmp,file);
     }finally{closeSync(fd);unlinkSync(lock)}
   }else{
+    // The document is already serialized. Bind text so postgres.js does not encode it twice.
     const result=old===0
-      ? await sql()`insert into studio_platform.stores(id,document) values(${id},${json}::jsonb) on conflict do nothing returning id`
-      : await sql()`update studio_platform.stores set document=${json}::jsonb where id=${id} and (document->>'version')::bigint=${old} returning id`;
+      ? await sql()`insert into studio_platform.stores(id,document) values(${id},${json}::text::jsonb) on conflict do nothing returning id`
+      : await sql()`update studio_platform.stores set document=${json}::text::jsonb where id=${id} and (document->>'version')::bigint=${old} returning id`;
     if(!result.length) throw conflict;
   }
 }

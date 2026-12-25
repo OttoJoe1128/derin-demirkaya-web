@@ -79,3 +79,26 @@ body:has(.bs-panel) .mix-blend-difference[aria-hidden=true]{display:none!importa
   .bs-panel :is(input,textarea){cursor:text!important}
   .bs-panel :is(button,button *,select,a,a *){cursor:pointer!important}
 }
+.bs-panel .bs-initial{display:grid;place-items:center;background:#30342a;color:var(--lime);font:bold 32px Arial}
+.bs-panel .bs-new{margin:auto}
+.bs-new legend{margin-bottom:12px}
+.bs-themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.bs-panel .bs-theme{padding:16px;cursor:pointer!important;border-radius:8px;outline:1px solid #555}
+.bs-theme:has(:checked){outline:3px solid var(--lime)}
+.bs-panel .bs-theme input[type=radio]{width:20px;accent-color:#688600}
+.bs-theme strong{font-size:32px;letter-spacing:-.04em}
+.bs-panel .bs-noir{background:#050505;color:#d6ff43}
+.bs-panel .bs-terra{background:#f4eada;color:#762e16;font-family:Georgia,serif}
+.bs-panel .bs-flux{background:#181acf;color:#ffaf60}
+.bs-controls,.bs-secret{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#20231a;padding:20px;margin:18px 0;overflow-wrap:anywhere}
+.bs-controls>div{margin-right:auto;min-width:0}
+.bs-secret strong,.bs-new [role=status]{color:var(--lime)}
+.bs-panel .bs-secret input{font-family:monospace}
+.bs-stores button{min-width:0}
+.bs-stores button>div{min-width:0;overflow-wrap:anywhere}
+@media(max-width:650px){
+ .bs-themes{grid-template-columns:1fr}
+ .bs-panel .bs-theme{display:flex;align-items:center;gap:12px}
+ .bs-theme strong{font-size:23px}
+ .bs-panel .bs-controls button{padding:0 9px}
+}

@@ -25,6 +25,7 @@ export function apply(store:Store,body:Record<string,unknown>){
   const s=store.studio;
   const d=body.data as Record<string,unknown>;
   if(body.action==='inquire'){
+    if(s.custom && !store.published) throw new Problem(404,'Mağaza yayında değil.');
     const work=s.works.find(w=>w.slug===body.work);
     if(!work || work.hidden || !(work.stock??1)) throw new Problem(409,'Eser şu an mevcut değil.');
     const email=text(body.email,200).toLowerCase();
@@ -59,10 +60,12 @@ export function apply(store:Store,body:Record<string,unknown>){
   }else if(body.action==='work'){
     const existing=s.works.find(w=>w.slug===d.slug);
     if(!existing && d.slug!=='') throw new Problem(404,'Eser bulunamadı.');
-    const work={slug:existing?.slug??randomUUID(),hidden:d.hidden===true && (!existing || s.works.indexOf(existing)>=3),title:text(d.title,60),material:pair(d.material),
+    const work={slug:existing?.slug??randomUUID(),hidden:d.hidden===true && (s.custom===true || !existing || s.works.indexOf(existing)>=3),title:text(d.title,60),material:pair(d.material),
       price:amount(d.price,999999999),stock:amount(d.stock,99999),note:pair(d.note,800),
       size:text(d.size,60),image:image(d.image)};
-    if(!work.image && (!existing || s.works.indexOf(existing)>=3)) throw bad();
+    if(!work.image && (s.custom===true || !existing || s.works.indexOf(existing)>=3)) throw bad();
+    if(s.custom && store.published && work.hidden && !s.works.some(w=>w!==existing&&!w.hidden))
+      throw new Problem(409,'Son görünür eseri gizlemek için önce mağazayı yayından kaldırın.');
     if(existing) Object.assign(existing,work);
     else{
       if(s.works.length>=20) throw new Problem(400,'Bu sürümde en fazla 20 eser eklenebilir.');

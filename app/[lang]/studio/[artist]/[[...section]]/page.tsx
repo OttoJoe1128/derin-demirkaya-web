@@ -1,6 +1,5 @@
 import { notFound } from 'next/navigation';
-import {studios} from '@/lib/studios';
-import {publicStudio} from '@/lib/platform/data';
+import {publicStudio,Problem} from '@/lib/platform/data';
 import {connection} from 'next/server';
 import { StudioSite } from '@/components/studios/StudioSite';
 import '@/components/studios/sites.css';
@@ -10,9 +9,10 @@ type Props = {params: Promise<Params>};
 
 async function resolve({lang,artist,section=[]}: Params) {
   await connection();
-  const studio=studios.some(s=>s.slug===artist)?await publicStudio(artist):null;
+  const studio=await publicStudio(artist).catch(e=>{if(e instanceof Problem && e.status===404) notFound();throw e});
   if (!studio || !['tr','en'].includes(lang)) notFound();
   const [page,slug] = section;
+  if(studio.custom && page==='journal' && !studio.story[lang==='en'?1:0]) notFound();
   const pages = ['shop','journal','about'];
   if (studio.slug==='vera-noir') pages.push('archive');
   const index = studio.works.findIndex(p=>p.slug===slug);

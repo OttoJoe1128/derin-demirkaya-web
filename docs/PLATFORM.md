@@ -22,8 +22,18 @@ Paylaşılan önizleme için ayrı, boş bir PostgreSQL veritabanı gerekir. `su
 
 ## Sınırlar
 
-Bu bir pilot sürümdür. Gerçek kişi bilgisi kullanmayın. Paylaşılan veritabanı testi, yedekleme ve geri yükleme, hesap daveti, anahtar yenileme arayüzü, denetim günlüğü, dağıtık istek sınırlama, kişisel veri saklama ve silme süreçleri canlıya geçmeden ele alınmalıdır. Görseller ve en fazla 500 talep mağaza belgesine kaydedilir. Büyük kataloglar için ayrı görsel depolama ve sayfalama gerekir. Atölye seansları bu akışın dışında kalır.
+Bu bir pilot sürümdür. Gerçek kişi bilgisi kullanmayın. Paylaşılan veritabanı testi, yedekleme ve geri yükleme, hesap daveti, sabit hesapların anahtar yenileme arayüzü, denetim günlüğü, dağıtık istek sınırlama, kişisel veri saklama ve silme süreçleri canlıya geçmeden ele alınmalıdır. Görseller ve en fazla 500 talep mağaza belgesine kaydedilir. Büyük kataloglar için ayrı görsel depolama ve sayfalama gerekir. Atölye seansları bu akışın dışında kalır.
 
 ## Kontrol
 
 Önizleme derlemesi sonrası `node scripts/platform-test.mjs` 3184 portunda ayrı geçici hesaplarla yetki, çakışma, gizlilik ve stok testlerini yürütür. Chrome ve Playwright Core bulunduğunda `--browser` ekleyin. Testler yerel panel hesabına veya mağaza kayıtlarına yazmaz. Eski API sınırlarını `node scripts/smoke.mjs` ile ayrıca doğrulayın.
+
+## Faz 4.1 · Yeni müşteri açma
+
+1. Merkez hesabında **Mağaza aç** düğmesini seçin. Sanatçı adı, sanat dalı ve kalıcı mağaza kodunu kontrol edin. Gece, Toprak veya Akım paletini seçip **Taslağı oluştur** düğmesine basın.
+2. Sanatçıya mağaza kodunu ve yalnız bir kez görüntülenen erişim anahtarını güvenli bir kanaldan iletin. Anahtarın yalnız özeti kaydedilir. Kaybolursa merkezde **Anahtarı yenile** işlemiyle eskisini ve önceki oturumları iptal edin.
+3. Sanatçı panelde **Mağaza koduyla giriş** seçeneğini kullanır. Kendi eserini ekleyebilir, profilini düzenleyebilir ve dergi yazısı hazırlayabilir. Boş dergi gösterilmez. Yeni mağazalarda ilk üç esere ilişkin demo kısıtı yoktur.
+4. Merkezden **Yenile** ile son kaydı alın. En az bir görünür eser varken **Yayımla** düğmesi kullanılabilir. Vitrinin adresleri `/tr/studio/<kod>` ve `/en/studio/<kod>` olur. Yayımdaki düzenlemeler kayıttan sonra görünür. Son görünür eseri gizlemek için önce mağazayı yayından kaldırın. Yayından kaldırmak kayıtları silmez.
+5. Yeni mağazalar ortak vitrin şablonunu kullanır. Özgün üç demo portföyde kalır. Müşteri mağazaları otomatik olarak portföye eklenmez. Yeni müşteri için kod, ortam değişkeni veya dağıtım değişikliği gerekmez.
+
+Yerel kayıt ve paylaşılan önizleme birbirinden bağımsızdır. Yerel denemeler buluta kopyalanmaz. Paylaşılan ortamda yalnız yeni ve boş bir projeye bağlanın. Üç örnek mağaza ve merkez için PLATFORM_KEYS içindeki hesap adları `vera-noir`, `lina-aras`, `ece-akin` ve `owner` olmalıdır. Her biri için farklı, rastgele ve en az 32 karakterlik değer kullanın. Ayarları yalnız ilgili önizleme dalına uygulayın.

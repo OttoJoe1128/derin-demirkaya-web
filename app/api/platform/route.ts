@@ -1,7 +1,8 @@
 import {NextRequest,NextResponse} from 'next/server';
 import {createHash,timingSafeEqual} from 'node:crypto';
 import {SignJWT,jwtVerify} from 'jose';
-import {enabled,Problem,readStore,saveStore} from '@/lib/platform/data';
+import {enabled,Problem,readStore,saveStore,validId,allIds} from '@/lib/platform/data';
+import {onboard,manage,digest as keyHash} from '@/lib/platform/registry';
 import {apply} from '@/lib/platform/commands';
 import {studios} from '@/lib/studios';
 
@@ -25,11 +26,13 @@ async function account(req:NextRequest){
   if(!token) throw unauthorized();
   try{
     const {payload}=await jwtVerify(token,signer(),{algorithms:['HS256'],issuer:'brutal-panel',audience:'platform'});
-    if(payload.sub==='owner'||ids.includes(payload.sub??'')) return payload.sub!;
+    const id=payload.sub;
+    if(id==='owner'||(id&&ids.includes(id))) return id;
+    if(id && validId(id) && typeof payload.rev==='string' && (await readStore(id)).access?.revision===payload.rev) return id;
   }catch{}
   throw unauthorized();
 }
-function scope(id:string){return id==='owner'?ids:[id]}
+function allowed(id:string,target:string){return validId(target)&&(id==='owner'||id===target)}
 function fail(error:unknown){
   if(error instanceof Problem) return reply({error:error.message},error.status);
   return reply({error:'İşlem tamamlanamadı. Bağlantıyı kontrol edin.'},500);
@@ -39,8 +42,13 @@ export async function GET(req:NextRequest){
     if(!enabled()) return reply({offline:true});
     const id=await account(req);
     const target=req.nextUrl.searchParams.get('studio');
-    if(target && !scope(id).includes(target)) throw new Problem(403,'Mağaza yetkiniz yok.');
-    return reply({account:id,stores:await Promise.all((target?[target]:scope(id)).map(readStore))});
+    if(target && !allowed(id,target)) throw new Problem(403,'Mağaza yetkiniz yok.');
+    const list=target?[target]:id==='owner'?await allIds():[id];
+    const stores=await Promise.all(list.map(async slug=>{
+      const {version,studio,requests,published}=await readStore(slug);
+      return {version,studio,requests,published};
+    }));
+    return reply({account:id,stores});
   }catch(e){return fail(e)}
 }
 const attempts=new Map<string,{count:number;until:number}>();
@@ -86,8 +94,17 @@ export async function POST(req:NextRequest){
     if(b.action==='login'){
       limit('login:'+ip,30);
       const id=String(b.account);
-      if(!['owner',...ids].includes(id)||typeof b.key!=='string'||!timingSafeEqual(digest(b.key),digest(map[id]))) throw unauthorized();
-      const jwt=await new SignJWT({}).setProtectedHeader({alg:'HS256'}).setSubject(id)
+      if(typeof b.key!=='string') throw unauthorized();
+      let rev:string|undefined;
+      if(['owner',...ids].includes(id)){
+        if(!timingSafeEqual(digest(b.key),digest(map[id]))) throw unauthorized();
+      }else{
+        if(!validId(id)) throw unauthorized();
+        const access=await readStore(id).then(row=>row.access).catch(()=>undefined);
+        if(!access || !timingSafeEqual(Buffer.from(keyHash(b.key)),Buffer.from(access.hash))) throw unauthorized();
+        rev=access.revision;
+      }
+      const jwt=await new SignJWT({rev}).setProtectedHeader({alg:'HS256'}).setSubject(id)
         .setIssuer('brutal-panel').setAudience('platform').setIssuedAt().setExpirationTime('4h').sign(signer());
       const response=reply({ok:true});
       response.cookies.set(cookie,jwt,{path:'/api/platform',maxAge:14400,httpOnly:true,sameSite:'strict',secure});
@@ -95,7 +112,15 @@ export async function POST(req:NextRequest){
     }
     const studio=String(b.studio);
     if(b.action==='inquire') limit('inquiry:'+ip,12);
-    else if(!scope(await account(req)).includes(studio)) throw new Problem(403,'Mağaza yetkiniz yok.');
+    else{
+      const user=await account(req);
+      if(['create','publish','rotate'].includes(String(b.action))){
+        if(user!=='owner') throw new Problem(403,'Merkez hesabı gerekli.');
+        if(b.action==='create') return reply(await onboard(b),201);
+        return reply(await manage(await readStore(studio),b));
+      }
+      if(!allowed(user,studio)) throw new Problem(403,'Mağaza yetkiniz yok.');
+    }
     const store=await readStore(studio);
     apply(store,b);
     await saveStore(store);

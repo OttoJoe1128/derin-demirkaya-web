@@ -5,7 +5,7 @@ export type Piece = {
 };
 export type Studio = {
   slug: string; name: string; layout: 'noir' | 'terra' | 'flux';
-  logo?:string; inquiries?:boolean; assets: string; discipline: Copy; bio: Copy;
+  custom?:boolean; logo?:string; inquiries?:boolean; assets: string; discipline: Copy; bio: Copy;
   issue: string; headline: Copy; story: Copy; works: Piece[];
 };
 
