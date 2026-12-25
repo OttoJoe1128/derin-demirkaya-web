@@ -59,20 +59,6 @@ body:has(.vn-piece dialog[open]){overflow:hidden}
   .vn-document[open] button{display:none}
   .vn-document[open]::backdrop{background:white}
 }
-.vn-journal{padding:3vh 0 9vh}
-.vn-cover{display:flex;position:relative;isolation:isolate;flex-direction:column;justify-content:space-between;min-height:76svh;padding:3vw;background:#111 url('/studios/vera-surface.webp') center 45%/cover}
-.vn-cover::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(95deg,#000d,#0009 55%,#0002)}
-.vn-cover>.label{width:fit-content;background:var(--accent);color:black;padding:8px 12px}
-.site.noir .vn-cover h1{font-size:clamp(60px,14vw,23vh);line-height:.83;letter-spacing:-.075em}
-.vn-journal #contents{padding-block:10vh}
-.vn-journal #contents a{display:flex;align-items:center;padding:24px 0;gap:4vw;border-top:1px solid var(--line);font-size:clamp(22px,3vw,54px);letter-spacing:-.045em}
-.vn-journal #contents span:last-child,.vn-journal section a:last-child{margin-left:auto}
-.vn-journal section{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;border-top:1px solid var(--line);padding-block:6vh}
-.vn-journal section:nth-of-type(2) img{order:2}
-.vn-journal section>div{display:flex;flex-wrap:wrap;align-items:center}
-.vn-journal h2{font-size:clamp(48px,6vw,120px);width:100%;padding:28px 0}
-.vn-journal p{font:clamp(20px,1.95vw,40px)/1.42 Georgia,serif;color:#ddd;width:100%;margin-bottom:40px}
-.vn-journal section .label:first-child{color:var(--accent)}
 @media(max-width:760px){
   .vn-side{display:none}
   .site.noir nav{gap:6px}
@@ -84,11 +70,6 @@ body:has(.vn-piece dialog[open]){overflow:hidden}
   .vn-list{grid-template-columns:repeat(2,1fr);gap:16px}
   .vn-list .label{padding:0}
   .vn-piece .vn-open .sculpture{width:min(86vw,50svh);margin:auto}
-  .vn-cover{min-height:68svh;padding:18px}
-  .site.noir .vn-cover h1{font-size:16vw}
-  .vn-journal section{grid-template-columns:1fr}
-  .vn-journal section:nth-of-type(2) img{order:0}
-  .vn-journal #contents{padding-block:5vh}
 }
 /* Native dialogs sit above the custom cursor layer. */
 .vn-piece dialog,.vn-piece dialog *{cursor:auto!important}
@@ -170,4 +151,85 @@ body:has(.vn-piece dialog[open]){overflow:hidden}
   .site.noir>.profile img,.vn-journal .vn-cover{animation:vn-unfold .65s cubic-bezier(.2,.75,.2,1) both}
   @keyframes vn-focus{from{opacity:0;scale:.97}}
   @keyframes vn-unfold{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+}
+
+/* Vera Noir — portrait and studio conversation */
+.vn-portrait{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw;padding:3svh 0 9svh}
+.vn-portrait>div{grid-area:1/1}
+.vn-artist .vn-portrait img{height:clamp(520px,77svh,1020px);object-position:50% 43%}
+.vn-artist .vn-portrait h1{font-size:min(15vw,25svh);line-height:.78;letter-spacing:-.09em;margin:4vh 0}
+.vn-portrait .label:first-child,.vn-artist sup,.vn-artist .vn-end .label{color:var(--accent)}
+.vn-artist p{font:clamp(20px,1.8vw,34px)/1.42 Georgia,serif;text-wrap:pretty;max-width:40ch;margin-bottom:24px}
+.vn-artist #interview{padding-top:24px}
+.vn-artist section{display:grid;grid-template-columns:1fr 1fr;gap:6vw;margin-top:22px;padding:6svh 0;border-top:1px solid var(--line)}
+.vn-artist section h2{font-size:clamp(36px,4.6vw,96px);text-wrap:balance}
+.vn-artist sup{display:block;margin-bottom:16px}
+.vn-end{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6vh 0;border-top:1px solid var(--line);font-size:6vw;letter-spacing:-.07em}
+.vn-end:hover{color:var(--accent)}
+
+/* One viewport with independent vertical overflow for long spreads. */
+.site.noir:has(.vn-journal){height:100dvh;min-height:440px}
+.site.noir:has(.vn-journal) footer{padding:11px 0}
+.vn-journal{display:flex;flex:1;flex-direction:column;min-height:0;padding-top:12px;outline:none}
+.vn-pages{flex:1;min-height:0;overflow:clip;touch-action:pan-y pinch-zoom}
+.vn-roll{display:flex;height:100%}
+@media(prefers-reduced-motion:no-preference){
+  .vn-roll{transition:transform .55s cubic-bezier(.22,.76,.2,1)}
+}
+.vn-page{flex:0 0 100%;min-width:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
+.vn-cover{display:flex;position:relative;isolation:isolate;flex-direction:column;justify-content:space-between;gap:20px;padding:3vw;background:#111 url('/studios/vera-surface.webp') center 45%/cover}
+.vn-cover::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#000c,#0007 60%,#0001),linear-gradient(0deg,#0009,transparent 55%)}
+.vn-cover>.label,.vn-spread figcaption{width:fit-content;background:var(--accent);color:black;padding:7px 10px}
+.site.noir .vn-cover h1{font-size:min(14vw,22svh);line-height:.8;letter-spacing:-.08em}
+.vn-prologue{display:flex;align-items:end;justify-content:space-between;gap:18px}
+.vn-prologue p{font:italic clamp(20px,2.1vw,36px)/1.14 Georgia,serif;max-width:30ch}
+.vn-index{padding:3svh 5vw;background:#ebe9df;color:#111}
+.vn-index h2{font-size:min(8vw,12svh);margin:2svh 0 3svh}
+.vn-index a:not(.label){display:flex;gap:3vw;align-items:center;padding:1.25svh 0;border-top:1px solid #888;font-size:clamp(24px,3.3vw,75px);line-height:1;letter-spacing:-.05em}
+.vn-index a span:last-child{margin-left:auto}
+.vn-index small{display:block;margin-bottom:6px}
+.site .vn-index img{width:14vw;height:10svh;min-height:50px}
+.vn-index>a.label{display:block;border-top:1px solid #888;padding:2svh 0}
+.site .vn-index a:hover{background:var(--accent);color:black}
+.vn-spread{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5vw}
+.vn-spread figure{position:relative;align-self:stretch;min-height:100%}
+.site .vn-spread img{position:absolute;inset:0;width:100%;height:100%;object-position:center}
+.vn-spread figcaption{position:absolute;left:16px;bottom:16px}
+.vn-spread:nth-child(4) figure{order:2}
+.vn-spread>div{padding:3svh 2vw 4svh 0}
+.vn-spread h2{font-size:min(6.3vw,10.6svh);margin:3svh 0;text-wrap:balance}
+.vn-spread p{font:clamp(19px,min(1.9vw,3svh),34px)/1.4 Georgia,serif;color:#ddd;margin-bottom:3svh;text-wrap:pretty}
+.vn-spread p:first-letter{float:left;font:3.1em/.88 Georgia,serif;padding-right:8px;color:var(--accent)}
+.vn-archive-link{margin-left:24px}
+.vn-reader{display:flex;align-items:center;gap:14px;padding:4px 0}
+.vn-reader button{height:44px;min-width:44px;font:24px Arial}
+.vn-reader button:disabled{opacity:.35}
+.vn-reader>div:first-of-type{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vn-tabs{margin-left:auto;display:flex}
+.vn-tabs button:after{content:"";display:block;height:3px;background:#666;margin:0 2px}
+.vn-tabs button[aria-current]:after,.vn-tabs button:hover:after{background:var(--accent)}
+@media(max-width:760px){
+  .vn-portrait{display:flex;flex-direction:column;gap:24px;align-items:stretch;padding:14px 0 48px}
+  .vn-artist .vn-portrait img{height:47svh;object-position:center 39%}
+  .vn-artist .vn-portrait h1{font-size:16.8vw;margin:18px 0 22px;letter-spacing:-.07em}
+  .vn-portrait br{display:none}
+  .vn-artist section{display:block;padding:30px 0 16px}
+  .vn-artist section h2{margin-bottom:20px}
+  .vn-end{font-size:8vw;flex-wrap:wrap}
+  .site.noir:has(.vn-journal) header{padding:9px 0;row-gap:4px}
+  .vn-cover{padding:20px 14px}
+  .site.noir .vn-cover h1{font-size:17vw}
+  .vn-prologue{flex-direction:column;align-items:start}
+  .vn-reader{gap:2px}
+  .vn-reader>div:first-of-type span{display:none}
+  .vn-tabs button{min-width:clamp(23px,8vw,42px)}
+  .vn-index{padding:3svh 14px}
+  .vn-index h2{font-size:12vw;margin-bottom:5svh}
+  .vn-index a:not(.label){font-size:clamp(20px,5.9vw,31px)}
+  .vn-spread{display:block}
+  .vn-spread figure{min-height:0;height:clamp(135px,26svh,315px)}
+  .vn-spread figcaption{left:10px;bottom:10px}
+  .vn-spread>div{padding:18px 4px 24px}
+  .vn-spread h2{font-size:clamp(32px,10vw,64px);margin:12px 0}
+  .vn-spread p{font-size:18px;line-height:1.35;margin-bottom:16px}
 }

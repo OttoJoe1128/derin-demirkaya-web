@@ -9,6 +9,7 @@ import {NoirShop} from './NoirShop';
 import {NoirArchive} from './NoirArchive';
 import {NoirPiece} from './NoirPiece';
 import {NoirJournal} from './NoirJournal';
+import {NoirArtist} from './NoirArtist';
 import './noir.css';
 import { Art } from './Art';
 
@@ -95,7 +96,8 @@ export function StudioSite({studio:s,lang,page,index}:Props) {
       </div>
     </article>}
 
-    {page==='about' && <article className="split profile">
+    {page==='about' && metal && <NoirArtist {...noir}/>}
+    {page==='about' && !metal && <article className="split profile">
       <div><span className="label">{s.discipline[l]}</span><h1 lang="en">{s.name}</h1>
         <p>{s.bio[l]}</p><Link className="action" href={base+'/journal'}>{s.issue} ↗</Link>
       </div>

@@ -42,3 +42,10 @@ public/studios altında Imagegen ile bu sunum için üretilen üç şeffaf eser 
 - /tr/studio/vera-noir/shop ilk mağazanın çerçevesiz sergisini açar. Sergide eser görsellerine, Fiyat listesi görünümünde satırlara dokunarak eser sayfasına geçilir. Bilgiler aynı Vera Noir kataloğundan gelir.
 - Arşivde iki parmağı açmak ve kapatmak tuvali %75 ile %200 arasında ölçekler. İki parmağın ortasındaki nokta referans alınır. Tek parmakla sürükleme devam eder. Yüzde düğmesi tuvali ilk konumuna ve %100 ölçeğe döndürür.
 - Yerel sunucu çalışırken Playwright Core ve Chrome ile `node scripts/noir-shop.mjs` mağaza ve yakınlaştırma kontrollerini çalıştırır. Gerçek telefon kontrolü ayrıca yapılır.
+
+## Vera Noir · Faz 3.4
+
+- /tr/studio/vera-noir/about sayfasındaki portre Imagegen ile üretildi. Üç soruluk söyleşi, saatler ve atölye anıları Vera Noir demosu için yazılmış kurgusal içeriktir.
+- /tr/studio/vera-noir/journal kapak, içindekiler ve üç atölye notu içerir. Bölümler #bench, #story ve #surface adreslerinden açılır. Sayfa değişimi adresi günceller. Tarayıcı geri düğmesi dergiye gelinen sayfaya döner.
+- Oklar, sayfa çubukları ve yatay kaydırma tüm sayfalarda çalışır. Dikey hareket uzun metinlerde sayfanın içinde gezinir. Azaltılmış hareket tercihinde geçişler anlıktır.
+- Yerel sunucu, Chrome ve Playwright Core ile `node scripts/noir-editorial.mjs` üç ekran genişliğinde söyleşi, dergi ve eser bağlantılarını sınar.
