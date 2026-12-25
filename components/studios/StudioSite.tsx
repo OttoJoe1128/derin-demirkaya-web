@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useLayoutEffect, useRef, useState } from 'react';
 import type { Studio } from '@/lib/studios';
+import {StoreInquiry} from './StoreInquiry';
 import {NoirStage} from './NoirStage';
 import {NoirShop} from './NoirShop';
 import {NoirArchive} from './NoirArchive';
@@ -51,7 +52,7 @@ export function StudioSite({studio:s,lang,page,index}:Props) {
 
   return <main className={'site '+s.layout} lang={lang}>
     <header>
-      <Link lang="en" className="brand" href={base}>{metal?'⊕':glass?'✷':'◎'} {s.name}</Link>
+      <Link lang="en" className="brand" href={base}>{s.logo?<span aria-hidden="true" className="studio-mark" style={{backgroundImage:'url('+s.logo+')'}}/>:metal?'⊕':glass?'✷':'◎'} {s.name}</Link>
       <nav className="label" aria-label={s.name}>
         <Link href={shop} aria-current={page==='shop'?'page':undefined}>{store}</Link>
         {metal && <Link href={base+'/archive'} aria-current={page==='archive'?'page':undefined}>{t('Arşiv','Archive')}</Link>}
@@ -65,14 +66,14 @@ export function StudioSite({studio:s,lang,page,index}:Props) {
     {hero && metal && <NoirStage {...noir}/>}
 
     {hero && s.layout==='terra' && <section className="clay-stage">
-      <div><h1>Lina <i>Aras</i></h1><p className="label">{s.discipline[l]}</p>
+      <div><h1>{s.name==='Lina Aras'?<>Lina <i>Aras</i></>:s.name}</h1><p className="label">{s.discipline[l]}</p>
         <Link className="action" href={shop}>{t('Koleksiyonu gör','View collection')} ↗</Link>
       </div>
       <div><div className="sun">{object}</div>{controls}</div>
     </section>}
 
     {hero && glass && <section className="glass-stage">
-      {s.works.map((work,i)=><Link key={work.slug} href={url(i)}><Art studio={s} index={i}/><span className="label">0{i+1} / {work.title} ↗</span></Link>)}
+      {s.works.slice(0,3).map((work,i)=><Link key={work.slug} href={url(i)}><Art studio={s} index={i}/><span className="label">0{i+1} / {work.title} ↗</span></Link>)}
       <h1>Playground</h1><Link className="action label" href={shop}>{t('Tümü','All works')} ↗</Link>
     </section>}
 
@@ -81,7 +82,7 @@ export function StudioSite({studio:s,lang,page,index}:Props) {
       <h1>{store} <sup>0{s.works.length}</sup></h1>
       <div>{s.works.map((work,i)=><Link key={work.slug} href={url(i)}>
         <Art studio={s} index={i}/><h2>{work.title} ↗</h2>
-        <div className="label"><span>{work.material[l]}</span><span>{money(work.price)}</span></div>
+        <div className="label"><span>{work.material[l]}</span><span>{work.stock===0?t("Tükendi","Sold out"):money(work.price)}</span></div>
       </Link>)}</div>
     </section>}
 
@@ -90,7 +91,7 @@ export function StudioSite({studio:s,lang,page,index}:Props) {
       <div><Link className="label" href={shop}>← {store}</Link>
         <h1 lang={metal?"en":lang}>{piece.title}</h1><div className="label">{piece.material[l]} · {piece.size} cm</div>
         <p>{piece.note[l]}</p><strong>{money(piece.price)}</strong>
-        <button className="action" aria-expanded={draft} onClick={()=>setDraft(!draft)}>{t('Eser talebi hazırla','Prepare an inquiry')} {metal?<span aria-hidden="true">{draft?'−':'↗'}</span>:draft?'−':'↗'}</button>
+        {piece.stock===0?<span className="label">{t('Şu anda mevcut değil','Currently unavailable')}</span>:<button className="action" aria-expanded={draft} onClick={()=>setDraft(!draft)}>{t('Eser talebi hazırla','Prepare an inquiry')} {metal?<span aria-hidden="true">{draft?'−':'↗'}</span>:draft?'−':'↗'}</button>}
         {draft && <div className="draft">
           <p>{t('Demo mağaza. Mesaj gönderilmez, ödeme alınmaz.','Demo store. No messages or payments are sent.')}</p>
           <textarea aria-label={t('Talep taslağı','Inquiry draft')} readOnly value={message} onFocus={e=>e.target.select()}/>
@@ -99,6 +100,7 @@ export function StudioSite({studio:s,lang,page,index}:Props) {
             try {await navigator.clipboard.writeText(message);setCopied(true)}
             catch {field.focus();field.select()}
           }}>{copied?t('Kopyalandı ✓','Copied ✓'):t('Metni kopyala','Copy text')}</button>
+          {s.inquiries && <StoreInquiry studio={s.slug} work={piece.slug} en={en}/>}
         </div>}
         <Link className="label more" href={url((index+1)%s.works.length)}>{t('Sonraki eser','Next work')} →</Link>
       </div>

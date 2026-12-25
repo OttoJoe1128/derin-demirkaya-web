@@ -43,3 +43,6 @@ next-env.d.ts
 # IDE
 .idea/
 
+
+# Private local platform preview
+/.studio-data/

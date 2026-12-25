@@ -1,5 +1,6 @@
 "use client";
 
+import {Platform} from '@/components/platform/Platform';
 import { useEffect, useState, useMemo, useCallback, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -43,6 +44,10 @@ import AdminLoginGate from "@/components/AdminLoginGate";
 
 
 export default function AdminStudioPage() {
+  return process.env.NEXT_PUBLIC_STUDIO_LIVE==='1'?<LegacyStudio/>:<Platform/>;
+}
+
+function LegacyStudio() {
   const { user } = useAuth();
 
   // Güvenli Stüdyo Giriş Durumu

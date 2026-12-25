@@ -31,7 +31,7 @@ export function NoirPiece({studio,index,en}:{studio:Studio;index:number;en:boole
       <NoirLens key={session} studio={studio} index={index} en={en}/>
     </dialog>
     <dialog className="vn-document" ref={certificate} aria-label={sample}>
-      <div className="vn-tools label"><strong lang="en">⊕ Vera Noir</strong><button onClick={()=>certificate.current?.close()}>{close} ×</button></div>
+      <div className="vn-tools label"><strong lang="en">⊕ {studio.name}</strong><button onClick={()=>certificate.current?.close()}>{close} ×</button></div>
       <div className="label">DEMO　/　VN–00{index+1}</div>
       <h2>{sample}</h2>
       <Art studio={studio} index={index}/>

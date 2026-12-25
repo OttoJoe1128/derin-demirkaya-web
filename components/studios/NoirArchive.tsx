@@ -18,11 +18,11 @@ export function NoirArchive({studio,base,en}:NoirProps) {
   const touches=useRef(new Map<number,{x:number;y:number}>());
   const moved=useRef(false);
   const entries = [
-    {title:'Rift', path:'/shop/rift', art:0},
+    {title:studio.works[0].title, path:'/shop/rift', art:0},
     {title:en?'The bench':'Tezgâh',path:'/journal#bench',image:'bench'},
-    {title:'Rest',path:'/shop/rest',art:1},
+    {title:studio.works[1].title,path:'/shop/rest',art:1},
     {title:en?'Surface':'Yüzey',path:'/journal#surface',image:'surface'},
-    {title:'Folio',path:'/shop/folio',art:2},
+    {title:studio.works[2].title,path:'/shop/folio',art:2},
     {title:en?'Polishing':'Cila',path:'/journal#story',image:'story'},
   ];
   const pan=(dx:number,dy:number)=>setView(v=>({

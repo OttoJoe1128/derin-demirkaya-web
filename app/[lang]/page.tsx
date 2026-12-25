@@ -1,9 +1,13 @@
+import {connection} from 'next/server';
+import {publicStudio} from '@/lib/platform/data';
 import Link from 'next/link';
 import { studios } from '@/lib/studios';
 import { Art } from '@/components/studios/Art';
 import '@/components/studios/sites.css';
 
 export default async function Portfolio({params}: {params: Promise<{lang:string}>}) {
+  await connection();
+  const storefronts=await Promise.all(studios.map(s=>publicStudio(s.slug)));
   const {lang} = await params;
   const en = lang === 'en';
   return <main className="projects" lang={lang}>
@@ -13,7 +17,7 @@ export default async function Portfolio({params}: {params: Promise<{lang:string}
       <p>{en?'Three fictional studios. Explore each custom storefront, collection and journal.':'Üç kurgusal sanatçı için tasarladığımız siteleri, mağazaları ve dijital dergileri keşfedin.'}</p>
     </section>
     <div className="showcase">
-      {studios.map((studio,i)=><Link key={studio.slug} className={studio.layout} href={`/${lang}/studio/${studio.slug}`}>
+      {storefronts.map((studio,i)=><Link key={studio.slug} className={studio.layout} href={`/${lang}/studio/${studio.slug}`}>
         <div className="label"><span>0{i+1} / 03</span><span>↗</span></div>
         <h2 lang="en">{studio.name}</h2>
         <Art studio={studio}/>

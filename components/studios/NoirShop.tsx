@@ -31,7 +31,7 @@ export function NoirShop({studio,base,en}:NoirProps) {
           {list && <>
             <h2 lang="en">{work.title}</h2>
             <span className="vn-spec label">{work.material[en?1:0]}<br/>{work.size} cm</span>
-            <span className="vn-cost">{prices.format(work.price)}</span>
+            <span className="vn-cost">{work.stock===0?(en?'Sold out':'Tükendi'):prices.format(work.price)}</span>
             <span className="vn-go" aria-hidden="true">↗</span>
           </>}
         </Link>)}

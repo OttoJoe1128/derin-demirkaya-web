@@ -29,3 +29,9 @@
 - Üç eser için büyüteç ve yazdırılabilir örnek sertifika.
 - Material Memory'nin ilk sayısında üç bölüm, içindekiler ve eserlere bağlantılar.
 - İki dil için HTTP ve masaüstü ile mobil Chrome kontrolleri.
+
+## Faz 4 · Merkez ve sanatçı paneli
+
+- Üç mağaza için hesap kapsamı, yerel kayıt ve ayrı PostgreSQL bağdaştırıcısı eklendi.
+- İki dilde eser, marka, dergi ana yazısı ve örnek talep yönetimi vitrinden kullanılabiliyor. Yeni eserler gizlenebiliyor.
+- Kabul kontrolleri ve canlı kullanım sınırları docs/PLATFORM.md içinde. Atölye rezervasyonu ve ödeme kapsam dışında kaldı.

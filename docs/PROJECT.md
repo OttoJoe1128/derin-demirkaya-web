@@ -40,3 +40,7 @@ Yerel önizlemede 76 HTTP kontrolü, 1320 × 820 ve 390 × 844 Chrome görünüm
 Önizlemede `node scripts/smoke.mjs` ile 90 yanıt sınanır. HTTP 200 olsa bile tarayıcıda boyutları sıfır kalan kartlar görülemeyebilir. Bu nedenle `scripts/noir-browser.mjs` merkezdeki arşiv kartının yüksekliğini, sürüklemeyi, klavyeyi, büyütmeyi ve esere geçişi de kontrol eder. Test Chrome ve isteğe bağlı playwright-core 1.56.1 gerektirir. Ayrı kurulum kullanılıyorsa NODE_PATH ilgili node_modules dizinini göstermelidir. Testler 1350 × 880 ve dokunmatik emülasyonlu 390 × 844 görünümünde çalışır. Çıktılar geçici dizine yazılır. Fiziksel cihaz denemesi henüz yapılmadı.
 
 Önizlemeyi standart Vercel dağıtımıyla karıştırmayın. Yerel next start komutu standalone uyarısı verir. Mevcut middleware geçişi ve önceki ESLint borcu ayrıca ele alınacak.
+
+## Faz 4 · Mağaza yönetimi
+
+Yeni panel ve veri akışı [PLATFORM.md](PLATFORM.md) içinde. Yerel önizleme üretim anahtarlarından ayrıdır. Üç sanatçının mağaza kapsamı, merkez erişimi, sürüm çakışması ve son stok yarışı geçici hesaplarla sınandı. PostgreSQL bağlantısı ve gerçek müşteri işlemleri denenmedi. Atölye sistemi eski akıştadır. Yeni panel eski hesapları kullanmaz. Vercel yapılandırılmadığında yalnız örnek içerik gösterir.

@@ -117,15 +117,15 @@ export function NoirJournal({studio,base,en}:NoirProps) {
       }}>
       <div className="vn-roll" style={{transform:'translateX('+(-page*100)+'%)'}}>
         <div id="cover" className="vn-page vn-cover" inert={page!==0}>
-          <div className="label" lang="en">VERA NOIR　/　VOL. 01</div>
-          <h1 lang="en">Material<br/>Memory</h1>
+          <div className="label" lang="en">{studio.name}　/　VOL. 01</div>
+          <h1 lang="en">{studio.issue==='Material Memory'?<>Material<br/>Memory</>:studio.issue}</h1>
           <div className="vn-prologue">
             <p>{t('Bir pencere, üç heykel. Metalin üzerinde bir günün izi.','One window, three sculptures. A day traced across metal.')}</p>
             <a className="label action" href="#contents">{titles[1]} →</a>
           </div>
         </div>
         <div id="contents" className="vn-page vn-index" inert={page!==1}>
-          <div className="label">Material Memory　/　01</div>
+          <div className="label">{studio.issue}　/　01</div>
           <h2>{titles[1]}</h2>
           {chapters.map((c,i)=><a key={c.id} href={'#'+c.id}>
             <Image src={'/studios/vera-'+c.id+'.webp'} unoptimized alt="" width={1122} height={1402}/>

@@ -1,13 +1,16 @@
 import { notFound } from 'next/navigation';
-import { studios } from '@/lib/studios';
+import {studios} from '@/lib/studios';
+import {publicStudio} from '@/lib/platform/data';
+import {connection} from 'next/server';
 import { StudioSite } from '@/components/studios/StudioSite';
 import '@/components/studios/sites.css';
 
 type Params = {lang:string; artist:string; section?:string[]};
 type Props = {params: Promise<Params>};
 
-function resolve({lang,artist,section=[]}: Params) {
-  const studio = studios.find(s=>s.slug===artist);
+async function resolve({lang,artist,section=[]}: Params) {
+  await connection();
+  const studio=studios.some(s=>s.slug===artist)?await publicStudio(artist):null;
   if (!studio || !['tr','en'].includes(lang)) notFound();
   const [page,slug] = section;
   const pages = ['shop','journal','about'];
@@ -19,12 +22,12 @@ function resolve({lang,artist,section=[]}: Params) {
 }
 
 export async function generateMetadata({params}:Props) {
-  const {studio, index, lang, page} = resolve(await params);
+  const {studio, index, lang, page} = await resolve(await params);
   const label = page==='archive' ? (lang==='tr'?'Arşiv':'Archive') : studio.works[index]?.title ?? (page==='journal'? studio.issue : studio.discipline[lang==='en'?1:0]);
   return {title: studio.name+' — '+label, description:studio.bio[lang==='en'?1:0]};
 }
 
 export default async function Site({params}:Props) {
-  const config = resolve(await params);
+  const config = await resolve(await params);
   return <StudioSite key={[config.studio.slug,config.page,config.index,config.lang].join('/')} {...config}/>;
 }

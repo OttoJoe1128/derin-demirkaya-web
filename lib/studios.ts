@@ -1,11 +1,11 @@
 type Copy = [string, string];
 export type Piece = {
   slug: string; title: string; price: number; size: string;
-  material: Copy; note: Copy;
+  material: Copy; note: Copy; stock?:number; image?:string; hidden?:boolean;
 };
 export type Studio = {
   slug: string; name: string; layout: 'noir' | 'terra' | 'flux';
-  assets: string; discipline: Copy; bio: Copy;
+  logo?:string; inquiries?:boolean; assets: string; discipline: Copy; bio: Copy;
   issue: string; headline: Copy; story: Copy; works: Piece[];
 };
 

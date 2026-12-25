@@ -125,3 +125,9 @@
  .terra .issue-cover h1{font-size:26vw}
 }
 @media(prefers-reduced-motion:reduce){.sculpture{transition:none!important;transform:none!important}}
+.studio-mark{display:inline-block;width:1.5em;height:1.5em;background:center/contain no-repeat;vertical-align:middle;margin-right:6px}
+.store-inquiry{display:grid;gap:12px;border-top:1px solid var(--line);margin-top:16px}
+.store-inquiry label{display:grid;gap:6px}
+.site .store-inquiry :is(textarea,input){padding:10px;width:100%;font-size:16px;border:1px solid var(--line);color:inherit}
+.site .store-inquiry button{min-height:44px;text-align:left}
+.vn-cover h1,.vn-portrait h1,.clay-stage h1,.site .catalog h2,.site .detail h1{overflow-wrap:anywhere}

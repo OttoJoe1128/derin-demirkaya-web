@@ -20,7 +20,7 @@ export function NoirArtist({studio,base,en}:NoirProps){
       <Image src="/studios/vera-portrait.webp" width={1122} height={1402} unoptimized priority alt={t('Vera, döküm bir halkayı pencere ışığında inceliyor','Vera studies a cast ring by the window')}/>
       <div>
         <span className="label">{studio.discipline[en?1:0]}　/　{t('Atölyede','In the studio')}</span>
-        <h1 lang="en">Vera <br/>Noir</h1>
+        <h1 lang="en">{studio.name==='Vera Noir'?<>Vera <br/>Noir</>:studio.name}</h1>
         <p>{studio.bio[en?1:0]}</p>
         <a className="action label" href="#interview">{t('Söyleşiyi oku','Read the interview')} ↓</a>
       </div>

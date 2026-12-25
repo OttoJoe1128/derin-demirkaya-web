@@ -1,6 +1,6 @@
 import { spawn } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
-import { readdirSync } from 'node:fs';
+import { readdirSync, mkdirSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
 const command = process.argv[2];
@@ -20,6 +20,21 @@ const env = production ? { ...process.env } : {
 };
 for (const key of Object.keys(env)) {
   if (!production && key.includes('SUPABASE')) delete env[key];
+}
+if (!process.env.VERCEL && !production) {
+  delete env.PLATFORM_DATABASE_URL;
+  delete env.PLATFORM_KEYS;
+  if (command !== 'build') {
+    const dir = '.studio-data';
+    mkdirSync(dir,{recursive:true,mode:0o700});
+    const file = dir+'/accounts.json';
+    if (!existsSync(file)) {
+      const keys = Object.fromEntries(['owner','vera-noir','lina-aras','ece-akin'].map(id=>[id,randomBytes(32).toString('base64url')]));
+      writeFileSync(file,JSON.stringify(keys,null,2),{flag:'wx',mode:0o600});
+    }
+    env.PLATFORM_LOCAL_DIR = process.cwd()+'/'+dir;
+    env.PLATFORM_KEYS = readFileSync(file,'utf8');
+  }
 }
 const next = createRequire(import.meta.url).resolve('next/dist/bin/next');
 const args = command === 'build' ? ['--webpack'] : [...(command === 'dev' ? ['--webpack'] : []), '-H', '127.0.0.1', '-p', '3100'];

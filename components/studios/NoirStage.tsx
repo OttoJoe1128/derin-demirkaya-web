@@ -148,7 +148,7 @@ export function NoirStage({studio,base,en}:{studio:Studio; base:string; en:boole
       })}
     </div>
     <Link className="vn-side label" href={base+'/archive'}>← {en?'Archive':'Arşiv'}</Link>
-    <Link className="vn-side label" href={base+'/journal'} lang="en">Material Memory →</Link>
+    <Link className="vn-side label" href={base+'/journal'} lang="en">{studio.issue} →</Link>
     <div className="stage-line">
       <div className="cycle label">
         <button aria-label={en?'Previous work':'Önceki eser'} onClick={()=>settle(-1)}>←</button>
