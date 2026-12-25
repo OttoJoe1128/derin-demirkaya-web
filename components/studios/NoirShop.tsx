@@ -1,16 +1,19 @@
 'use client';
 
+import {returningToPrices,useNoirFlight} from './useNoirFlight';
 import Link from 'next/link';
 import {useState} from 'react';
 import {Art} from './Art';
 import type {NoirProps} from './NoirArchive';
 
 export function NoirShop({studio,base,en}:NoirProps) {
-  const [list,setList]=useState(false);
+  const shop=base+'/shop';
+  const root=useNoirFlight(shop);
+  const [list,setList]=useState(()=>returningToPrices(shop));
   const prices=new Intl.NumberFormat(en?'en-US':'tr-TR',{
     style:'currency',currency:'TRY',maximumFractionDigits:0,
   });
-  return <section className="vn-shop">
+  return <section ref={root} className="vn-shop">
     <h1 className="sr-only">{en?'Shop':'Mağaza'} · {studio.name}</h1>
     <div className="vn-switch label" role="group" aria-label={en?'View':'Görünüm'}>
       <button aria-pressed={!list} onClick={()=>setList(false)}>

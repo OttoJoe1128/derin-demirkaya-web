@@ -1,5 +1,6 @@
 'use client';
 
+import {useNoirFlight} from './useNoirFlight';
 import {useRef, useState, useLayoutEffect} from 'react';
 import {Art} from './Art';
 import type {Studio} from '@/lib/studios';
@@ -19,7 +20,8 @@ export function NoirPiece({studio,index,en}:{studio:Studio;index:number;en:boole
   const examine=en?'Inspect work':'Eseri incele';
   const sample=en?'Sample certificate':'Örnek sertifika';
   const reset=()=>{setZoom(1);pointer.current=null};
-  return <section className="vn-piece">
+  const root=useNoirFlight('/'+(en?'en':'tr')+'/studio/'+studio.slug+'/shop',work.slug);
+  return <section ref={root} className="vn-piece">
     <button className="vn-open" aria-label={examine} onClick={()=>viewer.current?.showModal()}>
       <Art studio={studio} index={index}/>
     </button>

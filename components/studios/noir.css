@@ -1,6 +1,6 @@
 /* Vera Noir — motion is optional and never blocks interaction. */
 @media(prefers-reduced-motion:no-preference){
-  .site.noir>article,.site.noir>.catalog,.site.noir>.vn-archive{animation:vn-enter .48s ease-out both}
+  .site.noir>.detail>div,.site.noir>.detail .vn-tools,.site.noir>.profile>div{animation:vn-enter .48s ease-out both}
   .site.noir .metal-stage h1{animation:vn-title .85s cubic-bezier(.2,.75,.2,1) both}
   .site.noir .metal-stage .selected-art{animation:vn-reveal 1.15s cubic-bezier(.15,.7,.2,1) both}
   .site.noir .metal-stage .stage-line{animation:vn-enter .65s .23s both}
@@ -83,7 +83,7 @@ body:has(.vn-piece dialog[open]){overflow:hidden}
   .vn-map .sculpture{width:min(79%,26svh)}
   .vn-list{grid-template-columns:repeat(2,1fr);gap:16px}
   .vn-list .label{padding:0}
-  .vn-piece .vn-open .sculpture{width:min(72vw,38vh);margin:auto}
+  .vn-piece .vn-open .sculpture{width:min(86vw,50svh);margin:auto}
   .vn-cover{min-height:68svh;padding:18px}
   .site.noir .vn-cover h1{font-size:16vw}
   .vn-journal section{grid-template-columns:1fr}
@@ -150,7 +150,7 @@ body:has(.vn-piece dialog[open]){overflow:hidden}
 @media(max-width:760px){
   .vn-shop{padding-top:6px}
   .vn-room{grid-template-columns:1fr;gap:10svh;padding:6svh 0}
-  .vn-room a:nth-child(n){translate:none;width:min(88%,420px)}
+  .vn-room a:nth-child(n){translate:none;width:min(78%,420px)}
   .vn-room a:nth-child(odd){justify-self:start}
   .vn-room a:nth-child(even){justify-self:end}
   .vn-prices{padding:3svh 0}
@@ -159,4 +159,15 @@ body:has(.vn-piece dialog[open]){overflow:hidden}
   .vn-prices h2{font-size:35px}
   .vn-go{grid-column:3;grid-row:1;color:var(--accent)}
   .vn-spec,.vn-cost{grid-column:2/4}
+}
+
+/* Keep the sculpture's landing surface still while the surrounding page enters. */
+.vn-shop[data-arriving] .vn-object,.vn-shop[data-arriving] .vn-prices a{animation:none}
+@media(prefers-reduced-motion:no-preference){
+  .site.noir>.detail>div{animation-delay:.15s}
+  .vn-shop[data-arriving] .vn-switch,.vn-archive>.vn-tools{animation:vn-enter .4s ease-out both}
+  .vn-archive .vn-map{animation:vn-focus .55s ease-out both}
+  .site.noir>.profile img,.vn-journal .vn-cover{animation:vn-unfold .65s cubic-bezier(.2,.75,.2,1) both}
+  @keyframes vn-focus{from{opacity:0;scale:.97}}
+  @keyframes vn-unfold{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 }

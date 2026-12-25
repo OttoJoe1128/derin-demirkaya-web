@@ -35,6 +35,7 @@ try {
     await click(q('.vn-prices a').last());
     await p.waitForURL('**/shop/folio');
     await click(q('.detail a[href$="/shop"]').first());
+    await click(q(".vn-switch button").first());
     await click(art.nth(1));
     await p.waitForURL('**/shop/rest');
     console.log('Shop OK',width);
