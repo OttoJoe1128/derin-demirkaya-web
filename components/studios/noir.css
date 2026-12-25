@@ -233,3 +233,80 @@ body:has(.vn-piece dialog[open]){overflow:hidden}
   .vn-spread h2{font-size:clamp(32px,10vw,64px);margin:12px 0}
   .vn-spread p{font-size:18px;line-height:1.35;margin-bottom:16px}
 }
+
+/* Keep touch controls within the visible viewport, including short landscape screens. */
+.site.noir .vn-lens{scroll-behavior:auto;overflow-anchor:none;touch-action:none}
+.site.noir .vn-lightbox{width:min(96vw,calc(93dvh - 78px));max-height:96dvh;overscroll-behavior:contain}
+.vn-lightbox .vn-tools{gap:4px}
+.site.noir .vn-lightbox .vn-tools button{min-width:44px}
+.vn-lightbox .vn-tools>div{gap:0}
+.vn-lightbox .vn-tools>span{max-width:20ch;line-height:1.2}
+@media(pointer:coarse),(max-width:760px){
+  .site.noir :is(button,a){touch-action:manipulation;-webkit-tap-highlight-color:#d6ff432b}
+  .site.noir :is(button,a):active{color:var(--accent)}
+  .site.noir .vn-index a:active,.site.noir .vn-document button:active{color:#222;background:var(--accent)}
+  .site.noir :is(.cycle button,.vn-tools button){min-width:44px}
+  .site.noir :is(.cycle button,.vn-tools button,.vn-reader button,.vn-switch button){user-select:none}
+  .site.noir header a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+  .site.noir header>a:last-child{justify-content:flex-end}
+  .site.noir :is(.stage-line,.detail,.vn-artist,.vn-prologue,.vn-spread) .action,
+  .site.noir .detail :is(.more,.draft button,div>a:first-child),.site.noir footer a{
+    display:inline-flex;align-items:center;min-height:44px;padding-block:0
+  }
+  .site.noir .draft textarea{min-height:8em;font-size:16px}
+  .site.noir .draft{margin-bottom:0}
+  .site.noir .vn-document .vn-tools{position:sticky;top:0;background:#f2f1eb;z-index:1}
+  .site.noir .vn-document{padding-top:0;overscroll-behavior:contain}
+  .site.noir .vn-map,.site.noir .metal-stage,.site.noir .vn-lens{-webkit-touch-callout:none}
+}
+@media(max-width:760px){
+  .site.noir header,.site.noir:has(.vn-journal) header{padding-block:5px;row-gap:0}
+  .site.noir nav a{padding-block:0}
+  .site.noir footer,.site.noir:has(.vn-journal) footer{padding:4px 0 max(4px,env(safe-area-inset-bottom))}
+  .site.noir:has(.metal-stage),.site.noir:has(.vn-map){min-height:100dvh}
+  .site.noir .vn-map{min-height:220px}
+  .site.noir .vn-archive{padding:6px 0;gap:6px}
+  .site.noir .vn-archive .vn-tools>div{gap:0}
+  .site.noir .vn-reader{gap:0}
+  .site.noir .vn-tabs{flex:1;justify-content:end}
+  .site.noir .vn-tabs button{min-width:0;flex:1;max-width:46px}
+  .site.noir .vn-reader>div:first-of-type{flex:none}
+  .site.noir .vn-portrait h1{font-size:16vw}
+  .site.noir .vn-cover h1{font-size:min(16.5vw,17dvh)}
+  .site.noir .vn-slide p{bottom:62px}
+}
+@media(max-height:520px) and (orientation:landscape){
+  .site.noir:has(.vn-journal){min-height:300px}
+  .site.noir header,.site.noir:has(.vn-journal) header{padding-block:0;gap:8px;flex-wrap:nowrap}
+  .site.noir header nav{order:0;width:auto;gap:2vw}
+  .site.noir .brand{font-size:16px;white-space:nowrap}
+  .site.noir footer,.site.noir:has(.vn-journal) footer{padding-block:0}
+  .site.noir .vn-journal{padding-top:4px}
+  .vn-cover{padding:10px 18px;gap:8px}
+  .vn-prologue{flex-direction:row;align-items:center}
+  .vn-prologue p{font-size:16px}
+  .site.noir .vn-cover h1{font-size:16dvh}
+  .vn-spread{display:grid;gap:20px}
+  .vn-spread figure{height:auto;min-height:100%}
+  .vn-spread h2{font-size:30px}
+  .vn-spread p{font-size:17px}
+  .site.noir .vn-map{min-height:115px}
+  .site.noir .vn-archive{padding:0;gap:4px}
+  .site.noir .vn-archive h1{font-size:28px}
+  .site.noir .vn-field{width:35%;height:92%}
+  .site.noir .vn-lightbox{width:94vw;display:none}
+  .site.noir .vn-lightbox[open]{display:grid;grid-template-columns:1fr min(90dvh,52vw);grid-template-rows:1fr 1fr;align-items:center;gap:8px}
+  .vn-lightbox .vn-lens{grid-column:2;grid-row:1/3}
+  .vn-lightbox .vn-tools:last-child{flex-wrap:wrap}
+  .site.noir .vn-slide .selected-art{top:35%;width:46dvh}
+  .site.noir .vn-slide p{bottom:47px}
+}
+@media(pointer:coarse),(max-width:760px){
+  .site.noir .detail button.action{display:flex;justify-content:space-between;width:100%;min-height:52px;font-size:18px;padding:0 16px;background:var(--accent);color:var(--bg);border:0}
+  .site.noir .detail button.action:active{background:#fff}
+  .site.noir .detail .more{display:flex;width:fit-content;margin:14px 0 0 auto}
+  .site.noir .detail .draft{padding:12px}
+  .site.noir .detail .draft p{font-size:16px;margin:0 0 12px}
+  .site.noir .detail .draft button{color:var(--accent);scroll-margin-bottom:max(16px,env(safe-area-inset-bottom))}
+  .site.noir .detail .draft textarea{padding:8px;line-height:1.4;border:1px solid var(--line);resize:vertical}
+}

@@ -49,3 +49,10 @@ public/studios altında Imagegen ile bu sunum için üretilen üç şeffaf eser 
 - /tr/studio/vera-noir/journal kapak, içindekiler ve üç atölye notu içerir. Bölümler #bench, #story ve #surface adreslerinden açılır. Sayfa değişimi adresi günceller. Tarayıcı geri düğmesi dergiye gelinen sayfaya döner.
 - Oklar, sayfa çubukları ve yatay kaydırma tüm sayfalarda çalışır. Dikey hareket uzun metinlerde sayfanın içinde gezinir. Azaltılmış hareket tercihinde geçişler anlıktır.
 - Yerel sunucu, Chrome ve Playwright Core ile `node scripts/noir-editorial.mjs` üç ekran genişliğinde söyleşi, dergi ve eser bağlantılarını sınar.
+
+## Vera Noir · Faz 3.5
+
+- Ana sayfada hızlı ikinci sürükleme ilk geçişi tamamlar. Arşivde yakınlaştırma %75–200 aralığındadır. Eser inceleme penceresi %100–300 arasında çalışır. İki parmağın orta noktası ya da çift dokunulan nokta büyür. Yüzde düğmesi görünümü sıfırlar.
+- Dergide uzun metin devam ettiği sürece dikey sürükleme metni kaydırır. Sınırdan başlayan yeni bir hareket sayfayı çevirir. Yatay sürükleme her zaman bölüm değiştirir.
+- Mobil talep düğmesi yalnız taslak açar. Mesaj gönderimi ve ödeme etkin değildir.
+- Yerel önizleme açıkken Chrome ve Playwright Core ile `node scripts/noir-mobile.mjs` çalıştırın. 390×844, 320×568, 844×390 ve 667×375 emülasyonları hızlı kaydırma, parmak odağı, sıkıştırma, çift dokunuş, iptal, örnek belge, taslak ve dergi akışını dener. Fiziksel Safari ve Android Chrome kontrolleri ayrıca yapılır.

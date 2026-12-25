@@ -30,7 +30,7 @@ export function NoirJournal({studio,base,en}:NoirProps) {
   const [page,setPage]=useState(0);
   const book=useRef<HTMLElement>(null);
   const touch=useRef<{x:number;y:number}|null>(null);
-  const blocked=useRef(false);
+  const scrollRoom=useRef({up:false,down:false});
   const t=(tr:string,english:string)=>en?english:tr;
   const titles=[t('Kapak','Cover'),t('İçindekiler','Contents'),...chapters.map(c=>c.title)];
 
@@ -104,7 +104,7 @@ export function NoirJournal({studio,base,en}:NoirProps) {
         const p=e.touches[0];
         touch.current=e.touches.length===1?{x:p.clientX,y:p.clientY}:null;
         const el=e.currentTarget.querySelectorAll<HTMLElement>('.vn-page')[page];
-        blocked.current=el.scrollHeight>el.clientHeight+2;
+        scrollRoom.current={up:canScroll(el,-1),down:canScroll(el,1)};
       }}
       onTouchCancel={()=>{touch.current=null}}
       onTouchEnd={e=>{
@@ -113,7 +113,7 @@ export function NoirJournal({studio,base,en}:NoirProps) {
         const dx=touch.current.x-p.clientX,dy=touch.current.y-p.clientY;
         touch.current=null;
         if(Math.abs(dx)>Math.abs(dy) && Math.abs(dx)>42) turn(page+Math.sign(dx));
-        else if(!blocked.current && Math.abs(dy)>52) turn(page+Math.sign(dy));
+        else if(Math.abs(dy)>52 && !(dy>0?scrollRoom.current.down:scrollRoom.current.up)) turn(page+Math.sign(dy));
       }}>
       <div className="vn-roll" style={{transform:'translateX('+(-page*100)+'%)'}}>
         <div id="cover" className="vn-page vn-cover" inert={page!==0}>

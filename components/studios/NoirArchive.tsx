@@ -76,7 +76,7 @@ export function NoirArchive({studio,base,en}:NoirProps) {
   return <section className="vn-archive">
     <div className="vn-tools">
       <h1>{en?'Archive':'Arşiv'} <sup>06</sup></h1>
-      <button className="label" onClick={()=>setList(!list)}>{list?(en?'Canvas':'Tuval'):(en?'List view':'Liste görünümü')} ↗</button>
+      <button className="label" onClick={()=>{touches.current.clear();setList(!list)}}>{list?(en?'Canvas':'Tuval'):(en?'List view':'Liste görünümü')} ↗</button>
     </div>
     {list ? <div className="vn-list">{entries.map((entry,i)=>
       <Link key={entry.path} href={base+entry.path}>{render(i)}</Link>)}</div> : <>
@@ -93,7 +93,7 @@ export function NoirArchive({studio,base,en}:NoirProps) {
         onPointerUp={end}
         onPointerCancel={end}
         onLostPointerCapture={end}
-        onClickCapture={e=>{if(moved.current && e.detail) e.preventDefault()}}
+        onClickCapture={e=>{if(moved.current && e.detail){e.preventDefault();e.stopPropagation()}}}
         onKeyDown={e=>{
           const delta:Record<string,number[]>={ArrowUp:[0,0.5],ArrowDown:[0,-0.5],ArrowLeft:[0.5,0],ArrowRight:[-0.5,0]};
           if(delta[e.key]){e.preventDefault();pan(delta[e.key][0],delta[e.key][1])}

@@ -20,6 +20,7 @@ export function NoirStage({studio,base,en}:{studio:Studio; base:string; en:boole
   const drag = useRef<{id:number;x:number;y:number;distance?:number;axis?:'x'|'y'} | null>(null);
   const moved = useRef(false);
   const sliding = useRef<Animation | null>(null);
+  const finishSlide = useRef<(()=>void)|null>(null);
   const count = studio.works.length;
   const current = studio.works[index];
 
@@ -52,6 +53,7 @@ export function NoirStage({studio,base,en}:{studio:Studio; base:string; en:boole
     const commit = ()=>{
       el.style.transform = '';
       sliding.current = null;
+      finishSlide.current=null;
       if(step) flushSync(()=>setIndex(i=>(i+step+count)%count));
     };
     if(reduced()) return commit();
@@ -60,7 +62,13 @@ export function NoirStage({studio,base,en}:{studio:Studio; base:string; en:boole
       {transform:'translateX('+(-step*100)+'%)'},
     ],{duration:step?490:220,easing:'cubic-bezier(.22,.7,.22,1)',fill:'forwards'});
     sliding.current = animation;
-    animation.onfinish = ()=>{animation.cancel();commit()};
+    const finish=()=>{
+      if(sliding.current!==animation) return;
+      animation.cancel();
+      commit();
+    };
+    finishSlide.current=finish;
+    animation.onfinish=finish;
   },[count]);
 
   useEffect(()=>{
@@ -98,9 +106,13 @@ export function NoirStage({studio,base,en}:{studio:Studio; base:string; en:boole
   return <section className="metal-stage" ref={stage}
     aria-label={en?'Selected works':'Seçili eserler'}
     onPointerDown={e=>{
-      if(!e.isPrimary || e.button!==0) return;
+      if(!e.isPrimary){
+        if(drag.current) release(drag.current.id,true);
+        return;
+      }
+      if(e.button!==0) return;
       moved.current=false;
-      if(sliding.current) return
+      finishSlide.current?.();
       drag.current={id:e.pointerId,x:e.clientX,y:e.clientY};
     }}
     onPointerMove={e=>{
