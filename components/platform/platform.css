@@ -102,3 +102,9 @@ body:has(.bs-panel) .mix-blend-difference[aria-hidden=true]{display:none!importa
  .bs-theme strong{font-size:23px}
  .bs-panel .bs-controls button{padding:0 9px}
 }
+.bs-invite{padding:18px 20px;border:1px solid var(--line);border-radius:8px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.bs-invite strong{color:var(--lime)}
+.bs-panel .bs-invite form{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+.bs-invite input{min-width:0}
+.bs-invite p{line-height:1.5}
+@media(max-width:650px){.bs-panel .bs-invite form{grid-template-columns:minmax(0,1fr)}}

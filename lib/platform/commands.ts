@@ -1,3 +1,5 @@
+import {cloud,remove,upload} from './cloud';
+import {saveStore,type RecordStore} from './data';
 import {randomUUID} from 'node:crypto';
 import {Problem} from './data';
 import type {Store} from './types';
@@ -15,7 +17,8 @@ function amount(value:unknown,max:number){
   if(typeof value!=='number'||!Number.isSafeInteger(value)||value<0||value>max) throw bad();
   return value;
 }
-function image(value:unknown){
+function image(value:unknown,original?:string){
+  if(original && value===original) return original;
   if(!value) return undefined;
   const url=text(value,200000);
   if(!/^data:image\/webp;base64,UklGR[A-Za-z0-9+/]+=*$/.test(url)) throw bad();
@@ -54,7 +57,7 @@ export function apply(store:Store,body:Record<string,unknown>){
   }
   if(!d||typeof d!=='object') throw bad();
   if(body.action==='profile'){
-    s.name=text(d.name,32);s.discipline=pair(d.discipline,60);s.bio=pair(d.bio,1200);s.logo=image(d.logo);
+    s.name=text(d.name,32);s.discipline=pair(d.discipline,60);s.bio=pair(d.bio,1200);s.logo=image(d.logo,s.logo);
   }else if(body.action==='journal'){
     s.issue=text(d.issue,38);s.headline=pair(d.headline,100);s.story=pair(d.story,2500);
   }else if(body.action==='work'){
@@ -62,7 +65,7 @@ export function apply(store:Store,body:Record<string,unknown>){
     if(!existing && d.slug!=='') throw new Problem(404,'Eser bulunamadı.');
     const work={slug:existing?.slug??randomUUID(),hidden:d.hidden===true && (s.custom===true || !existing || s.works.indexOf(existing)>=3),title:text(d.title,60),material:pair(d.material),
       price:amount(d.price,999999999),stock:amount(d.stock,99999),note:pair(d.note,800),
-      size:text(d.size,60),image:image(d.image)};
+      size:text(d.size,60),image:image(d.image,existing?.image)};
     if(!work.image && (s.custom===true || !existing || s.works.indexOf(existing)>=3)) throw bad();
     if(s.custom && store.published && work.hidden && !s.works.some(w=>w!==existing&&!w.hidden))
       throw new Problem(409,'Son görünür eseri gizlemek için önce mağazayı yayından kaldırın.');
@@ -72,4 +75,35 @@ export function apply(store:Store,body:Record<string,unknown>){
       s.works.push(work);
     }
   }else throw bad();
+}
+
+
+// Authorize and validate before any upload. A stale write only removes its own new file.
+export async function commit(store:RecordStore,body:Record<string,unknown>){
+  const studio=store.studio;
+  const collect=()=>[studio.logo,...studio.works.map(w=>w.image)].filter((v):v is string=>!!v);
+  const old=collect();
+  apply(store,body);
+  if(!cloud) return saveStore(store);
+  const added:string[]=[];
+  async function persist(value:string|undefined){
+    if(!value?.startsWith('data:'))return value;
+    const url=await upload(studio.slug,value);
+    added.push(url);
+    return url;
+  }
+  try{
+    studio.logo=await persist(studio.logo);
+    for(const work of studio.works) work.image=await persist(work.image);
+  }catch(error){
+    await Promise.allSettled(added.map(url=>remove(studio.slug,url)));
+    throw error;
+  }
+  try{await saveStore(store)}catch(error){
+    if(error instanceof Problem && error.status===409)
+      await Promise.allSettled(added.map(url=>remove(studio.slug,url)));
+    throw error;
+  }
+  const current=collect();
+  await Promise.allSettled(old.filter(url=>!current.includes(url)).map(url=>remove(studio.slug,url)));
 }

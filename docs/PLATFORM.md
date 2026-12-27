@@ -37,3 +37,15 @@ Bu bir pilot sürümdür. Gerçek kişi bilgisi kullanmayın. Paylaşılan verit
 5. Yeni mağazalar ortak vitrin şablonunu kullanır. Özgün üç demo portföyde kalır. Müşteri mağazaları otomatik olarak portföye eklenmez. Yeni müşteri için kod, ortam değişkeni veya dağıtım değişikliği gerekmez.
 
 Yerel kayıt ve paylaşılan önizleme birbirinden bağımsızdır. Yerel denemeler buluta kopyalanmaz. Paylaşılan ortamda yalnız yeni ve boş bir projeye bağlanın. Üç örnek mağaza ve merkez için PLATFORM_KEYS içindeki hesap adları `vera-noir`, `lina-aras`, `ece-akin` ve `owner` olmalıdır. Her biri için farklı, rastgele ve en az 32 karakterlik değer kullanın. Ayarları yalnız ilgili önizleme dalına uygulayın.
+
+## Faz 4.2 · Bulut önizlemesi
+
+`feature/artist-platform` önizlemesi için Frankfurt'taki ayrı `brutal-studio-platform` projesi kullanılır. Eski üretim projesi ve yerel dosya modu bağımsızdır. İlk üç portföy, ilk düzenlemeye kadar kod içindeki örnekleri kullanır.
+
+1. Önizlemede `/admin/platform` yolunu açın. Merkez yönetimini seçip önizlemeye ait owner anahtarıyla girin. Yerel demo anahtarları farklıdır.
+2. Yeni bir mağaza açın. Sanatçıya ait, henüz kayıtlı olmayan e-posta adresiyle davet bağlantısı oluşturun. Adres sahibini doğrulayın ve tek kullanımlık bağlantıyı yalnız ona güvenli bir kanaldan gönderin. Otomatik e-posta gönderilmez. Bağlantı bir saat geçerlidir. Davet oluşturulduğu dağıtımın adresini kullanır.
+3. Sanatçı bağlantıda parolasını belirler. Ardından mağaza kodu, e-posta ve parolayla girer. Kabul işlemi eski mağaza anahtarını ve oturumlarını iptal eder.
+4. Merkezden anahtar yenilemek e-posta hesabının mağaza erişimini de kaldırır. Supabase Auth kullanıcısı silinmez. Mevcut adresi yeniden bağlama, otomatik şifre kurtarma ve SMTP bu aşamada yoktur. Süresi geçen veya yarım kalan davetlerde Auth kaydını kontrol edin.
+5. Yeni eser ve logolar kapalı studio-media alanına WebP olarak yüklenir. Panel ve vitrin görünürlük kontrolünden sonra 90 saniyelik imzalı görsel adresi alır. Önceden verilmiş bir adres süresi dolana kadar çalışabilir.
+
+Yeni boş kurulumda yalnız bağımsız test projesine sırasıyla platform.sql ve platform-cloud.sql uygulanır. İkinci dosya sadece service_role için üç veritabanı işlemi açar. Tablo doğrudan tarayıcıya kapalıdır. Mağaza sınırını sunucu denetler. PLATFORM_CLOUD içinde rastgele session ve accounts haritası, PLATFORM_SUPABASE_SECRET içinde projenin sunucu anahtarı bulunur. İkisi de yalnız ilgili dalın Preview ortamına Secret olarak tanımlanır. PUBLIC değişkenlerine koymayın. Doğrudan PostgreSQL kurulumu için üstteki alternatif değişkenler bu modda gerekmez. Yerelde anahtarı Git dışındaki .studio-data/supabase-secret.txt içine koyup node scripts/setup-platform-storage.mjs ile özel alanı doğrulayabilirsiniz. node --import tsx scripts/platform-cloud-test.mjs yalnız sahte servis yanıtlarıyla çalışır.

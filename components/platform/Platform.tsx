@@ -45,6 +45,10 @@ async function photo(form:FormData,original?:string){
 }
 
 export function Platform(){
+  const [cloud,setCloud]=useState(false);
+  const [emailLogin,setEmailLogin]=useState(false);
+  const [activation,setActivation]=useState<{code:string;token:string}|null>(null);
+  const [link,setLink]=useState('');
   const [creating,setCreating]=useState(false);
   const [secret,setSecret]=useState('');
   const [customLogin,setCustomLogin]=useState(false);
@@ -58,12 +62,13 @@ export function Platform(){
   const [edit,setEdit]=useState<number|null>(null);
   const [query,setQuery]=useState('');
   const reset=useCallback(()=>{
-    setCreating(false);setSecret('');setCustomLogin(false);
+    setCreating(false);setSecret('');setLink('');setCustomLogin(false);setEmailLogin(false);
     setDash(null);setSelected('');setTab(0);setEdit(null);setQuery('');setNotice('');
   },[]);
   const refresh=useCallback(async()=>{
     const response=await fetch('/api/platform',{cache:'no-store'});
     const body=await response.json();
+    setCloud(!!body.cloud);
     if(response.status===401){reset();return}
     if(!response.ok) throw new Error(body.error);
     if(body.offline){
@@ -78,7 +83,14 @@ export function Platform(){
   },[reset]);
   useEffect(()=>{
     const load=async()=>{
-      try{await refresh()}catch(e){setNotice(message(e))}finally{setLoading(false)}
+      try{
+        const params=new URLSearchParams(window.location.hash.slice(1));
+        const token=params.get('invite'),code=params.get('store');
+        if(token && code){
+          history.replaceState(null,'',window.location.pathname);
+          setActivation({token,code});
+        }else await refresh();
+      }catch(e){setNotice(message(e))}finally{setLoading(false)}
     };
     void load();
   },[refresh]);
@@ -89,26 +101,40 @@ export function Platform(){
   }
   const row=dash?.stores.find(r=>r.studio.slug===selected);
   function select(id:string,page=0){
-    setCreating(false);setSecret('');
+    setCreating(false);setSecret('');setLink('');
     setTab(page);setSelected(id);setEdit(null);setQuery('');setNotice('');
   }
   function login(e:FormEvent<HTMLFormElement>){
     e.preventDefault();
     const form=new FormData(e.currentTarget);
     void run(async()=>{
-      await submit({action:'login',account:customLogin?field(form,'code'):field(form,'account'),key:field(form,'key')});
+      if(activation||emailLogin){
+        const password=String(form.get('password')??'');
+        if(activation&&password!==form.get('again'))throw Error('Parolalar eşleşmiyor.');
+        if(new TextEncoder().encode(password).length>72)throw Error('Parola 72 baytı aşamaz.');
+        await submit({action:activation?'activate':'password',password,email:field(form,'email'),
+          account:activation?.code??field(form,'code'),token:activation?.token});
+        setActivation(null);setEmailLogin(false);
+      }else await submit({action:'login',account:customLogin?field(form,'code'):field(form,'account'),key:field(form,'key')});
       await refresh();
     });
   }
   const brand=<strong className="bs-brand"><b>✳</b> BRUTAL STUDIO</strong>;
   if(!row || !dash) return <main className="bs-panel bs-login">
-    <form onSubmit={login}>{brand}<h1>Stüdyo girişi</h1>
+    <form onSubmit={login}>{brand}<h1>{activation?'Davetini kabul et':'Stüdyo girişi'}</h1>
       {loading?<p>Oturum kontrol ediliyor…</p>:offline?<p>Bu dağıtımda yönetim bağlantısı kapalı. Yerel paneli kullanın.</p>:<>
-        <label>Hesap<select name="account" onChange={e=>setCustomLogin(e.target.value==="custom")}><option value="owner">Merkez yönetimi</option>
+        {activation||emailLogin?<>{activation?<p>Mağaza · {activation.code}</p>:<>
+          <label>Mağaza kodu<input name="code" required autoCapitalize="none"/></label>
+          <label>E-posta<input required name="email" type="email" autoComplete="username"/></label></>}
+          <label>Parola · en az 12 karakter<input required minLength={12} type="password" name="password" autoComplete={activation?'new-password':'current-password'}/></label>
+          {activation&&<label>Parola tekrarı<input required name="again" type="password" autoComplete="new-password"/></label>}
+        </>:<><label>Hesap<select name="account" onChange={e=>setCustomLogin(e.target.value==="custom")}><option value="owner">Merkez yönetimi</option>
           {studios.map(s=><option key={s.slug} value={s.slug}>{s.name}</option>)}<option value="custom">Mağaza koduyla giriş</option></select></label>
         {customLogin && <label>Mağaza kodu<input name="code" autoCapitalize="none" autoComplete="username" required/></label>}
-        <label>Erişim anahtarı<input name="key" type="password" autoComplete="current-password" required/></label>
-        <button className="bs-primary" disabled={busy}><LockKeyhole size={16}/> Panele gir</button>
+        <label>Erişim anahtarı<input name="key" type="password" autoComplete="current-password" required/></label></>}
+        <button className="bs-primary" disabled={busy}><LockKeyhole size={16}/> {activation?'Parolamı oluştur':'Panele gir'}</button>
+        {cloud&&!activation&&<button type="button" disabled={busy} onClick={()=>{setEmailLogin(!emailLogin);setCustomLogin(false);setNotice('')}}>{emailLogin?'Anahtarla giriş':'E-posta ve parolayla giriş'}</button>}
+        {activation&&<button type="button" disabled={busy} onClick={()=>{setActivation(null);void run(refresh)}}>Girişe dön</button>}
       </>}
       <p role="status">{notice}</p><Link href="/tr">← Portfolyo</Link>
     </form></main>;
@@ -143,8 +169,19 @@ export function Platform(){
       setSecret(data.key);
     });
   }
+  function invitation(e:FormEvent<HTMLFormElement>){
+    e.preventDefault();
+    const email=field(new FormData(e.currentTarget),'email');
+    setLink('');setSecret('');
+    void run(async()=>{
+      const result=await submit({action:'invite',studio:selected,version:row!.version,email});
+      setLink(location.origin+'/admin/platform#'+new URLSearchParams({store:selected,invite:result.token}));
+      await refresh();
+    });
+  }
   function manage(action:'rotate'|'publish'){
-    if(action==='rotate'&&!confirm('Eski anahtar ve açık sanatçı oturumları geçersiz olacak. Yeni anahtar oluşturulsun mu?'))return;
+    if(action==='rotate'&&!confirm('Eski anahtar, davet, bağlı e-posta erişimi ve sanatçı oturumları iptal edilsin mi?'))return;
+    setLink('');
     if(action==='publish'&&!confirm(row!.published?'Mağaza bağlantıları ziyarete kapatılsın mı?':'Mağaza her iki dilde ziyarete açılsın mı?'))return;
     void run(async()=>{
       const result=await submit({action,studio:selected,version:row!.version,published:!row!.published});
@@ -164,7 +201,7 @@ export function Platform(){
     <div className="bs-heading"><h1>{owner?'Mağazalarım':s.name}</h1>
       {owner && <small>{dash.stores.length} mağaza　/　{dash.stores.reduce((n,r)=>n+r.studio.works.length,0)} eser</small>}
       <button disabled={busy} onClick={()=>void run(refresh)}><RefreshCw size={15}/> Yenile</button>
-      {owner && !offline && <button className="bs-primary" disabled={busy} onClick={()=>{setCreating(true);setNotice('');setSecret('')}}><Plus size={16}/>Mağaza aç</button>}</div>
+      {owner && !offline && <button className="bs-primary" disabled={busy} onClick={()=>{setCreating(true);setNotice('');setLink('');setSecret('')}}><Plus size={16}/>Mağaza aç</button>}</div>
     {owner && <div className="bs-stores">{dash.stores.map(({studio,requests,published},i)=>
       <button key={studio.slug} disabled={busy} aria-pressed={selected===studio.slug} onClick={()=>select(studio.slug)}>
         <div><small>{String(i+1).padStart(2,'0')} / {studio.custom?(published?'Yayında':'Taslak'):studio.discipline[0]}</small><h2>{studio.name}</h2>
@@ -177,6 +214,16 @@ export function Platform(){
         <button disabled={busy} onClick={()=>manage('rotate')}>Anahtarı yenile</button>
         <button className="bs-primary" disabled={busy || (!row.published && !s.works.some(w=>!w.hidden))} onClick={()=>manage('publish')}>{row.published?'Yayından kaldır':'Yayımla'}</button>
       </>}
+    </div>}
+    {owner&&dash.cloud&&s.custom&&<div className="bs-invite">
+      <strong>{row.linked?'Sanatçı hesabı bağlı':'Sanatçıyı davet et'}</strong>
+      {!row.linked&&<form onSubmit={invitation}>
+        <label>Sanatçının e-postası<input type="email" name="email" required placeholder="sanatci@example.com"/></label>
+        <button disabled={busy}>Davet bağlantısı oluştur</button>
+      </form>}
+      {link&&<><p>Bağlantıyı yalnızca bu e-postanın sahibine ilet. Otomatik e-posta gönderilmez. Tek kullanımlık bağlantı bir saat geçerlidir. Kabul edildiğinde eski anahtar iptal edilir.</p>
+        <input readOnly aria-label="Davet bağlantısı" value={link} onFocus={e=>e.target.select()}/>
+        <button onClick={()=>setLink('')}>Bağlantıyı gizle</button></>}
     </div>}
     {secret && owner && <div className="bs-secret">
       <strong>Sanatçı erişim anahtarı</strong>

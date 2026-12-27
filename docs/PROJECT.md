@@ -52,3 +52,7 @@ Merkez hesabı boş vitrin ve sanatçı hesabını panelden oluşturur. Yeni ma�
 PostgreSQL sürücüsünün önceden serileştirilmiş belgeyi ikinci kez kodlaması düzeltildi. Paylaşılan Supabase kurulumu ve Vercel önizleme bağlantısı henüz yapılmadı. Merkez bütün mağaza belgelerini tek istekte indiriyor. Katalog büyümeden önce özet liste ve mağaza bazında yükleme gerekiyor.
 
 Son kontrolde derleme, değişen TypeScript ve test dosyalarının ESLint taraması ve 90 HTTP kontrolü geçti. Geçici PostgreSQL 14 üzerinde TLS ile şema kurulumu, rol ayrımı, eşzamanlı stok güncellemesi, masaüstü ve mobil Chrome panel testleri geçti. Dördüncü örnek mağazada oluşturma, sanatçı girişi, ilk eser, yayın, iki dil, anahtar yenileme, eski oturumun iptali ve yayından kaldırma sınandı.
+
+## Faz 4.2 · Bulut paneli
+
+Ayrı Supabase projesinde erişimi kısıtlı mağaza işlemleri, Supabase Auth ve özel Storage devrede. Vercel ayarları yalnız feature/artist-platform önizlemesinde. Deneme hesabıyla davet, oturum iptali, parola ve özel görsel akışı sınandı. Test verileri kaldırıldı. İşletim sınırları [PLATFORM.md](PLATFORM.md) içinde. Toplu listeleme ve dağıtık hız sınırlama halen iyileştirme gerektiriyor.

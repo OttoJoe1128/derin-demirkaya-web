@@ -42,3 +42,9 @@
 - Yeni sanatçı anahtarı tek sefer gösterilir. Merkezden yenilendiğinde önceki anahtar ve oturumlar geçersiz olur.
 - Müşteri vitrini boş katalogla başlar. Örnek sanatçıların içerikleri aktarılmaz. En az bir görünür eserle Türkçe ve İngilizce adresler açılır.
 - Ayrı Supabase projesi ve paylaşılan önizleme bağlantısı bekliyor. Canlı veriler taşınmadı.
+
+## Faz 4.2 · Sanatçı daveti ve özel görseller
+
+- Merkez panelinden tek kullanımlık davet üretimi ve sanatçı için e-posta, mağaza kodu ve parola ile giriş eklendi.
+- Yeni Supabase projesinde mağaza verileri ve görseller ayrı tutuluyor. Yerel dosya modu korunuyor.
+- Otomatik davet e-postası, hesap kurtarma ve mevcut hesabı yeniden bağlama henüz yok.

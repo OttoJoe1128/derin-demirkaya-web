@@ -1,9 +1,11 @@
 import {NextRequest,NextResponse} from 'next/server';
 import {createHash,timingSafeEqual} from 'node:crypto';
 import {SignJWT,jwtVerify} from 'jose';
-import {enabled,Problem,readStore,saveStore,validId,allIds} from '@/lib/platform/data';
+import {enabled,Problem,readStore,validId,allIds} from '@/lib/platform/data';
 import {onboard,manage,digest as keyHash} from '@/lib/platform/registry';
-import {apply} from '@/lib/platform/commands';
+import {cloud,mediaPath,signedMedia} from '@/lib/platform/cloud';
+import {artistLogin,invite} from '@/lib/platform/artist-auth';
+import {commit} from '@/lib/platform/commands';
 import {studios} from '@/lib/studios';
 
 const cookie='bs_panel';
@@ -12,14 +14,14 @@ const reply=(data:unknown,status=200)=>NextResponse.json(data,{status,headers:{'
 const unauthorized=()=>new Problem(401,'Hesap veya erişim anahtarı geçersiz.');
 function keys(){
   if(!enabled()) throw new Problem(503,'Bu ortamda panel kapalı. Yerel önizlemeyi kullanın.');
-  const map:Record<string,string>=JSON.parse(process.env.PLATFORM_KEYS!);
+  const map:Record<string,string>=cloud?.accounts??JSON.parse(process.env.PLATFORM_KEYS!);
   const values=['owner',...ids].map(k=>map[k]);
   if(values.some(x=>typeof x!=='string'||x.length<32)||new Set(values).size!==values.length) throw unauthorized();
   return map;
 }
 const digest=(v:string)=>createHash('sha256').update(v).digest();
 function signer(){
-  return digest(JSON.stringify(['platform',process.env.JWT_SECRET,keys()]));
+  return digest(JSON.stringify(['platform',cloud?.session??process.env.JWT_SECRET,keys()]));
 }
 async function account(req:NextRequest){
   const token=req.cookies.get(cookie)?.value;
@@ -40,15 +42,29 @@ function fail(error:unknown){
 export async function GET(req:NextRequest){
   try{
     if(!enabled()) return reply({offline:true});
+    const media=req.nextUrl.searchParams.get('media');
+    if(cloud && media){
+      const slug=req.nextUrl.searchParams.get('studio')??'';
+      if(!validId(slug)||!/^[-a-f0-9]{36}\.webp$/.test(media))return reply(null,404);
+      const {studio,published}=await readStore(slug);
+      const path=mediaPath(slug,media);
+      const piece=studio.works.find(w=>w.image===path);
+      if(!piece && studio.logo!==path)return reply(null,404);
+      if((studio.custom&&!published)||piece?.hidden){
+        if(!allowed(await account(req),slug))return reply(null,403);
+      }
+      return new NextResponse(null,{status:302,headers:{Location:await signedMedia(slug,media),'Cache-Control':'private, no-store'}});
+    }
+    if(!req.cookies.get(cookie)?.value)return reply({cloud:!!cloud},401);
     const id=await account(req);
     const target=req.nextUrl.searchParams.get('studio');
     if(target && !allowed(id,target)) throw new Problem(403,'Mağaza yetkiniz yok.');
     const list=target?[target]:id==='owner'?await allIds():[id];
     const stores=await Promise.all(list.map(async slug=>{
-      const {version,studio,requests,published}=await readStore(slug);
-      return {version,studio,requests,published};
+      const {version,studio,requests,published,access}=await readStore(slug);
+      return {version,studio,requests,published,linked:!!access?.user};
     }));
-    return reply({account:id,stores});
+    return reply({account:id,stores,cloud:!!cloud});
   }catch(e){return fail(e)}
 }
 const attempts=new Map<string,{count:number;until:number}>();
@@ -91,17 +107,23 @@ export async function POST(req:NextRequest){
       return response;
     }
     const map=keys();
-    if(b.action==='login'){
+    if(b.action==='login'||b.action==='password'||b.action==='activate'){
       limit('login:'+ip,30);
       const id=String(b.account);
-      if(typeof b.key!=='string') throw unauthorized();
+
       let rev:string|undefined;
-      if(['owner',...ids].includes(id)){
+      if(b.action!=='login'){
+        if(!cloud||!validId(id))throw unauthorized();
+        const row=await readStore(id).catch(()=>null);
+        if(!row)throw unauthorized();
+        rev=await artistLogin(row,b);
+      }else if(typeof b.key!=='string')throw unauthorized();
+      else if(['owner',...ids].includes(id)){
         if(!timingSafeEqual(digest(b.key),digest(map[id]))) throw unauthorized();
       }else{
         if(!validId(id)) throw unauthorized();
         const access=await readStore(id).then(row=>row.access).catch(()=>undefined);
-        if(!access || !timingSafeEqual(Buffer.from(keyHash(b.key)),Buffer.from(access.hash))) throw unauthorized();
+        if(!access?.hash || !timingSafeEqual(Buffer.from(keyHash(b.key)),Buffer.from(access.hash))) throw unauthorized();
         rev=access.revision;
       }
       const jwt=await new SignJWT({rev}).setProtectedHeader({alg:'HS256'}).setSubject(id)
@@ -114,16 +136,16 @@ export async function POST(req:NextRequest){
     if(b.action==='inquire') limit('inquiry:'+ip,12);
     else{
       const user=await account(req);
-      if(['create','publish','rotate'].includes(String(b.action))){
+      if(['create','publish','rotate','invite'].includes(String(b.action))){
         if(user!=='owner') throw new Problem(403,'Merkez hesabı gerekli.');
+        if(b.action==='invite')return reply(await invite(await readStore(studio),b));
         if(b.action==='create') return reply(await onboard(b),201);
         return reply(await manage(await readStore(studio),b));
       }
       if(!allowed(user,studio)) throw new Problem(403,'Mağaza yetkiniz yok.');
     }
     const store=await readStore(studio);
-    apply(store,b);
-    await saveStore(store);
+    await commit(store,b);
     return reply({ok:true,version:store.version+1});
   }catch(e){return fail(e)}
 }
