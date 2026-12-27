@@ -1,3 +1,4 @@
+import {updateCustomer} from '@/lib/platform/customers';
 import {NextRequest,NextResponse} from 'next/server';
 import {createHash,timingSafeEqual} from 'node:crypto';
 import {SignJWT,jwtVerify} from 'jose';
@@ -61,8 +62,8 @@ export async function GET(req:NextRequest){
     if(target && !allowed(id,target)) throw new Problem(403,'Mağaza yetkiniz yok.');
     const list=target?[target]:id==='owner'?await allIds():[id];
     const stores=await Promise.all(list.map(async slug=>{
-      const {version,studio,requests,published,access}=await readStore(slug);
-      return {version,studio,requests,published,linked:!!access?.user};
+      const {version,studio,requests,published,access,customer}=await readStore(slug);
+      return {version,studio,requests,published,linked:!!access?.user,customer:id==='owner'?customer:undefined};
     }));
     return reply({account:id,stores,cloud:!!cloud});
   }catch(e){return fail(e)}
@@ -136,6 +137,10 @@ export async function POST(req:NextRequest){
     if(b.action==='inquire') limit('inquiry:'+ip,12);
     else{
       const user=await account(req);
+      if(['customer','collect','reverse'].includes(String(b.action))){
+        if(user!=='owner')throw new Problem(403,'Merkez hesabı gerekli.');
+        return reply(await updateCustomer(await readStore(studio),b));
+      }
       if(['create','publish','rotate','invite'].includes(String(b.action))){
         if(user!=='owner') throw new Problem(403,'Merkez hesabı gerekli.');
         if(b.action==='invite')return reply(await invite(await readStore(studio),b));

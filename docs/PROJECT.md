@@ -56,3 +56,9 @@ Son kontrolde derleme, değişen TypeScript ve test dosyalarının ESLint tarama
 ## Faz 4.2 · Bulut paneli
 
 Ayrı Supabase projesinde erişimi kısıtlı mağaza işlemleri, Supabase Auth ve özel Storage devrede. Vercel ayarları yalnız feature/artist-platform önizlemesinde. Deneme hesabıyla davet, oturum iptali, parola ve özel görsel akışı sınandı. Test verileri kaldırıldı. İşletim sınırları [PLATFORM.md](PLATFORM.md) içinde. Toplu listeleme ve dağıtık hız sınırlama halen iyileştirme gerektiriyor.
+
+## Faz 4.3 · Merkez yönetimi
+
+Müşteri bilgileri ve dönem hareketleri sürümlü mağaza belgesinin customer alanında saklanır. Şema değişikliği ve eski belgeleri taşıma gerekmez. Yalnız merkez hesabı bu alanı okuyup değiştirebilir. Sanatçı kapsamı ve vitrin verisi dışında tutulur. Detaylar [PLATFORM.md](PLATFORM.md) içinde. Abonelikler bir mağazaya bağlıdır. Ödeme geçmişi büyüdüğünde ayrı sayfalı bir işlem tablosuna geçilmeli.
+
+Faz 4.3 kontrolleri derleme, TypeScript, değişen dosyalarda ESLint, 90 HTTP kontrolü, masaüstü ve mobil Chrome, çakışan tahsilatlar, artık yıl ve özel alanların yalıtımını kapsadı. Yeni Supabase projesinde geçici taslakla merkez ve sanatçı yetkileri, kayıt ve geri alma sınandı. Deneme mağazası kaldırıldı.

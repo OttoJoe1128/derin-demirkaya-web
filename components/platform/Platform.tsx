@@ -1,5 +1,6 @@
 'use client';
 
+import {Business,Summary,titles,type View} from './Business';
 import {NewStore} from './NewStore';
 import Link from 'next/link';
 import {useCallback,useEffect,useState,type FormEvent} from 'react';
@@ -45,6 +46,9 @@ async function photo(form:FormData,original?:string){
 }
 
 export function Platform(){
+  const [view,setView]=useState<View>('stores');
+  const [sectionKey,setSectionKey]=useState(0);
+  const [client,setClient]=useState('');
   const [cloud,setCloud]=useState(false);
   const [emailLogin,setEmailLogin]=useState(false);
   const [activation,setActivation]=useState<{code:string;token:string}|null>(null);
@@ -63,7 +67,7 @@ export function Platform(){
   const [query,setQuery]=useState('');
   const reset=useCallback(()=>{
     setCreating(false);setSecret('');setLink('');setCustomLogin(false);setEmailLogin(false);
-    setDash(null);setSelected('');setTab(0);setEdit(null);setQuery('');setNotice('');
+    setView('stores');setClient('');setDash(null);setSelected('');setTab(0);setEdit(null);setQuery('');setNotice('');
   },[]);
   const refresh=useCallback(async()=>{
     const response=await fetch('/api/platform',{cache:'no-store'});
@@ -169,6 +173,11 @@ export function Platform(){
       setSecret(data.key);
     });
   }
+  function open(view:View,slug=''){
+    setLink('');setSecret('');setNotice('');setView(view);setClient(slug);setSectionKey(v=>v+1);
+    setEdit(null);setQuery('');setCreating(false);
+  }
+  function start(){open('stores');setCreating(true)}
   function invitation(e:FormEvent<HTMLFormElement>){
     e.preventDefault();
     const email=field(new FormData(e.currentTarget),'email');
@@ -197,11 +206,18 @@ export function Platform(){
   </header>
   <div className="bs-wrap">
     {offline && <p className="bs-status">Salt okunur tanıtım · Örnek eserler gösteriliyor. Hesap ve kayıt bağlantısı bu ortamda kapalı.</p>}
+    {owner&&!offline&&!creating&&<div className="biz-tabs" role="group" aria-label="Merkez bölümleri">
+      {(Object.keys(titles) as View[]).map(v=><button disabled={busy} key={v} aria-pressed={v===view} onClick={()=>open(v)}>{titles[v]}</button>)}
+    </div>}
     {creating?<NewStore busy={busy} notice={notice} submit={create} cancel={()=>select(selected)}/>:<>
-    <div className="bs-heading"><h1>{owner?'Mağazalarım':s.name}</h1>
-      {owner && <small>{dash.stores.length} mağaza　/　{dash.stores.reduce((n,r)=>n+r.studio.works.length,0)} eser</small>}
+    <div className="bs-heading"><h1>{owner?view==='stores'?'Mağazalarım':titles[view]:s.name}</h1>
+      {owner && view==='stores' && <small>{dash.stores.length} mağaza　/　{dash.stores.reduce((n,r)=>n+r.studio.works.length,0)} eser</small>}
       <button disabled={busy} onClick={()=>void run(refresh)}><RefreshCw size={15}/> Yenile</button>
-      {owner && !offline && <button className="bs-primary" disabled={busy} onClick={()=>{setCreating(true);setNotice('');setLink('');setSecret('')}}><Plus size={16}/>Mağaza aç</button>}</div>
+      {owner && !offline && <button className="bs-primary" disabled={busy} onClick={start}><Plus size={16}/>Mağaza aç</button>}</div>
+    {owner&&!offline&&<Summary stores={dash.stores} open={open}/>}
+    {view!=='stores'&&owner?<><div role="status">{notice}</div>
+    <Business key={sectionKey} view={view} stores={dash.stores} initial={client} refresh={refresh} create={start}
+      visit={slug=>{open('stores');select(slug)}}/></>:<>
     {owner && <div className="bs-stores">{dash.stores.map(({studio,requests,published},i)=>
       <button key={studio.slug} disabled={busy} aria-pressed={selected===studio.slug} onClick={()=>select(studio.slug)}>
         <div><small>{String(i+1).padStart(2,'0')} / {studio.custom?(published?'Yayında':'Taslak'):studio.discipline[0]}</small><h2>{studio.name}</h2>
@@ -211,6 +227,7 @@ export function Platform(){
     {s.custom && <div className="bs-controls">
       <div><small>{row.published?'Yayında':'Taslak'} · Mağaza kodu</small><h3>{s.slug}</h3></div>
       {owner && <>
+        <button disabled={busy} onClick={()=>open('clients',s.slug)}>{row.customer?'Müşteri kartı':'Müşteri kartı oluştur'}</button>
         <button disabled={busy} onClick={()=>manage('rotate')}>Anahtarı yenile</button>
         <button className="bs-primary" disabled={busy || (!row.published && !s.works.some(w=>!w.hidden))} onClick={()=>manage('publish')}>{row.published?'Yayından kaldır':'Yayımla'}</button>
       </>}
@@ -287,6 +304,6 @@ export function Platform(){
         {work && <button type="button" disabled={busy} onClick={()=>setEdit(null)}>Vazgeç</button>}</div>
       </form>}
     </section>
-    </>}
+    </>}</>}
   </div></main>;
 }

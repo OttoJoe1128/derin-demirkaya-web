@@ -241,6 +241,70 @@ try{
     assert.equal((await fetch(address+'/journal')).status,404);
     const current=(await api(customer)).data.stores[0];
     await api(customer,{action:'work',studio:code,version:current.version,data:{...current.studio.works[0],hidden:true}},409);
+    await p.getByText('Müşteri kartı oluştur',{exact:true}).click();
+    await p.locator('.biz-detail input[name=email]').fill('ada@example.com');
+    await p.locator('.biz-detail select[name=state]').selectOption('active');
+    await p.locator('.biz-detail select[name=plan]').selectOption('Stüdyo');
+    await p.locator('.biz-detail input[name=amount]').fill('1850.50');
+    await p.locator('.biz-detail input[name=due]').fill('2028-01-31');
+    await p.locator('.biz-detail textarea').fill('Yalnız merkez');
+    await p.getByRole('button',{name:'Kartı kaydet',exact:true}).click();
+    await p.getByText('Tahsilat kaydet').click();
+    await p.getByText(/Vade · 29.02.2028/).waitFor();
+    await p.screenshot({path:join(folder,'card.png'),fullPage:true});
+    const read=async()=> (await api(sessions.owner,undefined,200,'?studio='+code)).data.stores[0];
+    let record=await read();
+    assert.equal(record.customer.amount,185050);
+    assert.equal(record.customer.payments.length,1);
+    const collect={studio:code,version:record.version,action:'collect'};
+    for(const action of ['customer','collect','reverse'])await api(customer,{...collect,action},403);
+    assert(!('customer' in (await api(customer)).data.stores[0]));
+    assert(!(await (await fetch(address)).text()).includes('Yalnız merkez'));
+    await api(sessions.owner,{...collect,action:'customer',data:{...record.customer,due:'2027-02-29'}},400);
+    await api(sessions.owner,{...collect,action:'customer',data:{...record.customer,amount:-1}},400);
+    await api(sessions.owner,{...collect,studio:'vera-noir'},400);
+    const attempts=await Promise.all([api(sessions.owner,collect,null),api(sessions.owner,collect,null)]);
+    assert.deepEqual(attempts.map(r=>r.status).sort(),[200,409]);
+    assert.equal((await read()).customer.due,'2028-03-31');
+    await p.getByText('Yenile',{exact:true}).click();
+    await p.getByText(/Vade · 31.03.2028/).waitFor();
+    await p.getByText('Son kaydı geri al').click();
+    await p.getByText(/Geri alındı/).waitFor();
+    record=await read();
+    assert.equal(record.customer.due,'2028-02-29');
+    await api(sessions.owner,{...collect,action:'reverse',version:record.version},409);
+    for(const [slug,name,state,cycle,amount,due,plan] of [
+      ['deniz-oz','Deniz Öz','trial','month',0,'2027-06-01','Portfolyo'],
+      ['eren-kaya','Eren Kaya','active','year',2400000,'2026-03-01','Özel'],
+      ['nil-ay','Nil Ay','paused','month',120000,'2027-01-05','Stüdyo']
+    ]){
+      await api(sessions.owner,{...create,studio:slug,name},201);
+      await api(sessions.owner,{action:'customer',studio:slug,version:1,data:{name,state,cycle,amount,due,plan,phone:'',email:slug+'@example.com',note:''}});
+      if(state!=='active')await api(sessions.owner,{action:'collect',studio:slug,version:2},400);
+    }
+    await p.getByText('Yenile',{exact:true}).click();
+    await p.locator('.biz-summary').getByText(/3.850,50/).waitFor();
+    await p.locator('.biz-tabs').getByText('Abonelikler').click();
+    assert.equal(await p.locator('button.biz-grid').count(),4);
+    await p.screenshot({path:join(folder,'subscriptions.png'),fullPage:true});
+    await p.getByLabel('Abonelik filtresi').selectOption('active');
+    assert.equal(await p.locator('button.biz-grid').count(),2);
+    await p.getByLabel('Müşteri ara').fill('ada');
+    assert.equal(await p.locator('button.biz-grid').count(),1);
+    await p.setViewportSize({width:390,height:844});
+    await p.locator('.biz-tabs').getByText('Müşteriler').click();
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    await p.screenshot({path:join(folder,'clients-mobile.png'),fullPage:true});
+    await p.locator('button.biz-grid').filter({hasText:'Ada Işık'}).click();
+    await p.getByText('Kartı düzenle').click();
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    await p.locator('.biz-detail select[name=state]').selectOption('cancelled');
+    await p.getByRole('button',{name:'Kartı kaydet',exact:true}).click();
+    await p.getByText('Kartı düzenle').waitFor();
+    assert.equal((await read()).customer.state,'cancelled');
+    await p.locator('.biz-bar').getByText('Mağazayı yönet').click();
+    await p.getByText('Yayından kaldır',{exact:true}).waitFor();
+    console.log('PASS customer privacy, plans, payment race, calendar, reversal, filtering, mobile');
     await p.getByText('Anahtarı yenile').click();
     const replacement=await generated.inputValue();
     assert(replacement!==key);

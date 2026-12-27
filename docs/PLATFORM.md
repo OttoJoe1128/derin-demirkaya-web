@@ -49,3 +49,14 @@ Yerel kayıt ve paylaşılan önizleme birbirinden bağımsızdır. Yerel deneme
 5. Yeni eser ve logolar kapalı studio-media alanına WebP olarak yüklenir. Panel ve vitrin görünürlük kontrolünden sonra 90 saniyelik imzalı görsel adresi alır. Önceden verilmiş bir adres süresi dolana kadar çalışabilir.
 
 Yeni boş kurulumda yalnız bağımsız test projesine sırasıyla platform.sql ve platform-cloud.sql uygulanır. İkinci dosya sadece service_role için üç veritabanı işlemi açar. Tablo doğrudan tarayıcıya kapalıdır. Mağaza sınırını sunucu denetler. PLATFORM_CLOUD içinde rastgele session ve accounts haritası, PLATFORM_SUPABASE_SECRET içinde projenin sunucu anahtarı bulunur. İkisi de yalnız ilgili dalın Preview ortamına Secret olarak tanımlanır. PUBLIC değişkenlerine koymayın. Doğrudan PostgreSQL kurulumu için üstteki alternatif değişkenler bu modda gerekmez. Yerelde anahtarı Git dışındaki .studio-data/supabase-secret.txt içine koyup node scripts/setup-platform-storage.mjs ile özel alanı doğrulayabilirsiniz. node --import tsx scripts/platform-cloud-test.mjs yalnız sahte servis yanıtlarıyla çalışır.
+
+## Faz 4.3 · Müşteri ve abonelik takibi
+
+Merkez hesabıyla **Mağaza aç** üzerinden bir taslak oluşturun. Tek seferlik anahtarı güvenli bir yere kaydedin. **Müşteri kartı oluştur** düğmesinden iletişim bilgilerini, hizmet planını, durumunu ve vadeyi girin. **Müşteriler** bölümünde kartı eksik mağazaları da bulabilirsiniz. Her yeni mağazaya bir kart bağlanır. Portföydeki üç örnek mağaza iş kayıtlarının dışında kalır.
+
+- Müşteri kartındaki e-posta iletişim içindir. Değiştirmek sanatçı oturumunu ve daveti etkilemez. Özel notlar, iletişim bilgileri ve ödeme geçmişi yalnız merkez hesabına döner.
+- **Portfolyo**, **Stüdyo** ve **Özel** hizmet etiketleridir. Fiyatı ve aylık veya yıllık dönemi merkez belirler. Planlar mağaza özelliklerini kısıtlamaz.
+- Deneme süresi bitince anlaşmaya göre kartı düzenleyip **Aktif** durumuna geçirin. Aktif planın dönem ücreti sıfırdan büyük olmalıdır. Dondurma veya iptal takip durumunu değiştirir. Mağaza yayını ve erişim anahtarları ayrı yönetilir.
+- **Aylık karşılık** aktif aylık ücretler ile aktif yıllık ücretlerin on ikide birinin toplamıdır. **Bu ay tahsil edilen** İstanbul saatine göre bu ay kaydedilen ve geri alınmayan tam dönem ödemelerinin toplamıdır. Ücretler kuruş olarak saklanır. Satılan eserler bu tutarlara dahil edilmez.
+- **Abonelikler** listesindeki gecikme ve yaklaşan vade filtreleri deneme ve aktif kayıtları kapsar. Vade güncellemesi kendiliğinden para çekmez. Ödemeyi dışarıda aldıktan sonra **Tahsilat kaydet** ile bir tam dönem ilerleyin. Ay sonlarında hedef gün korunur. Örneğin 31 Ocak'tan sonra şubatın son günü ve ardından 31 Mart gelir.
+- Yanlış kayıt için son tahsilatın vadesi elle değiştirilmediyse **Son kaydı geri al** kullanılabilir. Geçmişte düzeltme görünür. Bu işlem bankaya iade talebi iletmez. Kart başına en fazla 500 hareket tutulur. Kısmi ödeme, fatura ve otomatik tahsilat yoktur.

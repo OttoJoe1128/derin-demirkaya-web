@@ -48,3 +48,9 @@
 - Merkez panelinden tek kullanımlık davet üretimi ve sanatçı için e-posta, mağaza kodu ve parola ile giriş eklendi.
 - Yeni Supabase projesinde mağaza verileri ve görseller ayrı tutuluyor. Yerel dosya modu korunuyor.
 - Otomatik davet e-postası, hesap kurtarma ve mevcut hesabı yeniden bağlama henüz yok.
+
+## Faz 4.3 · Müşteri kartları ve abonelik takibi
+
+- Merkez paneline müşteri, aktif plan, aylık karşılık, tahsilat ve yaklaşan vade özeti eklendi.
+- Müşteri araması, durum filtreleri, özel notlar, manuel dönem tahsilatı ve son kaydı geri alma eklendi.
+- Üç örnek mağaza finansal hesaplamalara girmez. Abonelik durumu yayın akışından bağımsızdır. Otomatik ödeme alınmaz.
